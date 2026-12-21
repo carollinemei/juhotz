@@ -10,32 +10,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root{
---paper:#fff8ed;--ink:#171717;--pink:#ff4f9a;--orange:#ff713d;
---yellow:#ffdc45;--lime:#c8e94b;--blue:#55c8e8;--purple:#9b75ec;
---line:2px solid var(--ink);--shadow:5px 5px 0 var(--ink)
-}
+:root{--paper:#fff8ed;--ink:#171717;--pink:#ff4f9a;--orange:#ff713d;--yellow:#ffdc45;--lime:#c8e94b;--blue:#55c8e8;--purple:#9b75ec;--line:2px solid var(--ink);--shadow:5px 5px 0 var(--ink)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit}
+button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;z-index:-1;background-image:radial-gradient(#8e755b .7px,transparent .7px);background-size:9px 9px}
 .ticker{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:8px 4vw;background:var(--ink);color:white;font:10px "DM Mono",monospace;letter-spacing:1.4px;text-transform:uppercase}
 header{position:sticky;top:0;z-index:20;background:rgba(255,248,237,.94);backdrop-filter:blur(12px);border-bottom:var(--line);padding:13px 4vw;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .logo{font:900 clamp(25px,4vw,38px)/1 "Space Grotesk";letter-spacing:-2.5px;text-decoration:none}
-.logo b{color:var(--pink)}
-.logo small{font:700 9px "DM Mono";letter-spacing:0;vertical-align:top}
+.logo b{color:var(--pink)}.logo small{font:700 9px "DM Mono";letter-spacing:0;vertical-align:top}
 nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
 nav button,.pill{border:1.5px solid var(--ink);border-radius:99px;background:transparent;padding:9px 13px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.6px}
 nav button.active,nav button:hover{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
 .sign{background:var(--lime);border:var(--line);border-radius:99px;padding:11px 18px;font-size:10px;font-weight:900;white-space:nowrap}
 main{max-width:1320px;margin:auto;padding:24px 4vw 70px}
-.view{display:none;animation:rise .35s ease}
-.view.active{display:block}
+.view{display:none;animation:rise .35s ease}.view.active{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .eyebrow{font:11px "DM Mono",monospace;letter-spacing:1.4px;text-transform:uppercase}
 .sticker{display:inline-block;padding:7px 11px;background:var(--yellow);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:10px;font-weight:900;text-transform:uppercase;transform:rotate(-2deg)}
@@ -54,8 +45,7 @@ h1 .hot{color:var(--pink);text-shadow:3px 3px 0 var(--ink)}
 .portrait img{display:block;width:100%;height:245px;object-fit:cover;border:1px solid var(--ink)}
 .portrait strong{display:block;padding:8px 3px 0;font:900 17px "Space Grotesk"}
 .portrait span{font:9px "DM Mono";text-transform:uppercase}
-.p1{left:3%;top:35px;transform:rotate(-7deg);z-index:2}
-.p2{right:5%;top:5px;transform:rotate(5deg);z-index:3}
+.p1{left:3%;top:35px;transform:rotate(-7deg);z-index:2}.p2{right:5%;top:5px;transform:rotate(5deg);z-index:3}
 .flower{position:absolute;font-size:66px;color:var(--orange);z-index:4;right:2%;bottom:3%;transform:rotate(17deg)}
 .spark{position:absolute;font-size:45px;color:var(--purple);left:2%;bottom:2%}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:42px 0 18px;padding-bottom:11px;border-bottom:3px solid var(--ink)}
@@ -63,37 +53,15 @@ h1 .hot{color:var(--pink);text-shadow:3px 3px 0 var(--ink)}
 .section-head span{font:10px "DM Mono";text-transform:uppercase}
 .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .feature{border:var(--line);padding:22px;min-height:210px;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;justify-content:space-between}
-.feature:nth-child(1){background:#d9c8ff}
-.feature:nth-child(2){background:#bcecf5}
-.feature:nth-child(3){background:#ffe0a6}
-.feature:nth-child(4){background:#ffc5df}
-.feature .emoji{font-size:35px}
-.feature h3{font:900 25px "Space Grotesk";margin:10px 0 4px}
+.feature:nth-child(1){background:#d9c8ff}.feature:nth-child(2){background:#bcecf5}.feature:nth-child(3){background:#ffe0a6}.feature:nth-child(4){background:#ffc5df}
+.feature .emoji{font-size:35px}.feature h3{font:900 25px "Space Grotesk";margin:10px 0 4px}
 .feature p{font-size:14px;line-height:1.5;margin:0 0 12px}
 .text-btn{border:0;background:none;padding:0;text-align:left;font-size:12px;font-weight:900;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
-
-/* JUHOTZ FM */
 .fm{margin-top:28px;padding:20px;border:var(--line);background:#e5d8ff;box-shadow:var(--shadow)}
-.fm-top{
-display:flex;align-items:center;gap:17px;
-margin-bottom:0;text-decoration:none;color:var(--ink);
-cursor:pointer;
-}
-.fm-top:hover .album{transform:rotate(-8deg)}
-.album{
-width:195px;height:195px;flex-shrink:0;
-border:var(--line);
-background:linear-gradient(135deg,var(--pink),var(--yellow),var(--blue));
-display:grid;place-items:center;font-size:95px;
-transition:transform .2s;
-}
-.fm h3{margin:0 0 10px;font:900 clamp(25px,5vw,58px)/1.2 "Space Grotesk"}
-.fm p{margin:0;font:clamp(11px,2.5vw,28px)/1.6 "DM Mono"}
-.fm-hint{
-display:block;margin-top:15px;
-font:10px "DM Mono";letter-spacing:1px;
-text-transform:uppercase;
-}
+.fm-top{display:flex;align-items:center;gap:17px;margin-bottom:17px}
+.album{width:85px;height:85px;flex-shrink:0;border:var(--line);background:linear-gradient(135deg,var(--pink),var(--yellow),var(--blue));display:grid;place-items:center;font-size:40px}
+.fm h3{margin:0 0 5px;font:900 25px "Space Grotesk"}.fm p{margin:0;font:11px "DM Mono"}
+.spotify-frame{display:block;width:100%;height:152px;border:0;border-radius:12px;background:transparent}
 .marquee{margin:45px calc(-4vw);padding:13px 0;background:var(--purple);border-block:var(--line);overflow:hidden;white-space:nowrap;font:900 14px "DM Mono";letter-spacing:2px}
 .marquee span{display:inline-block;animation:scroll 24s linear infinite}
 @keyframes scroll{to{transform:translateX(-30%)}}
@@ -104,33 +72,21 @@ text-transform:uppercase;
 .resident-card:hover{transform:translateY(-5px) rotate(-1deg)}
 .resident-card img{width:100%;height:220px;object-fit:cover;display:block;border:1px solid var(--ink);background:#eee}
 .resident-card .num{display:flex;justify-content:space-between;margin:10px 0 5px;font:10px "DM Mono"}
-.resident-card h3{font:900 22px "Space Grotesk";margin:0}
-.resident-card p{font:10px "DM Mono";margin:5px 0 3px;text-transform:uppercase}
+.resident-card h3{font:900 22px "Space Grotesk";margin:0}.resident-card p{font:10px "DM Mono";margin:5px 0 3px;text-transform:uppercase}
 .modal{position:fixed;inset:0;z-index:40;background:#171717b8;display:none;place-items:center;padding:18px}
-.modal.open{display:grid}
-.modal-card{position:relative;width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--pink);padding:18px}
+.modal.open{display:grid}.modal-card{position:relative;width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--pink);padding:18px}
 .modal-close{position:absolute;right:12px;top:12px;border:var(--line);background:white;padding:7px 10px;font-weight:900}
 .modal-card img{width:100%;height:290px;object-fit:cover;border:var(--line)}
-.modal-card h2{font:900 38px "Space Grotesk";margin:12px 0 4px}
-.modal-card p{line-height:1.6}
+.modal-card h2{font:900 38px "Space Grotesk";margin:12px 0 4px}.modal-card p{line-height:1.6}
 .map-intro{padding:22px;border:var(--line);background:#c8e9f4;box-shadow:var(--shadow);margin-bottom:20px}
 .map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .map-place{min-height:170px;border:var(--line);padding:18px;text-align:left;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;justify-content:space-between}
-.map-place:nth-child(1){background:#ffd0e4}
-.map-place:nth-child(2){background:#e4d5ff}
-.map-place:nth-child(3){background:#ffdda9}
-.map-place:nth-child(4){background:#d8f0a0}
-.map-place:nth-child(5){background:#bdebf3}
-.map-place:nth-child(6){background:#ffc9ad}
-.map-place .emoji{font-size:38px}
-.map-place b{font:900 21px "Space Grotesk"}
-.map-place small{font:10px "DM Mono";text-transform:uppercase}
-.map-detail{margin-top:18px;padding:20px;border:var(--line);background:white;display:none}
-.map-detail.show{display:block}
+.map-place:nth-child(1){background:#ffd0e4}.map-place:nth-child(2){background:#e4d5ff}.map-place:nth-child(3){background:#ffdda9}.map-place:nth-child(4){background:#d8f0a0}.map-place:nth-child(5){background:#bdebf3}.map-place:nth-child(6){background:#ffc9ad}
+.map-place .emoji{font-size:38px}.map-place b{font:900 21px "Space Grotesk"}.map-place small{font:10px "DM Mono";text-transform:uppercase}
+.map-detail{margin-top:18px;padding:20px;border:var(--line);background:white;display:none}.map-detail.show{display:block}
 .arcade-layout{display:grid;grid-template-columns:1fr .8fr;gap:18px}
 .game-panel,.leader-panel{border:var(--line);padding:20px;box-shadow:3px 3px 0 var(--ink)}
-.game-panel{background:#ffe49a}
-.leader-panel{background:#d8cdf7}
+.game-panel{background:#ffe49a}.leader-panel{background:#d8cdf7}
 .game-panel h3,.leader-panel h3{font:900 26px "Space Grotesk";margin:0 0 10px}
 .game-buttons{display:flex;gap:8px;flex-wrap:wrap}
 .game-buttons button,.game-action{border:var(--line);background:white;padding:11px 14px;font-size:11px;font-weight:900}
@@ -145,68 +101,38 @@ text-transform:uppercase;
 .message-list{display:grid;gap:10px}
 .message{border:var(--line);padding:14px;background:white;box-shadow:3px 3px 0 var(--ink)}
 .message:nth-child(even){background:#ffe0ed}
-.message small{font:10px "DM Mono"}
-.message p{margin:8px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.message small{font:10px "DM Mono"}.message p{margin:8px 0 0;line-height:1.5;overflow-wrap:anywhere}
 .announcement{padding:15px;border:var(--line);background:#fff0b5;margin-bottom:10px}
 .announcement b{font:900 17px "Space Grotesk"}
 footer{background:var(--ink);color:white;padding:30px 4vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer h2{font:900 35px "Space Grotesk";margin:0}
-footer p{font:10px "DM Mono";letter-spacing:1px}
-@media(max-width:850px){
-header{flex-wrap:wrap}
-nav{order:3;width:100%;justify-content:flex-start}
-.hero{grid-template-columns:1fr}
-.hero-art{min-height:300px}
-.portrait img{height:200px}
-.resident-grid{grid-template-columns:repeat(3,1fr)}
-.arcade-layout{grid-template-columns:1fr}
-}
+footer h2{font:900 35px "Space Grotesk";margin:0}footer p{font:10px "DM Mono";letter-spacing:1px}
+@media(max-width:850px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:flex-start}.hero{grid-template-columns:1fr}.hero-art{min-height:300px}.portrait img{height:200px}.resident-grid{grid-template-columns:repeat(3,1fr)}.arcade-layout{grid-template-columns:1fr}}
 @media(max-width:600px){
-.ticker span:last-child{display:none}
-header{padding:12px 4vw}
-.sign{margin-left:auto}
-nav{gap:5px}
-nav button{padding:8px 10px;font-size:9px}
+.ticker span:last-child{display:none}header{padding:12px 4vw}.sign{margin-left:auto}
+nav{gap:5px}nav button{padding:8px 10px;font-size:9px}
 .hero{padding:22px;min-height:auto;background:linear-gradient(160deg,#fffdf5 0 55%,#ffe2ec 55%)}
 h1{font-size:clamp(55px,16vw,82px);letter-spacing:-5px}
-.hero-art{min-height:245px}
-.portrait{width:48%;padding:6px 6px 10px}
-.portrait img{height:165px}
+.hero-art{min-height:245px}.portrait{width:48%;padding:6px 6px 10px}.portrait img{height:165px}
 .p2{right:5%;top:5px}
 .feature-grid,.map-grid{grid-template-columns:1fr 1fr}
-.feature{padding:15px;min-height:205px}
-.feature h3{font-size:19px}
-.feature p{font-size:12px}
+.feature{padding:15px;min-height:205px}.feature h3{font-size:19px}.feature p{font-size:12px}
 .resident-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.resident-card{padding:7px}
-.resident-card img{height:175px}
-.resident-card h3{font-size:18px}
-.fm-top{align-items:flex-start}
-.fm h3{font-size:clamp(20px,5vw,30px)}
-.fm p{font-size:clamp(10px,2.5vw,15px)}
-.album{width:65px;height:65px;font-size:35px}
-.guest-layout{grid-template-columns:1fr}
-.section-head h2{letter-spacing:-2px}
+.resident-card{padding:7px}.resident-card img{height:175px}.resident-card h3{font-size:18px}
+.fm-top{align-items:flex-start}.fm h3{font-size:20px}.album{width:65px;height:65px}
+.spotify-frame{height:152px}
+.guest-layout{grid-template-columns:1fr}.section-head h2{letter-spacing:-2px}
 .marquee{margin-inline:-4vw}
 }
-@media(max-width:380px){
-.resident-grid{grid-template-columns:1fr 1fr}
-.resident-card img{height:145px}
-.feature-grid,.map-grid{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-}
+@media(max-width:380px){.resident-grid{grid-template-columns:1fr 1fr}.resident-card img{height:145px}.feature-grid,.map-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
 <div class="ticker">
 <span>✳ DORM FREQUENCY ONLINE — JUHOTZ COLORVERSE</span>
 <span>♥ COLOR OUTSIDE THE LINES ♥</span>
 <span id="clock">LOCAL TIME</span>
 </div>
-
 <header>
 <a class="logo" href="#" onclick="showView('home');return false">JUH<b>O</b>TZ<small>®</small></a>
 <nav aria-label="Main navigation">
@@ -218,7 +144,6 @@ h1{font-size:clamp(55px,16vw,82px);letter-spacing:-5px}
 </nav>
 <button class="sign" onclick="showView('community')">SAY HELLO ✳</button>
 </header>
-
 <main>
 <section class="view active" id="home">
 <div class="hero">
@@ -229,83 +154,42 @@ h1{font-size:clamp(55px,16vw,82px);letter-spacing:-5px}
 <p>Welcome to JUHOTZ — a little digital home for colorful people, loud laughter, tiny adventures and memories worth keeping.</p>
 <button class="cta" onclick="showView('residents')">ENTER THE UNIVERSE <span>➜</span></button>
 </div>
-
 <div class="hero-art">
-<div class="portrait p1">
-<img src="juhotz1.JPG" alt="JUHOTZ photo one">
-<strong>JUHOTZ MOMENTS</strong>
-<span>a little universe of our own</span>
-</div>
-<div class="portrait p2">
-<img src="juhotz2.JPG" alt="JUHOTZ photo two">
-<strong>THE COLORVERSE</strong>
-<span>made of many shades</span>
-</div>
-<div class="flower">✿</div>
-<div class="spark">✳</div>
+<div class="portrait p1"><img src="juhotz1.JPG" alt="JUHOTZ photo one"><strong>JUHOTZ MOMENTS</strong><span>a little universe of our own</span></div>
+<div class="portrait p2"><img src="juhotz2.JPG" alt="JUHOTZ photo two"><strong>THE COLORVERSE</strong><span>made of many shades</span></div>
+<div class="flower">✿</div><div class="spark">✳</div>
 </div>
 </div>
-
 <div class="section-head"><h2>FRESH BURST<br>OF COLORS</h2><span>WHAT'S POPPIN' ↘</span></div>
-
 <div class="feature-grid">
-<article class="feature">
-<div><span class="emoji">✷</span><h3>MEET THE CREW</h3><p>Get to know the characters that make this little universe ours.</p></div>
-<button class="text-btn" onclick="showView('residents')">MEET RESIDENTS ↗</button>
-</article>
-
-<article class="feature">
-<div><span class="emoji">🕹️</span><h3>ARCADE CLUB</h3><p>Take a break, play a round and collect bragging rights.</p></div>
-<button class="text-btn" onclick="showView('arcade')">PLAY SOMETHING ↗</button>
-</article>
-
-<article class="feature">
-<div><span class="emoji">🗺️</span><h3>DORM MAP</h3><p>Explore the little corners and special places of JUHOTZ.</p></div>
-<button class="text-btn" onclick="showView('map')">EXPLORE THE MAP ↗</button>
-</article>
-
-<article class="feature">
-<div><span class="emoji">💌</span><h3>LEAVE YOUR MARK</h3><p>Drop a message, share a memory or spread a little love.</p></div>
-<button class="text-btn" onclick="showView('community')">OPEN THE WALL ↗</button>
-</article>
+<article class="feature"><div><span class="emoji">✷</span><h3>MEET THE CREW</h3><p>Get to know the characters that make this little universe ours.</p></div><button class="text-btn" onclick="showView('residents')">MEET RESIDENTS ↗</button></article>
+<article class="feature"><div><span class="emoji">🕹️</span><h3>ARCADE CLUB</h3><p>Take a break, play a round and collect bragging rights.</p></div><button class="text-btn" onclick="showView('arcade')">PLAY SOMETHING ↗</button></article>
+<article class="feature"><div><span class="emoji">🗺️</span><h3>DORM MAP</h3><p>Explore the little corners and special places of JUHOTZ.</p></div><button class="text-btn" onclick="showView('map')">EXPLORE THE MAP ↗</button></article>
+<article class="feature"><div><span class="emoji">💌</span><h3>LEAVE YOUR MARK</h3><p>Drop a message, share a memory or spread a little love.</p></div><button class="text-btn" onclick="showView('community')">OPEN THE WALL ↗</button></article>
 </div>
-
-<!-- JUHOTZ FM: compact visual card, opens the Spotify playlist -->
 <div class="fm">
-<a
-class="fm-top"
-href="https://open.spotify.com/playlist/102ze1MRBOP24jOwQv2uIa"
-target="_blank"
-rel="noopener"
-aria-label="Open JUHOTZ playlist on Spotify"
->
+<div class="fm-top">
 <div class="album">♫</div>
-<div>
-<h3>JUHOTZ FM — YOUR PLAYLIST</h3>
-<p>YOUR DORM SOUNDTRACK · POWERED BY SPOTIFY</p>
+<div><h3>JUHOTZ FM — YOUR PLAYLIST</h3><p>YOUR DORM SOUNDTRACK · POWERED BY SPOTIFY</p></div>
 </div>
-</a>
+<iframe class="spotify-frame"
+src="https://open.spotify.com/embed/playlist/102ze1MRBOP24jOwQv2uIa?utm_source=generator&theme=0"
+title="JUHOTZ Spotify Playlist"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy"></iframe>
 </div>
 </section>
-
 <section class="view" id="residents">
 <span class="sticker">THE PEOPLE BEHIND THE COLOR</span>
 <div class="section-head"><h2>THE RESIDENTS</h2><span>13 PORTRAITS</span></div>
 <p>Tap a card to open a resident profile.</p>
-<div class="resident-tools">
-<input id="residentSearch" type="search" placeholder="Search a resident name…">
-<span class="pill">COLOR PEOPLE · REAL STORIES</span>
-</div>
+<div class="resident-tools"><input id="residentSearch" type="search" placeholder="Search a resident name…"><span class="pill">COLOR PEOPLE · REAL STORIES</span></div>
 <div class="resident-grid" id="residentGrid"></div>
 </section>
-
 <section class="view" id="map">
 <span class="sticker">A PLACE FOR EVERY PERSONALITY</span>
 <div class="section-head"><h2>THE COLORVERSE MAP</h2><span>PICK A PLACE ↘</span></div>
-<div class="map-intro">
-<b>NOT A FLOOR PLAN. A FEELING.</b>
-<p>Explore the little corners of JUHOTZ. Each spot opens a different part of the community.</p>
-</div>
+<div class="map-intro"><b>NOT A FLOOR PLAN. A FEELING.</b><p>Explore the little corners of JUHOTZ. Each spot opens a different part of the community.</p></div>
 <div class="map-grid">
 <button class="map-place" data-place="lobby"><span class="emoji">🌼</span><b>THE SUNROOM</b><small>hello · welcome · updates</small></button>
 <button class="map-place" data-place="people"><span class="emoji">🪩</span><b>PEOPLE GALLERY</b><small>faces · stories · identities</small></button>
@@ -316,156 +200,69 @@ aria-label="Open JUHOTZ playlist on Spotify"
 </div>
 <div class="map-detail" id="mapDetail" aria-live="polite"></div>
 </section>
-
 <section class="view" id="arcade">
 <span class="sticker">JUHOTZ® ARCADE CLUB</span>
 <div class="section-head"><h2>THE PLAYGROUND</h2><span>PLAY NICE. PLAY OFTEN.</span></div>
 <div class="arcade-layout">
-<div class="game-panel">
-<h3>QUICK PLAY: ROCK PAPER SCISSORS</h3>
-<p>Choose your move. Beat the computer and add a local score to this device's demo leaderboard.</p>
-<div class="game-buttons">
-<button onclick="playRPS('rock')">✊ ROCK</button>
-<button onclick="playRPS('paper')">✋ PAPER</button>
-<button onclick="playRPS('scissors')">✌️ SCISSORS</button>
-</div>
+<div class="game-panel"><h3>QUICK PLAY: ROCK PAPER SCISSORS</h3><p>Choose your move. Beat the computer and add a local score to this device's demo leaderboard.</p>
+<div class="game-buttons"><button onclick="playRPS('rock')">✊ ROCK</button><button onclick="playRPS('paper')">✋ PAPER</button><button onclick="playRPS('scissors')">✌️ SCISSORS</button></div>
 <div class="game-status" id="gameStatus" aria-live="polite">READY WHEN YOU ARE ✳</div>
 <label class="eyebrow" for="arcadeName">PLAYER NAME</label>
 <input id="arcadeName" maxlength="18" placeholder="Your nickname" style="display:block;width:100%;padding:11px;border:2px solid;margin-top:7px">
 </div>
-<div class="leader-panel">
-<h3>LOCAL HIGH SCORES</h3>
-<p class="eyebrow">DEMO · THIS BROWSER ONLY</p>
-<div id="leaderboard"></div>
-<button class="game-action" onclick="resetScores()">RESET LOCAL SCORES</button>
-</div>
+<div class="leader-panel"><h3>LOCAL HIGH SCORES</h3><p class="eyebrow">DEMO · THIS BROWSER ONLY</p><div id="leaderboard"></div><button class="game-action" onclick="resetScores()">RESET LOCAL SCORES</button></div>
 </div>
 </section>
-
 <section class="view" id="community">
 <span class="sticker">THE COMMUNITY NOTICEBOARD</span>
 <div class="section-head"><h2>COMMUNITY WALL</h2><span>STAY IN THE LOOP ♡</span></div>
-<div class="announcement">
-<b>📌 A LITTLE HEADS-UP</b>
-<p>Announcements will appear here when the JUHOTZ admins add them. This starter version uses sample notice content.</p>
-</div>
+<div class="announcement"><b>📌 A LITTLE HEADS-UP</b><p>Announcements will appear here when the JUHOTZ admins add them. This starter version uses sample notice content.</p></div>
 <div class="guest-layout">
 <form class="guest-form" id="guestForm">
-<h3 style="font:900 25px 'Space Grotesk';margin:0">LEAVE A LITTLE NOTE 💌</h3>
-<p>Say hello to the Colorverse.</p>
-<label for="guestName">YOUR NAME</label>
-<input id="guestName" maxlength="35" required placeholder="What should we call you?">
-<label for="guestMessage">YOUR MESSAGE</label>
-<textarea id="guestMessage" maxlength="300" required placeholder="Write something kind…"></textarea>
-<button type="submit">POST TO THE WALL ↗</button>
-<p class="eyebrow">Saved on this device only — connect a database for a shared wall.</p>
+<h3 style="font:900 25px 'Space Grotesk';margin:0">LEAVE A LITTLE NOTE 💌</h3><p>Say hello to the Colorverse.</p>
+<label for="guestName">YOUR NAME</label><input id="guestName" maxlength="35" required placeholder="What should we call you?">
+<label for="guestMessage">YOUR MESSAGE</label><textarea id="guestMessage" maxlength="300" required placeholder="Write something kind…"></textarea>
+<button type="submit">POST TO THE WALL ↗</button><p class="eyebrow">Saved on this device only — connect a database for a shared wall.</p>
 </form>
-<div>
-<h3 style="font:900 25px 'Space Grotesk';margin:0 0 12px">THE GUESTBOOK</h3>
-<div class="message-list" id="messageList"></div>
-</div>
+<div><h3 style="font:900 25px 'Space Grotesk';margin:0 0 12px">THE GUESTBOOK</h3><div class="message-list" id="messageList"></div></div>
 </div>
 </section>
 </main>
-
-<div class="marquee">
-<span>✳ BE YOU IN FULL COLOR ✳ DIFFERENT PEOPLE, ONE LITTLE UNIVERSE ✳ COLOR OUTSIDE THE LINES ✳ BE YOU IN FULL COLOR ✳ DIFFERENT PEOPLE, ONE LITTLE UNIVERSE ✳</span>
-</div>
-
-<footer>
-<div><h2>JUHOTZ®</h2><p>A LITTLE UNIVERSE OF OUR OWN.</p></div>
-<div><p>MADE WITH COLOR, CHAOS & COMMUNITY.</p><p>© JUHOTZ COLORVERSE</p></div>
-</footer>
-
+<div class="marquee"><span>✳ BE YOU IN FULL COLOR ✳ DIFFERENT PEOPLE, ONE LITTLE UNIVERSE ✳ COLOR OUTSIDE THE LINES ✳ BE YOU IN FULL COLOR ✳ DIFFERENT PEOPLE, ONE LITTLE UNIVERSE ✳</span></div>
+<footer><div><h2>JUHOTZ®</h2><p>A LITTLE UNIVERSE OF OUR OWN.</p></div><div><p>MADE WITH COLOR, CHAOS & COMMUNITY.</p><p>© JUHOTZ COLORVERSE</p></div></footer>
 <div class="modal" id="residentModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
-<div class="modal-card">
-<button class="modal-close" onclick="closeResident()">CLOSE ✕</button>
-<img id="modalPhoto" src="" alt="Resident portrait">
-<h2 id="modalName"></h2>
-<p id="modalInfo">A JUHOTZ resident. Profile details can be added by the dorm team.</p>
-<span class="sticker">ONE OF A KIND ✳</span>
+<div class="modal-card"><button class="modal-close" onclick="closeResident()">CLOSE ✕</button><img id="modalPhoto" src="" alt="Resident portrait"><h2 id="modalName"></h2><p id="modalInfo">A JUHOTZ resident. Profile details can be added by the dorm team.</p><span class="sticker">ONE OF A KIND ✳</span></div>
 </div>
-</div>
-
 <script>
 const residents=[
-["abriell","abriell.jpg.JPG"],
-["blair","blair.jpg.JPG"],
-["coda","coda.jpg.JPG"],
-["finni","finni.jpg.JPG"],
-["hamzah","hamzah.jpg.JPG"],
-["hart","hart.jpg.JPG"],
-["jaisha","jaisha.jpg.JPG"],
-["liam","liam.jpg.JPG"],
-["lian","lian.jpg.JPG"],
-["mia","mia.jpg.JPG"],
-["omey","omey.jpg.JPG"],
-["robin","robin.jpg.JPG"],
-["zidane","zidane.jpg.JPG"]
+["abriell","abriell.jpg.JPG"],["blair","blair.jpg.JPG"],["coda","coda.jpg.JPG"],["finni","finni.jpg.JPG"],["hamzah","hamzah.jpg.JPG"],["hart","hart.jpg.JPG"],["jaisha","jaisha.jpg.JPG"],["liam","liam.jpg.JPG"],["lian","lian.jpg.JPG"],["mia","mia.jpg.JPG"],["omey","omey.jpg.JPG"],["robin","robin.jpg.JPG"],["zidane","zidane.jpg.JPG"]
 ];
-
 const $=id=>document.getElementById(id);
-
 function showView(id){
 document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
 document.querySelectorAll("nav [data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
 window.scrollTo({top:0,behavior:"smooth"});
 }
-
-document.querySelectorAll("nav [data-view]").forEach(b=>{
-b.addEventListener("click",()=>showView(b.dataset.view));
-});
-
+document.querySelectorAll("nav [data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 function renderResidents(filter=""){
-const grid=$("residentGrid");
-grid.innerHTML="";
+const grid=$("residentGrid");grid.innerHTML="";
 residents.filter(([name])=>name.includes(filter.toLowerCase())).forEach(([name,file],i)=>{
-const card=document.createElement("button");
-card.className="resident-card";
-card.style.setProperty("--card",["#ffd0e4","#ffdfb8","#d9d0ff","#d8f0a0","#bdebf3"][i%5]);
-card.type="button";
-
-const img=document.createElement("img");
-img.src=file;
-img.alt="Portrait of "+name;
-img.loading="lazy";
-
-const num=document.createElement("div");
-num.className="num";
-num.innerHTML=`<span>RESIDENT FILE</span><span>NO. ${(i+1).toString().padStart(2,"0")}</span>`;
-
-const title=document.createElement("h3");
-title.textContent=name.toUpperCase();
-
-const tag=document.createElement("p");
-tag.textContent="JUHOTZ · COLORVERSE";
-
-card.append(img,num,title,tag);
-card.addEventListener("click",()=>openResident(name,file));
-grid.append(card);
+const card=document.createElement("button");card.className="resident-card";card.style.setProperty("--card",["#ffd0e4","#ffdfb8","#d9d0ff","#d8f0a0","#bdebf3"][i%5]);card.type="button";
+const img=document.createElement("img");img.src=file;img.alt="Portrait of "+name;img.loading="lazy";
+const num=document.createElement("div");num.className="num";num.innerHTML=`<span>RESIDENT FILE</span><span>NO. ${(i+1).toString().padStart(2,"0")}</span>`;
+const title=document.createElement("h3");title.textContent=name.toUpperCase();
+const tag=document.createElement("p");tag.textContent="JUHOTZ · COLORVERSE";
+card.append(img,num,title,tag);card.addEventListener("click",()=>openResident(name,file));grid.append(card);
 });
 }
-
 function openResident(name,file){
-$("modalPhoto").src=file;
-$("modalPhoto").alt="Portrait of "+name;
-$("modalName").textContent=name.toUpperCase();
+$("modalPhoto").src=file;$("modalPhoto").alt="Portrait of "+name;$("modalName").textContent=name.toUpperCase();
 $("modalInfo").textContent="A JUHOTZ resident. Add their own bio, favorite color, interests and signature quote when the member details are ready.";
 $("residentModal").classList.add("open");
 }
-
-function closeResident(){
-$("residentModal").classList.remove("open");
-}
-
-$("residentModal").addEventListener("click",e=>{
-if(e.target.id==="residentModal")closeResident();
-});
-
-$("residentSearch").addEventListener("input",e=>{
-renderResidents(e.target.value.trim());
-});
-
+function closeResident(){$("residentModal").classList.remove("open")}
+$("residentModal").addEventListener("click",e=>{if(e.target.id==="residentModal")closeResident()});
+$("residentSearch").addEventListener("input",e=>renderResidents(e.target.value.trim()));
 document.querySelectorAll("[data-place]").forEach(btn=>{
 btn.addEventListener("click",()=>{
 const routes={
@@ -476,121 +273,37 @@ memory:["MEMORY GARDEN","A future home for photos, milestones and shared memorie
 radio:["JUHOTZ FM","Listen to the JUHOTZ Spotify playlist on the home page."],
 community:["MESSAGE PLANET","Leave a note on the guestbook and check the noticeboard."]
 };
-
 const [title,desc]=routes[btn.dataset.place];
-const destination=btn.dataset.place==="people"?"residents":
-btn.dataset.place==="arcade"?"arcade":
-btn.dataset.place==="community"||btn.dataset.place==="memory"?"community":"home";
-
+const destination=btn.dataset.place==="people"?"residents":btn.dataset.place==="arcade"?"arcade":btn.dataset.place==="community"||btn.dataset.place==="memory"?"community":"home";
 $("mapDetail").innerHTML=`<b>${title}</b><p>${desc}</p><button class="game-action" onclick="showView('${destination}')">GO THERE ↗</button>`;
 $("mapDetail").classList.add("show");
 });
 });
-
-function getScores(){
-try{return JSON.parse(localStorage.getItem("juhotzScores")||"[]")}
-catch{return[]}
-}
-
-function saveScores(v){
-localStorage.setItem("juhotzScores",JSON.stringify(v.slice(0,10)));
-}
-
+function getScores(){try{return JSON.parse(localStorage.getItem("juhotzScores")||"[]")}catch{return[]}}
+function saveScores(v){localStorage.setItem("juhotzScores",JSON.stringify(v.slice(0,10)))}
 function renderScores(){
-const el=$("leaderboard");
-const scores=getScores();
-el.innerHTML=scores.length?"":"<p>No scores yet. Be the first player!</p>";
-
-scores.forEach((s,i)=>{
-const row=document.createElement("div");
-row.className="score-row";
-row.innerHTML=`<b>#${i+1} ${escapeHTML(s.name)}</b><strong>${s.score} PTS</strong>`;
-el.append(row);
-});
+const el=$("leaderboard");const scores=getScores();el.innerHTML=scores.length?"":"<p>No scores yet. Be the first player!</p>";
+scores.forEach((s,i)=>{const row=document.createElement("div");row.className="score-row";row.innerHTML=`<b>#${i+1} ${escapeHTML(s.name)}</b><strong>${s.score} PTS</strong>`;el.append(row)});
 }
-
 function playRPS(choice){
-const choices=["rock","paper","scissors"];
-const computer=choices[Math.floor(Math.random()*choices.length)];
-let result="DRAW";
-
-if(choice!==computer){
-result=({rock:"scissors",paper:"rock",scissors:"paper"})[choice]===computer?"YOU WIN!":"COMPUTER WINS";
+const choices=["rock","paper","scissors"];const computer=choices[Math.floor(Math.random()*choices.length)];let result="DRAW";
+if(choice!==computer)result=({rock:"scissors",paper:"rock",scissors:"paper"})[choice]===computer?"YOU WIN!":"COMPUTER WINS";
+const won=result==="YOU WIN!";$("gameStatus").textContent=`YOU: ${choice.toUpperCase()} · CPU: ${computer.toUpperCase()} — ${result}`;
+if(won){const name=$("arcadeName").value.trim()||"GUEST";const scores=getScores();scores.push({name,score:100,at:Date.now()});scores.sort((a,b)=>b.score-a.score);saveScores(scores);renderScores()}
 }
-
-const won=result==="YOU WIN!";
-$("gameStatus").textContent=`YOU: ${choice.toUpperCase()} · CPU: ${computer.toUpperCase()} — ${result}`;
-
-if(won){
-const name=$("arcadeName").value.trim()||"GUEST";
-const scores=getScores();
-scores.push({name,score:100,at:Date.now()});
-scores.sort((a,b)=>b.score-a.score);
-saveScores(scores);
-renderScores();
-}
-}
-
-function resetScores(){
-if(confirm("Clear scores saved on this browser?")){
-localStorage.removeItem("juhotzScores");
-renderScores();
-}
-}
-
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function getMessages(){
-try{return JSON.parse(localStorage.getItem("juhotzMessages")||"[]")}
-catch{return[]}
-}
-
+function resetScores(){if(confirm("Clear scores saved on this browser?")){localStorage.removeItem("juhotzScores");renderScores()}}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function getMessages(){try{return JSON.parse(localStorage.getItem("juhotzMessages")||"[]")}catch{return[]}}
 function renderMessages(){
-const list=$("messageList");
-const items=getMessages();
-list.innerHTML=items.length?"":"<p>No notes yet — leave the first one! ✳</p>";
-
-items.slice().reverse().forEach(m=>{
-const card=document.createElement("article");
-card.className="message";
-
-const head=document.createElement("small");
-head.textContent=`${m.name} · ${m.date}`;
-
-const body=document.createElement("p");
-body.textContent=m.message;
-
-card.append(head,body);
-list.append(card);
-});
+const list=$("messageList");const items=getMessages();list.innerHTML=items.length?"":"<p>No notes yet — leave the first one! ✳</p>";
+items.slice().reverse().forEach(m=>{const card=document.createElement("article");card.className="message";const head=document.createElement("small");head.textContent=`${m.name} · ${m.date}`;const body=document.createElement("p");body.textContent=m.message;card.append(head,body);list.append(card)});
 }
-
 $("guestForm").addEventListener("submit",e=>{
-e.preventDefault();
-const name=$("guestName").value.trim();
-const message=$("guestMessage").value.trim();
-if(!name||!message)return;
-
-const items=getMessages();
-items.push({name,message,date:new Date().toLocaleDateString()});
-localStorage.setItem("juhotzMessages",JSON.stringify(items.slice(-40)));
-$("guestForm").reset();
-renderMessages();
+e.preventDefault();const name=$("guestName").value.trim();const message=$("guestMessage").value.trim();if(!name||!message)return;
+const items=getMessages();items.push({name,message,date:new Date().toLocaleDateString()});localStorage.setItem("juhotzMessages",JSON.stringify(items.slice(-40)));$("guestForm").reset();renderMessages();
 });
-
-function updateClock(){
-$("clock").textContent=new Date().toLocaleString(undefined,{
-weekday:"short",hour:"2-digit",minute:"2-digit"
-});
-}
-
-renderResidents();
-renderScores();
-renderMessages();
-updateClock();
-setInterval(updateClock,30000);
+function updateClock(){$("clock").textContent=new Date().toLocaleString(undefined,{weekday:"short",hour:"2-digit",minute:"2-digit"})}
+renderResidents();renderScores();renderMessages();updateClock();setInterval(updateClock,30000);
 </script>
 </body>
 </html>

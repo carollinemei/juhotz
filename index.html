@@ -754,31 +754,31 @@ footer p{
 
 const residents=[
 
- ["Zidane","@juhomn","Mint Mess","#98D8B5","#202020","zidane.jpg"],
+ ["Zidane","@juhomn","Mint Mess","#98D8B5","#202020","zidane.jpg.JPG"],
 
- ["Jaisha","@Zlhuxun","Tangerine Toss","#F28B38","#202020","jaisha.jpg"],
+ ["Jaisha","@Zlhuxun","Tangerine Toss","#F28B38","#202020","jaisha.jpg.JPG"],
 
- ["Pini","@Zhusxun","Lemon Lush","#FFE34F","#202020","pini.jpg"],
+ ["Finni","@Zhusxun","Lemon Lush","#FFE34F","#202020","finni.jpg.JPG"],
 
- ["Yume","@vortemi","Pearl Pop","#F4EBDD","#202020","yume.jpg"],
+ ["Robin","@vortemi","Pearl Pop","#F4EBDD","#202020","robin.jpg.JPG"],
 
- ["Omey","@Loogan","Onyx Oath","#252525","#FFFFFF","omey.jpg"],
+ ["Omey","@Loogan","Onyx Oath","#252525","#FFFFFF","omey.jpg.JPG"],
 
- ["Hart","@Sorthm","Pear Punk","#B5D96C","#202020","hart.jpg"],
+ ["Hart","@Sorthm","Pear Punk","#B5D96C","#202020","hart.jpg.JPG"],
 
- ["Biyel","@KimxJuhoon","Melon Mush","#91CFA7","#202020","biyel.jpg"],
+ ["Abriell","@KimxJuhoon","Melon Mush","#91CFA7","#202020","abriell.jpg.JPG"],
 
- ["Coda","@Gfurd","Neon Node","#B8E83E","#202020","coda.jpg"],
+ ["Coda","@Gfurd","Neon Node","#B8E83E","#202020","coda.jpg.JPG"],
 
- ["Mia","@juhozn","Crimson Spark","#DC3545","#FFFFFF","mia.jpg"],
+ ["Mia","@juhozn","Crimson Spark","#DC3545","#FFFFFF","mia.jpg.JPG"],
 
- ["Lian","@amatjr","Sinopia Blitz","#D65B35","#FFFFFF","lian.jpg"],
+ ["Lian","@amatjr","Sinopia Blitz","#D65B35","#FFFFFF","lian.jpg.JPG"],
 
- ["Liam","@rTalkactive","Malachite Grit","#247B57","#FFFFFF","liam.jpg"],
+ ["Liam","@rTalkactive","Malachite Grit","#247B57","#FFFFFF","liam.jpg.JPG"],
 
- ["Blair","@etheraml","Fulvous Stride","#E6A23C","#202020","blair.jpg"],
+ ["Blair","@etheraml","Fulvous Stride","#E6A23C","#202020","blair.jpg.JPG"],
 
- ["Hamzah","@geonhgo","Tyrian Fierce","#713B8F","#FFFFFF","hamzah.jpg"]
+ ["Hamzah","@geonhgo","Tyrian Fierce","#713B8F","#FFFFFF","hamzah.jpg.JPG"]
 
 ];
 
@@ -804,9 +804,10 @@ residents.forEach((person,i)=>{
 
   <img
    class="resident-photo"
-   src="images/${person[5]}"
+   src="${person[5]}"
    alt="${person[0]}"
-   onerror="this.style.display='none'"
+   loading="lazy"
+   onerror="this.alt='Photo unavailable';this.style.opacity='.35'"
   >
 
   <h3>${person[0]}</h3>

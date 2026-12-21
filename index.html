@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JUHOTZ® — The Playhouse</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root{
  --ink:#202020;--paper:#fff9ed;--red:#ff493d;--yellow:#ffdc45;
@@ -91,7 +90,17 @@ main{max-width:1200px;margin:auto;padding:25px 5% 70px}
 .archive-card h3{font-size:27px;margin:10px 0 4px}
 .archive-card p{font-size:12px;font-weight:700}
 
-/* GAMES */
+/* JUHOTZ PLAYGROUND */
+.games-hero{background:var(--yellow);border:3px solid var(--ink);padding:25px;position:relative;overflow:hidden}
+.games-hero h1{font-size:clamp(45px,9vw,90px);letter-spacing:-5px;line-height:.9;margin:18px 0}
+.games-hero p{max-width:600px;line-height:1.7;font-weight:600}
+.games-hero .game-star{position:absolute;right:7%;top:15px;font-size:75px;color:var(--red)}
+.player-panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.player-box{border:2px solid var(--ink);padding:17px;background:var(--pink)}
+.player-box:nth-child(2){background:var(--blue)}
+.player-box label{font-size:10px;font-weight:900;letter-spacing:1px;display:block;margin-bottom:8px}
+.player-box input{width:100%;border:2px solid var(--ink);padding:12px;background:var(--paper);font:inherit;font-weight:700}
+.player-stat{font-size:25px;font-weight:900}
 .games-intro{font-size:14px;line-height:1.7;max-width:650px}
 .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:25px}
 .game-card{border:2px solid var(--ink);padding:22px;background:var(--yellow);display:flex;flex-direction:column;min-height:230px}
@@ -102,6 +111,7 @@ main{max-width:1200px;margin:auto;padding:25px 5% 70px}
 .game-card h3{font-size:25px;margin:12px 0 5px}
 .game-card p{font-size:13px;line-height:1.6;flex:1}
 .game-card button,.game-action{border:2px solid var(--ink);background:var(--paper);padding:12px;font-weight:900;font-size:11px;letter-spacing:1px}
+.game-card button:hover,.game-action:hover{background:var(--yellow)}
 .game-screen{display:none;margin-top:25px;border:2px solid var(--ink);padding:22px;background:white}
 .game-screen.active{display:block}
 .game-screen h3{font-size:27px;margin:0 0 8px}
@@ -129,6 +139,25 @@ main{max-width:1200px;margin:auto;padding:25px 5% 70px}
 .memory-board{grid-template-columns:repeat(4,65px);gap:8px}
 .memory-card{width:65px;height:75px;border:2px solid var(--ink);background:var(--purple);color:white;font-size:25px;font-weight:900}
 .memory-card.flipped,.memory-card.matched{background:var(--yellow);color:var(--ink)}
+.level-banner{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--purple);color:white;border:2px solid var(--ink);padding:13px;margin:15px 0;font-weight:900}
+.score-banner{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.score-chip{background:var(--yellow);border:2px solid var(--ink);padding:9px 13px;font-weight:900;font-size:12px}
+.level-progress{height:12px;background:#eee;border:2px solid var(--ink);margin:12px 0;overflow:hidden}
+.level-progress span{display:block;height:100%;width:0;background:var(--green);transition:.3s}
+.leaderboard{margin-top:35px;border:3px solid var(--ink);background:white;padding:20px}
+.leaderboard-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.leaderboard h3{font-size:30px;letter-spacing:-1px;margin:0}
+.leaderboard-head span{background:var(--red);padding:7px 10px;font-size:10px;font-weight:900}
+.rank-row{display:grid;grid-template-columns:45px 1fr auto;align-items:center;gap:10px;padding:13px 8px;border-bottom:1px solid #ddd;font-size:13px}
+.rank-row:first-of-type{margin-top:12px}
+.rank-number{font-size:18px;font-weight:900}
+.rank-name{font-weight:900;overflow-wrap:anywhere}
+.rank-score{font-weight:900;background:var(--yellow);padding:7px 9px}
+.rank-row:nth-child(2) .rank-number{color:#d59a00}
+.rank-row:nth-child(3) .rank-number{color:#888}
+.rank-row:nth-child(4) .rank-number{color:#ad7040}
+.rank-empty{text-align:center;padding:25px;color:#888;font-size:13px}
+.leaderboard-note{font-size:11px;color:#777;line-height:1.6;margin-top:12px}
 .hidden{display:none!important}
 
 /* GUESTBOOK */
@@ -165,6 +194,8 @@ footer p{font-size:11px;letter-spacing:1px}
  .section-heading h2{letter-spacing:-2px}
  .maze-board{grid-template-columns:repeat(9,29px);grid-template-rows:repeat(9,29px)}
  .maze-cell{width:29px;height:29px}
+ .player-panel{grid-template-columns:1fr}
+ .games-hero .game-star{font-size:48px;right:5%}
 }
 @media(max-width:390px){
  .resident-grid{grid-template-columns:1fr}
@@ -173,7 +204,6 @@ footer p{font-size:11px;letter-spacing:1px}
 }
 </style>
 </head>
-
 <body>
 <div class="topline">
  <span>INDEPENDENT LITTLE UNIVERSE</span>
@@ -192,43 +222,23 @@ footer p{font-size:11px;letter-spacing:1px}
 </header>
 
 <main>
-<!-- HOME -->
 <section id="home" class="page active">
  <div class="hero">
   <span class="hero-tag">WELCOME TO OUR PLAYHOUSE!</span>
   <div class="star">✳</div>
   <h1>HELLO,<br><span>JUHOTZ!</span></h1>
   <p>A little universe filled with colorful people, random stories, loud laughter and memories worth keeping.</p>
-  <div style="margin-top:25px">
-   <button class="big-button" onclick="showPage('residents')">MEET THE RESIDENTS ↗</button>
-  </div>
+  <div style="margin-top:25px"><button class="big-button" onclick="showPage('residents')">MEET THE RESIDENTS ↗</button></div>
  </div>
-
- <div class="section-heading">
-  <h2>WHAT'S INSIDE?</h2><span>TAKE A LOOK ↓</span>
- </div>
+ <div class="section-heading"><h2>WHAT'S INSIDE?</h2><span>TAKE A LOOK ↓</span></div>
  <div class="intro-grid">
-  <div class="intro-card">
-   <span class="stamp">01 / THE PEOPLE</span>
-   <h3>Meet the crew.</h3>
-   <p>Thirteen different people, each with their own color and character.</p>
-   <button class="big-button" onclick="showPage('residents')">MEET THEM ↗</button>
-  </div>
-  <div class="intro-card">
-   <span class="stamp">02 / THE STORIES</span>
-   <h3>Keep it alive.</h3>
-   <p>Little moments and memories from our colorful world.</p>
-   <button class="big-button" onclick="showPage('archive')">EXPLORE ↗</button>
-  </div>
+  <div class="intro-card"><span class="stamp">01 / THE PEOPLE</span><h3>Meet the crew.</h3><p>Thirteen different people, each with their own color and character.</p><button class="big-button" onclick="showPage('residents')">MEET THEM ↗</button></div>
+  <div class="intro-card"><span class="stamp">02 / THE STORIES</span><h3>Keep it alive.</h3><p>Little moments and memories from our colorful world.</p><button class="big-button" onclick="showPage('archive')">EXPLORE ↗</button></div>
  </div>
  <div class="section-heading"><h2>THE DAILY DOSE</h2><span>JUHOTZ EDITION</span></div>
- <div class="intro-card" style="background:var(--pink)">
-  <h3>Good things happen here.</h3>
-  <p>Come for the people, stay for the stories.</p>
- </div>
+ <div class="intro-card" style="background:var(--pink)"><h3>Good things happen here.</h3><p>Come for the people, stay for the stories.</p></div>
 </section>
 
-<!-- RESIDENTS -->
 <section id="residents" class="page">
  <span class="stamp">THE PEOPLE BEHIND THE CHAOS</span>
  <div class="section-heading"><h2>THE RESIDENTS</h2><span>13 CHARACTERS</span></div>
@@ -236,71 +246,28 @@ footer p{font-size:11px;letter-spacing:1px}
  <div class="resident-grid" id="residentGrid"></div>
 </section>
 
-<!-- PROFILE -->
 <section id="profile" class="page">
  <div class="profile-shell">
-  <div class="profile-cover" id="profileCover">
-   <button class="profile-back" onclick="showPage('residents')">← BACK TO RESIDENTS</button>
-  </div>
+  <div class="profile-cover" id="profileCover"><button class="profile-back" onclick="showPage('residents')">← BACK TO RESIDENTS</button></div>
   <div class="profile-content">
    <img id="profileAvatar" class="profile-avatar" src="" alt="Member photo">
    <h1 class="profile-name" id="profileName"></h1>
    <div class="profile-handle" id="profileHandle"></div>
    <span class="profile-status">● JUHOTZ RESIDENT</span>
    <div class="profile-identity" id="profileIdentity"></div>
-
    <div class="profile-details">
-    <div class="detail-row">
-     <div class="detail-icon">✿</div>
-     <div class="detail-info">
-      <div class="detail-label">COLOR TITLE</div>
-      <div class="detail-value" id="profileTitle"></div>
-      <div class="profile-color" id="profileColor"></div>
-     </div>
-    </div>
-    <div class="detail-row">
-     <div class="detail-icon">🎨</div>
-     <div class="detail-info">
-      <div class="detail-label">ABOUT THE COLOR</div>
-      <div class="detail-value" id="profileColorAbout"></div>
-     </div>
-    </div>
-    <div class="detail-row">
-     <div class="detail-icon">⚡</div>
-     <div class="detail-info">
-      <div class="detail-label">SIGNATURE ENERGY</div>
-      <div class="detail-value" id="profileEnergy"></div>
-     </div>
-    </div>
-    <div class="detail-row">
-     <div class="detail-icon">＠</div>
-     <div class="detail-info">
-      <div class="detail-label">TELEGRAM USERNAME</div>
-      <div class="detail-value" id="profileUsername"></div>
-     </div>
-    </div>
-    <div class="detail-row">
-     <div class="detail-icon">⌂</div>
-     <div class="detail-info">
-      <div class="detail-label">COMMUNITY</div>
-      <div class="detail-value">JUHOTZ — The Playhouse</div>
-     </div>
-    </div>
+    <div class="detail-row"><div class="detail-icon">✿</div><div class="detail-info"><div class="detail-label">COLOR TITLE</div><div class="detail-value" id="profileTitle"></div><div class="profile-color" id="profileColor"></div></div></div>
+    <div class="detail-row"><div class="detail-icon">🎨</div><div class="detail-info"><div class="detail-label">ABOUT THE COLOR</div><div class="detail-value" id="profileColorAbout"></div></div></div>
+    <div class="detail-row"><div class="detail-icon">⚡</div><div class="detail-info"><div class="detail-label">SIGNATURE ENERGY</div><div class="detail-value" id="profileEnergy"></div></div></div>
+    <div class="detail-row"><div class="detail-icon">＠</div><div class="detail-info"><div class="detail-label">TELEGRAM USERNAME</div><div class="detail-value" id="profileUsername"></div></div></div>
+    <div class="detail-row"><div class="detail-icon">⌂</div><div class="detail-info"><div class="detail-label">COMMUNITY</div><div class="detail-value">JUHOTZ — The Playhouse</div></div></div>
    </div>
-
-   <div class="profile-note">
-    <div class="detail-label">A LITTLE ABOUT THIS COLOR</div>
-    <div id="profileAbout"></div>
-   </div>
-   <div class="profile-quote">
-    <div class="quote-label">SIGNATURE QUOTE</div>
-    <p id="profileQuote"></p>
-   </div>
+   <div class="profile-note"><div class="detail-label">A LITTLE ABOUT THIS COLOR</div><div id="profileAbout"></div></div>
+   <div class="profile-quote"><div class="quote-label">SIGNATURE QUOTE</div><p id="profileQuote"></p></div>
   </div>
  </div>
 </section>
 
-<!-- ARCHIVE -->
 <section id="archive" class="page">
  <span class="stamp">A COLLECTION OF LITTLE THINGS</span>
  <div class="section-heading"><h2>THE ARCHIVE</h2><span>MEMORY LANE</span></div>
@@ -313,100 +280,104 @@ footer p{font-size:11px;letter-spacing:1px}
  </div>
 </section>
 
-<!-- GAMES -->
+<!-- JUHOTZ GAMES -->
 <section id="games" class="page">
- <span class="stamp">PICK YOUR PLAYGROUND</span>
- <div class="section-heading"><h2>THE GAME ROOM</h2><span>JUHOTZ ARCADE</span></div>
- <p class="games-intro">Choose a game below. Each game has its own little challenge. Pick one, read the instructions, and press start when you're ready!</p>
-
- <div id="gameSelection" class="game-grid">
-  <article class="game-card">
-   <span class="game-emoji">🌀</span>
-   <h3>THE MAZE</h3>
-   <p>Find your way through the twists and turns. Reach the green exit to win!</p>
-   <button onclick="selectGame('maze')">CHOOSE THIS GAME ↗</button>
-  </article>
-  <article class="game-card">
-   <span class="game-emoji">⭕</span>
-   <h3>TIC TAC TOE</h3>
-   <p>Challenge the computer in this classic X and O game. Get three in a row!</p>
-   <button onclick="selectGame('ttt')">CHOOSE THIS GAME ↗</button>
-  </article>
-  <article class="game-card">
-   <span class="game-emoji">✊</span>
-   <h3>ROCK PAPER SCISSORS</h3>
-   <p>Choose your move and see if you can beat the computer. Best of luck!</p>
-   <button onclick="selectGame('rps')">CHOOSE THIS GAME ↗</button>
-  </article>
-  <article class="game-card">
-   <span class="game-emoji">🧠</span>
-   <h3>MEMORY MATCH</h3>
-   <p>Flip the cards and find all matching pairs. Remember where each symbol is!</p>
-   <button onclick="selectGame('memory')">CHOOSE THIS GAME ↗</button>
-  </article>
+ <div class="games-hero">
+  <span class="stamp">JUHOTZ® ARCADE CLUB</span>
+  <div class="game-star">✳</div>
+  <h1>THE<br>PLAYGROUND.</h1>
+  <p>Four little challenges, endless chances to climb the scoreboard. Pick your game, beat the levels and make your name count.</p>
  </div>
 
- <!-- GAME INTRO: shown after choosing, before starting -->
+ <div class="player-panel">
+  <div class="player-box">
+   <label for="playerName">YOUR PLAYER NAME / CODENAME</label>
+   <input id="playerName" maxlength="18" placeholder="Type your nickname..." autocomplete="nickname">
+  </div>
+  <div class="player-box">
+   <label>YOUR TOTAL SCORE</label>
+   <div class="player-stat" id="totalPlayerScore">0 PTS</div>
+   <small id="playerLevelLabel">Ready to play?</small>
+  </div>
+ </div>
+
+ <div class="section-heading"><h2>CHOOSE YOUR GAME</h2><span>LET'S PLAY ↘</span></div>
+ <p class="games-intro">Choose a game first. Each game has five levels. Clear a level to earn points and unlock the next challenge!</p>
+
+ <div id="gameSelection" class="game-grid">
+  <article class="game-card"><span class="game-emoji">🌀</span><h3>THE MAZE</h3><p>Find the exit, avoid dead ends and beat the clock. Each level gets trickier!</p><button onclick="selectGame('maze')">CHOOSE THIS GAME ↗</button></article>
+  <article class="game-card"><span class="game-emoji">⭕</span><h3>TIC TAC TOE</h3><p>Challenge the computer. Win each round to climb through the levels.</p><button onclick="selectGame('ttt')">CHOOSE THIS GAME ↗</button></article>
+  <article class="game-card"><span class="game-emoji">✊</span><h3>ROCK PAPER SCISSORS</h3><p>Beat the computer in a series of rounds. Can you complete every level?</p><button onclick="selectGame('rps')">CHOOSE THIS GAME ↗</button></article>
+  <article class="game-card"><span class="game-emoji">🧠</span><h3>MEMORY MATCH</h3><p>Find every matching pair. Higher levels mean more symbols to remember.</p><button onclick="selectGame('memory')">CHOOSE THIS GAME ↗</button></article>
+ </div>
+
  <div id="gameIntro" class="game-screen">
   <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
   <h3 id="selectedGameTitle"></h3>
   <p class="game-instructions" id="selectedGameInstructions"></p>
+  <div class="level-banner"><span id="introLevel">LEVEL 1 / 5</span><span id="introBest">BEST: 0 PTS</span></div>
   <button class="start-game" onclick="startSelectedGame()">START GAME ↗</button>
  </div>
 
- <!-- MAZE GAME -->
  <div id="mazeGame" class="game-screen">
   <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
   <h3>THE MAZE 🌀</h3>
-  <p class="game-instructions">Move the red player to the green exit. Use your keyboard arrow keys or the buttons below.</p>
+  <div class="level-banner"><span id="mazeLevel">LEVEL 1</span><span id="mazePoints">0 PTS</span></div>
+  <div class="level-progress"><span id="mazeProgress"></span></div>
+  <p class="game-instructions">Move the red player to the green exit. Use your keyboard arrow keys or the direction buttons.</p>
   <div class="game-status" id="mazeStatus">Find the exit!</div>
   <div class="game-board maze-board" id="mazeBoard"></div>
   <div class="maze-controls">
-   <button onclick="moveMaze(0,-1)">↑</button>
-   <button onclick="moveMaze(-1,0)">←</button>
-   <button onclick="moveMaze(0,1)">↓</button>
-   <button onclick="moveMaze(1,0)">→</button>
+   <button onclick="moveMaze(0,-1)">↑</button><button onclick="moveMaze(-1,0)">←</button><button onclick="moveMaze(0,1)">↓</button><button onclick="moveMaze(1,0)">→</button>
   </div>
-  <div style="text-align:center"><button class="game-action" onclick="resetMaze()">RESTART MAZE</button></div>
+  <div style="text-align:center"><button class="game-action" onclick="resetMaze()">RESTART LEVEL</button></div>
  </div>
 
- <!-- TIC TAC TOE -->
  <div id="tttGame" class="game-screen">
   <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
   <h3>TIC TAC TOE ⭕</h3>
-  <p class="game-instructions">You are X. The computer is O. Get three symbols in a row to win.</p>
+  <div class="level-banner"><span id="tttLevel">LEVEL 1</span><span id="tttPoints">0 PTS</span></div>
+  <div class="level-progress"><span id="tttProgress"></span></div>
+  <p class="game-instructions">You are X. The computer is O. Get three in a row to win this level.</p>
   <div class="game-status" id="tttStatus">Your turn — X</div>
   <div class="game-board ttt-board" id="tttBoard"></div>
-  <div style="text-align:center"><button class="game-action" onclick="resetTtt()">PLAY AGAIN</button></div>
+  <div style="text-align:center"><button class="game-action" onclick="resetTtt()">RESTART LEVEL</button></div>
  </div>
 
- <!-- ROCK PAPER SCISSORS -->
  <div id="rpsGame" class="game-screen">
   <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
   <h3>ROCK PAPER SCISSORS ✊</h3>
-  <p class="game-instructions">Choose rock, paper or scissors. Rock beats scissors, scissors beat paper, and paper beats rock.</p>
+  <div class="level-banner"><span id="rpsLevel">LEVEL 1</span><span id="rpsPoints">0 PTS</span></div>
+  <div class="level-progress"><span id="rpsProgress"></span></div>
+  <p class="game-instructions">Win the required number of rounds to clear the level. A tie does not count.</p>
   <div class="game-status" id="rpsStatus">Make your move!</div>
   <div class="rps-options">
-   <button onclick="playRps('Rock')">✊</button>
-   <button onclick="playRps('Paper')">✋</button>
-   <button onclick="playRps('Scissors')">✌️</button>
+   <button onclick="playRps('Rock')">✊</button><button onclick="playRps('Paper')">✋</button><button onclick="playRps('Scissors')">✌️</button>
   </div>
-  <div class="game-status" id="rpsScore">You: 0 — Computer: 0</div>
-  <div style="text-align:center"><button class="game-action" onclick="resetRps()">RESET SCORE</button></div>
+  <div class="game-status" id="rpsScore">Wins: 0</div>
+  <div style="text-align:center"><button class="game-action" onclick="resetRps()">RESTART LEVEL</button></div>
  </div>
 
- <!-- MEMORY MATCH -->
  <div id="memoryGame" class="game-screen">
   <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
   <h3>MEMORY MATCH 🧠</h3>
-  <p class="game-instructions">Flip two cards at a time. Find all matching pairs to finish the game.</p>
+  <div class="level-banner"><span id="memoryLevel">LEVEL 1</span><span id="memoryPoints">0 PTS</span></div>
+  <div class="level-progress"><span id="memoryProgress"></span></div>
+  <p class="game-instructions">Flip two cards at a time and find every matching pair. Complete the board to clear the level.</p>
   <div class="game-status" id="memoryStatus">Find the matching pairs!</div>
   <div class="game-board memory-board" id="memoryBoard"></div>
-  <div style="text-align:center"><button class="game-action" onclick="resetMemory()">SHUFFLE & RESTART</button></div>
+  <div style="text-align:center"><button class="game-action" onclick="resetMemory()">RESTART LEVEL</button></div>
+ </div>
+
+ <div class="leaderboard">
+  <div class="leaderboard-head"><h3>THE CROWD ✷</h3><span>TOP 10 PLAYERS</span></div>
+  <p class="games-intro">The highest-scoring players in the JUHOTZ playground.</p>
+  <div id="leaderboardRows"><div class="rank-empty">Loading leaderboard...</div></div>
+  <p class="leaderboard-note" id="leaderboardNote">Global leaderboard requires an internet connection.</p>
+  <button class="game-action" onclick="loadLeaderboard()">REFRESH RANKING ↻</button>
  </div>
 </section>
 
-<!-- GUESTBOOK -->
 <section id="guestbook" class="page">
  <span class="stamp">LEAVE A LITTLE SOMETHING</span>
  <div class="section-heading"><h2>GUESTBOOK</h2><span>YOUR WORDS MATTER</span></div>
@@ -432,7 +403,7 @@ footer p{font-size:11px;letter-spacing:1px}
 
 <script>
 /* MEMBER DATABASE */
-const residents = [
+const residents=[
 {name:"Zidane",username:"@juhomn",title:"Mint Mess",identity:"THE FRESH-MINDED MISCHIEF",color:"#98D8B5",text:"#202020",photo:"zidane.jpg.JPG",colorAbout:"Mint is a refreshing shade that represents new beginnings, lighthearted moments and a touch of playful unpredictability.",energy:"Fresh thoughts, messy moments and endless possibilities.",about:"Not everything has to be perfectly arranged to be beautiful. Sometimes, the best things come from a little mess, a random idea and a moment that nobody planned.",quote:"A little mess never hurt the magic."},
 {name:"Jaisha",username:"@Zlhuxun",title:"Tangerine Toss",identity:"THE CITRUS DAYDREAMER",color:"#F28B38",text:"#202020",photo:"jaisha.jpg.JPG",colorAbout:"Tangerine carries the warmth of sunshine, the sweetness of summer and the bright spirit of a carefree afternoon.",energy:"Sunshine thoughts, spontaneous laughter and a little mischief.",about:"Life feels better when there's room for laughter, new adventures and unexpected discoveries. Tangerine Toss is a reminder to enjoy every little detour along the way.",quote:"Stay sweet, stay bright, stay a little unpredictable."},
 {name:"Finni",username:"@Zhusxun",title:"Lemon Lush",identity:"THE GOLDEN LITTLE WONDER",color:"#FFE34F",text:"#202020",photo:"finni.jpg.JPG",colorAbout:"Lemon yellow represents sunshine, curiosity, cheerful discoveries and the golden glow of little everyday wonders.",energy:"Golden afternoons, curious thoughts and endless sunshine.",about:"There is always something worth discovering, even in the smallest corners of an ordinary day. Lemon Lush celebrates curiosity and the beauty of seeing things differently.",quote:"Keep a little sunshine in your pocket."},
@@ -468,7 +439,6 @@ residents.forEach((person,index)=>{
  grid.appendChild(card);
 });
 
-/* OPEN PROFILE — PERSONALITY REMOVED */
 function openProfile(index){
  const person=residents[index];
  document.getElementById("profileCover").style.setProperty("--profile-color",person.color);
@@ -493,68 +463,235 @@ function showPage(id){
  const selected=document.getElementById(id);
  if(!selected)return;
  selected.classList.add("active");
- document.querySelectorAll(".menu button").forEach(btn=>{
-  btn.classList.toggle("active",btn.dataset.page===id);
- });
+ document.querySelectorAll(".menu button").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===id));
  window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="games")loadLeaderboard();
 }
-document.querySelectorAll(".menu button").forEach(button=>{
- button.addEventListener("click",()=>showPage(button.dataset.page));
-});
+document.querySelectorAll(".menu button").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
 
-/* GAME SELECTION */
+/* SUPABASE CONFIGURATION — FILL THESE TWO VALUES */
+const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+
+const playerInput=document.getElementById("playerName");
+const totalScoreDisplay=document.getElementById("totalPlayerScore");
+const playerLevelLabel=document.getElementById("playerLevelLabel");
 let selectedGame="";
+let currentLevel=1;
+let sessionScore=0;
+let completedLevels={maze:0,ttt:0,rps:0,memory:0};
+let gameFinished=false;
+let playerTotals={};
+
 const gameInfo={
- maze:{title:"THE MAZE 🌀",instructions:"Guide the red square through the maze and reach the green exit. Use the arrow keys on your keyboard or the direction buttons. You can restart whenever you want."},
- ttt:{title:"TIC TAC TOE ⭕",instructions:"You will play as X and the computer will play as O. Take turns by choosing an empty square. The first to get three symbols in a row wins."},
- rps:{title:"ROCK PAPER SCISSORS ✊",instructions:"Choose rock, paper or scissors. The computer will make its choice too. Rock beats scissors, scissors beat paper, and paper beats rock."},
- memory:{title:"MEMORY MATCH 🧠",instructions:"There are eight matching pairs hidden in the cards. Flip two cards at a time and remember their positions. Match every pair to win."}
+ maze:{title:"THE MAZE 🌀",instructions:"Find the exit to clear the level. Every level gives you a new maze. Finish faster to earn more points."},
+ ttt:{title:"TIC TAC TOE ⭕",instructions:"You are X and the computer is O. Win the round to clear the level. The computer gets more challenging as you progress."},
+ rps:{title:"ROCK PAPER SCISSORS ✊",instructions:"Win the required number of rounds to clear each level. Ties do not count."},
+ memory:{title:"MEMORY MATCH 🧠",instructions:"Find every matching pair. Each new level adds more cards. Fewer moves earn more points."}
 };
+
+function playerName(){
+ return playerInput.value.trim().slice(0,18);
+}
+function getGameBest(game){
+ return completedLevels[game]||0;
+}
+function updatePlayerPanel(){
+ const name=playerName();
+ const localTotal=Number(localStorage.getItem("juhotzScore_"+name)||0);
+ totalScoreDisplay.textContent=localTotal+" PTS";
+ playerLevelLabel.textContent=name?"PLAYER: "+name:"Enter your codename to play";
+}
+playerInput.addEventListener("input",updatePlayerPanel);
+updatePlayerPanel();
+
 function selectGame(game){
+ if(!playerName()){
+  alert("Please enter your player name first!");
+  playerInput.focus();
+  return;
+ }
  selectedGame=game;
+ currentLevel=Math.min(5,(completedLevels[game]||0)+1);
  document.getElementById("gameSelection").classList.add("hidden");
  document.getElementById("gameIntro").classList.add("active");
  document.getElementById("selectedGameTitle").textContent=gameInfo[game].title;
  document.getElementById("selectedGameInstructions").textContent=gameInfo[game].instructions;
+ document.getElementById("introLevel").textContent="LEVEL "+currentLevel+" / 5";
+ document.getElementById("introBest").textContent="CLEARED: "+(completedLevels[game]||0)+" / 5";
 }
+
 function hideAllGameScreens(){
- ["gameIntro","mazeGame","tttGame","rpsGame","memoryGame"].forEach(id=>{
-  document.getElementById(id).classList.remove("active");
- });
+ ["gameIntro","mazeGame","tttGame","rpsGame","memoryGame"].forEach(id=>document.getElementById(id).classList.remove("active"));
 }
 function backToGames(){
  hideAllGameScreens();
  document.getElementById("gameSelection").classList.remove("hidden");
  selectedGame="";
+ gameFinished=true;
 }
 function startSelectedGame(){
  hideAllGameScreens();
+ gameFinished=false;
+ sessionScore=0;
  if(selectedGame==="maze"){document.getElementById("mazeGame").classList.add("active");resetMaze()}
  if(selectedGame==="ttt"){document.getElementById("tttGame").classList.add("active");resetTtt()}
  if(selectedGame==="rps"){document.getElementById("rpsGame").classList.add("active");resetRps()}
  if(selectedGame==="memory"){document.getElementById("memoryGame").classList.add("active");resetMemory()}
 }
 
-/* MAZE */
-const mazeMap=[
- [0,1,0,0,0,1,0,0,0],
- [0,1,0,1,0,1,0,1,0],
- [0,0,0,1,0,0,0,1,0],
- [1,1,0,1,1,1,0,1,0],
- [0,0,0,0,0,1,0,0,0],
- [0,1,1,1,0,1,1,1,0],
- [0,0,0,1,0,0,0,1,0],
- [1,1,0,1,1,1,0,1,0],
- [0,0,0,0,0,0,0,1,0]
+function setGameProgress(prefix,score){
+ document.getElementById(prefix+"Points").textContent=score+" PTS";
+ document.getElementById(prefix+"Progress").style.width=(currentLevel/5*100)+"%";
+}
+
+function completeLevel(basePoints,message){
+ if(gameFinished)return;
+ gameFinished=true;
+ const bonus=Math.max(0,basePoints);
+ sessionScore=bonus;
+ const name=playerName();
+ const key="juhotzScore_"+name;
+ const total=Number(localStorage.getItem(key)||0)+bonus;
+ localStorage.setItem(key,total);
+ completedLevels[selectedGame]=Math.max(completedLevels[selectedGame]||0,currentLevel);
+ localStorage.setItem("juhotzLevels_"+name,JSON.stringify(completedLevels));
+ updatePlayerPanel();
+
+ const next=currentLevel<5?currentLevel+1:null;
+ const status=document.getElementById(selectedGame==="maze"?"mazeStatus":selectedGame==="ttt"?"tttStatus":selectedGame==="rps"?"rpsStatus":"memoryStatus");
+ status.textContent=message+" +"+bonus+" points! "+(next?"Next level unlocked!":"You cleared all five levels!");
+ playerLevelLabel.textContent="LEVEL "+(next||5)+" CLEARED!";
+ submitScore(name,selectedGame,bonus,total);
+}
+
+function submitScore(name,game,score,total){
+ if(!name||score<=0)return;
+ if(!SUPABASE_URL.startsWith("https://")||SUPABASE_ANON_KEY==="YOUR_SUPABASE_ANON_KEY"){
+  document.getElementById("leaderboardNote").textContent="Local score saved on this device. Connect Supabase to publish it to the global leaderboard.";
+  return;
+ }
+ fetch(SUPABASE_URL+"/rest/v1/juhotz_scores",{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":SUPABASE_ANON_KEY,
+   "Authorization":"Bearer "+SUPABASE_ANON_KEY,
+   "Prefer":"return=minimal"
+  },
+  body:JSON.stringify({player_name:name,game:game,score:score})
+ }).then(response=>{
+  if(!response.ok)throw new Error("Score upload failed");
+  document.getElementById("leaderboardNote").textContent="Your score has been submitted to the JUHOTZ global leaderboard!";
+  loadLeaderboard();
+ }).catch(()=>{
+  document.getElementById("leaderboardNote").textContent="Could not upload score. Check your internet connection and Supabase settings.";
+ });
+}
+
+async function loadLeaderboard(){
+ const rows=document.getElementById("leaderboardRows");
+ if(!SUPABASE_URL.startsWith("https://")||SUPABASE_ANON_KEY==="YOUR_SUPABASE_ANON_KEY"){
+  rows.innerHTML='<div class="rank-empty">Global leaderboard is waiting to be connected.</div>';
+  document.getElementById("leaderboardNote").textContent="Scores are currently saved only on the player's own device. Connect Supabase for a shared ranking.";
+  return;
+ }
+ rows.innerHTML='<div class="rank-empty">Loading players...</div>';
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/juhotz_scores?select=player_name,score&order=score.desc&limit=1000",{
+   headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY}
+  });
+  if(!response.ok)throw new Error("Unable to load ranking");
+  const data=await response.json();
+  const totals={};
+  data.forEach(item=>{
+   const name=item.player_name;
+   totals[name]=(totals[name]||0)+Number(item.score||0);
+  });
+  const ranking=Object.entries(totals).map(([name,score])=>({name,score})).sort((a,b)=>b.score-a.score).slice(0,10);
+  if(!ranking.length){
+   rows.innerHTML='<div class="rank-empty">No players yet. Be the first to make the leaderboard!</div>';
+  }else{
+   rows.innerHTML="";
+   ranking.forEach((player,index)=>{
+    const row=document.createElement("div");
+    row.className="rank-row";
+    const number=document.createElement("div");number.className="rank-number";number.textContent=String(index+1).padStart(2,"0");
+    const name=document.createElement("div");name.className="rank-name";name.textContent=player.name;
+    const score=document.createElement("div");score.className="rank-score";score.textContent=player.score.toLocaleString()+" PTS";
+    row.append(number,name,score);rows.appendChild(row);
+   });
+  }
+  document.getElementById("leaderboardNote").textContent="Global ranking · Scores from all games are combined by player name.";
+ }catch(error){
+  rows.innerHTML='<div class="rank-empty">Could not load the leaderboard right now.</div>';
+  document.getElementById("leaderboardNote").textContent="Check your Supabase connection and table permissions.";
+ }
+}
+
+/* MAZE — FIVE LEVELS */
+const mazeMaps=[
+[
+[0,1,0,0,0,1,0,0,0],
+[0,1,0,1,0,1,0,1,0],
+[0,0,0,1,0,0,0,1,0],
+[1,1,0,1,1,1,0,1,0],
+[0,0,0,0,0,1,0,0,0],
+[0,1,1,1,0,1,1,1,0],
+[0,0,0,1,0,0,0,1,0],
+[1,1,0,1,1,1,0,1,0],
+[0,0,0,0,0,0,0,1,0]
+],
+[
+[0,0,1,0,0,0,1,0,0],
+[1,0,1,0,1,0,1,0,1],
+[0,0,0,0,1,0,0,0,0],
+[0,1,1,0,1,1,1,1,0],
+[0,0,0,0,0,0,0,1,0],
+[1,1,0,1,1,1,0,1,0],
+[0,0,0,0,0,1,0,0,0],
+[0,1,1,1,0,1,1,1,0],
+[0,0,0,1,0,0,0,0,0]
+],
+[
+[0,0,1,0,0,0,0,1,0],
+[1,0,1,0,1,1,0,1,0],
+[0,0,0,0,0,1,0,0,0],
+[0,1,1,1,0,1,1,1,0],
+[0,0,0,1,0,0,0,0,0],
+[1,1,0,1,1,1,0,1,1],
+[0,0,0,0,0,0,0,0,0],
+[0,1,1,1,1,1,1,1,0],
+[0,0,0,0,0,0,0,0,0]
+],
+[
+[0,1,0,0,0,1,0,0,0],
+[0,1,0,1,0,1,0,1,0],
+[0,0,0,1,0,0,0,1,0],
+[1,1,0,1,1,1,0,1,0],
+[0,0,0,0,0,1,0,0,0],
+[0,1,1,1,0,1,1,1,0],
+[0,0,0,1,0,0,0,1,0],
+[1,1,0,1,1,1,0,1,0],
+[0,0,0,0,0,0,0,0,0]
+],
+[
+[0,0,0,1,0,0,0,1,0],
+[1,1,0,1,0,1,0,1,0],
+[0,0,0,0,0,1,0,0,0],
+[0,1,1,1,1,1,1,1,0],
+[0,0,0,0,0,0,0,1,0],
+[1,1,1,1,0,1,0,1,0],
+[0,0,0,0,0,1,0,0,0],
+[0,1,1,1,0,1,1,1,0],
+[0,0,0,0,0,0,0,0,0]
+]
 ];
-let mazePlayer={x:0,y:0};
-let mazeWon=false;
+let mazeMap=mazeMaps[0],mazePlayer={x:0,y:0},mazeWon=false,mazeMoves=0;
 function drawMaze(){
- const board=document.getElementById("mazeBoard");
- board.innerHTML="";
+ const board=document.getElementById("mazeBoard");board.innerHTML="";
  mazeMap.forEach((row,y)=>row.forEach((cell,x)=>{
-  const div=document.createElement("div");
-  div.className="maze-cell";
+  const div=document.createElement("div");div.className="maze-cell";
   if(cell===1)div.classList.add("wall");
   else if(x===mazePlayer.x&&y===mazePlayer.y)div.classList.add("player");
   else if(x===8&&y===8)div.classList.add("goal");
@@ -562,173 +699,155 @@ function drawMaze(){
  }));
 }
 function resetMaze(){
- mazePlayer={x:0,y:0};mazeWon=false;
- document.getElementById("mazeStatus").textContent="Find the green exit!";
- drawMaze();
+ mazeMap=mazeMaps[currentLevel-1];mazePlayer={x:0,y:0};mazeWon=false;mazeMoves=0;gameFinished=false;
+ document.getElementById("mazeLevel").textContent="LEVEL "+currentLevel;
+ document.getElementById("mazeStatus").textContent="Find the green exit! Moves: 0";
+ setGameProgress("maze",0);drawMaze();
 }
 function moveMaze(dx,dy){
- if(mazeWon)return;
+ if(mazeWon||gameFinished||!document.getElementById("mazeGame").classList.contains("active"))return;
  const nx=mazePlayer.x+dx,ny=mazePlayer.y+dy;
  if(nx<0||ny<0||nx>8||ny>8||mazeMap[ny][nx]===1)return;
- mazePlayer={x:nx,y:ny};
+ mazePlayer={x:nx,y:ny};mazeMoves++;
  if(nx===8&&ny===8){
   mazeWon=true;
-  document.getElementById("mazeStatus").textContent="🎉 You escaped the maze! Well done!";
+  const points=Math.max(50,300-mazeMoves*2+currentLevel*30);
+  drawMaze();
+  completeLevel(points,"🎉 You escaped the maze!");
  }else{
-  document.getElementById("mazeStatus").textContent="Keep going! Find the green exit.";
+  document.getElementById("mazeStatus").textContent="Keep going! Moves: "+mazeMoves;
+  drawMaze();
  }
- drawMaze();
 }
 document.addEventListener("keydown",event=>{
  if(!document.getElementById("mazeGame").classList.contains("active"))return;
  const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
- if(keys[event.key]){
-  event.preventDefault();
-  moveMaze(...keys[event.key]);
- }
+ if(keys[event.key]){event.preventDefault();moveMaze(...keys[event.key])}
 });
 
 /* TIC TAC TOE */
 let tttCells=[],tttOver=false;
 function resetTtt(){
- tttCells=Array(9).fill("");tttOver=false;
+ tttCells=Array(9).fill("");tttOver=false;gameFinished=false;
+ document.getElementById("tttLevel").textContent="LEVEL "+currentLevel;
  document.getElementById("tttStatus").textContent="Your turn — X";
- drawTtt();
+ setGameProgress("ttt",0);drawTtt();
 }
 function drawTtt(){
  const board=document.getElementById("tttBoard");board.innerHTML="";
  tttCells.forEach((value,index)=>{
-  const btn=document.createElement("button");
-  btn.className="ttt-cell";btn.textContent=value;
-  btn.addEventListener("click",()=>tttMove(index));
-  board.appendChild(btn);
+  const btn=document.createElement("button");btn.className="ttt-cell";btn.textContent=value;
+  btn.disabled=!!value||tttOver||gameFinished;
+  btn.addEventListener("click",()=>tttMove(index));board.appendChild(btn);
  });
 }
 function checkTtt(){
  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
- for(const line of wins){
-  const [a,b,c]=line;
-  if(tttCells[a]&&tttCells[a]===tttCells[b]&&tttCells[a]===tttCells[c])return tttCells[a];
- }
+ for(const line of wins){const [a,b,c]=line;if(tttCells[a]&&tttCells[a]===tttCells[b]&&tttCells[a]===tttCells[c])return tttCells[a]}
  return tttCells.every(Boolean)?"draw":null;
-}
-function tttMove(index){
- if(tttOver||tttCells[index])return;
- tttCells[index]="X";
- let result=checkTtt();
- if(result){finishTtt(result);return}
- const available=tttCells.map((v,i)=>v===""?i:null).filter(v=>v!==null);
- if(available.length){
-  const choice=available[Math.floor(Math.random()*available.length)];
-  tttCells[choice]="O";
- }
- result=checkTtt();
- if(result)finishTtt(result);
- else document.getElementById("tttStatus").textContent="Your turn — X";
- drawTtt();
 }
 function finishTtt(result){
  tttOver=true;
- document.getElementById("tttStatus").textContent=
-  result==="X"?"🎉 You win!":result==="O"?"The computer wins. Try again!":"It's a draw!";
+ if(result==="X")completeLevel(250+currentLevel*50,"🎉 You win!");
+ else document.getElementById("tttStatus").textContent=result==="O"?"Computer wins. Restart the level to try again!":"It's a draw. Restart the level to try again!";
+ drawTtt();
+}
+function tttMove(index){
+ if(tttOver||gameFinished||tttCells[index])return;
+ tttCells[index]="X";let result=checkTtt();
+ if(result){finishTtt(result);return}
+ const available=tttCells.map((v,i)=>v===""?i:null).filter(v=>v!==null);
+ if(available.length){
+  const choice=available[Math.floor(Math.random()*available.length)];tttCells[choice]="O";
+ }
+ result=checkTtt();if(result)finishTtt(result);
+ else document.getElementById("tttStatus").textContent="Your turn — X";
  drawTtt();
 }
 
 /* ROCK PAPER SCISSORS */
-let rpsYou=0,rpsComputer=0;
+let rpsWins=0,rpsLosses=0;
 function resetRps(){
- rpsYou=0;rpsComputer=0;
+ rpsWins=0;rpsLosses=0;gameFinished=false;
+ document.getElementById("rpsLevel").textContent="LEVEL "+currentLevel;
  document.getElementById("rpsStatus").textContent="Make your move!";
- document.getElementById("rpsScore").textContent="You: 0 — Computer: 0";
+ document.getElementById("rpsScore").textContent="Wins: 0 / "+(currentLevel+1);
+ setGameProgress("rps",0);
 }
 function playRps(choice){
+ if(gameFinished)return;
  const options=["Rock","Paper","Scissors"];
  const computer=options[Math.floor(Math.random()*3)];
  let result="";
  if(choice===computer)result="It's a tie!";
  else if((choice==="Rock"&&computer==="Scissors")||(choice==="Paper"&&computer==="Rock")||(choice==="Scissors"&&computer==="Paper")){
-  result="You win this round!";rpsYou++;
- }else{result="Computer wins this round!";rpsComputer++}
+  result="You win this round!";rpsWins++;
+ }else{result="Computer wins this round!";rpsLosses++}
  document.getElementById("rpsStatus").textContent=`You chose ${choice}. Computer chose ${computer}. ${result}`;
- document.getElementById("rpsScore").textContent=`You: ${rpsYou} — Computer: ${rpsComputer}`;
+ document.getElementById("rpsScore").textContent=`Wins: ${rpsWins} / ${currentLevel+1}`;
+ setGameProgress("rps",rpsWins/(currentLevel+1)*100);
+ if(rpsWins>=currentLevel+1){
+  completeLevel(200+currentLevel*75,"🎉 Level cleared!");
+ }else if(rpsLosses>=currentLevel+2){
+  gameFinished=true;document.getElementById("rpsStatus").textContent+=" Too many losses. Restart this level!";
+ }
 }
 
 /* MEMORY MATCH */
-const memorySymbols=["🍒","⭐","🎈","🍋","🌈","🍀","🎲","🧁"];
+const memorySymbols=["🍒","⭐","🎈","🍋","🌈","🍀","🎲","🧁","🍉","🐸","🎧","🦋"];
 let memoryDeck=[],memoryFirst=null,memoryLock=false,memoryMatches=0,memoryMoves=0;
 function resetMemory(){
- memoryDeck=[...memorySymbols,...memorySymbols].sort(()=>Math.random()-.5);
- memoryFirst=null;memoryLock=false;memoryMatches=0;memoryMoves=0;
- document.getElementById("memoryStatus").textContent="Find the matching pairs! Moves: 0";
- drawMemory();
+ const pairCount=Math.min(4+currentLevel, memorySymbols.length);
+ const chosen=memorySymbols.slice(0,pairCount);
+ memoryDeck=[...chosen,...chosen].sort(()=>Math.random()-.5).map(value=>({value,open:false,matched:false}));
+ memoryFirst=null;memoryLock=false;memoryMatches=0;memoryMoves=0;gameFinished=false;
+ document.getElementById("memoryLevel").textContent="LEVEL "+currentLevel;
+ document.getElementById("memoryStatus").textContent="Find "+pairCount+" matching pairs! Moves: 0";
+ document.getElementById("memoryBoard").style.gridTemplateColumns="repeat(4,65px)";
+ setGameProgress("memory",0);drawMemory();
 }
 function drawMemory(){
  const board=document.getElementById("memoryBoard");board.innerHTML="";
- memoryDeck.forEach((symbol,index)=>{
-  const btn=document.createElement("button");
-  btn.className="memory-card";
-  btn.textContent=symbol.open||symbol.matched?symbol:"?";
-  if(symbol.open)btn.classList.add("flipped");
-  if(symbol.matched)btn.classList.add("matched");
-  btn.disabled=!!symbol.open||!!symbol.matched||memoryLock;
-  btn.addEventListener("click",()=>flipMemory(index));
-  board.appendChild(btn);
+ memoryDeck.forEach((card,index)=>{
+  const btn=document.createElement("button");btn.className="memory-card";
+  btn.textContent=card.open||card.matched?card.value:"?";
+  if(card.open)btn.classList.add("flipped");
+  if(card.matched)btn.classList.add("matched");
+  btn.disabled=card.open||card.matched||memoryLock||gameFinished;
+  btn.addEventListener("click",()=>flipMemory(index));board.appendChild(btn);
  });
 }
 function flipMemory(index){
- if(memoryLock||memoryDeck[index].open||memoryDeck[index].matched)return;
- memoryDeck[index]={...memoryDeck[index],open:true};
- if(memoryFirst===null){
-  memoryFirst=index;
- }else{
-  memoryMoves++;
-  const first=memoryDeck[memoryFirst];
-  const second=memoryDeck[index];
-  if(first===second||first.value===second.value){
-   memoryDeck[memoryFirst].matched=true;
-   memoryDeck[index].matched=true;
-   memoryMatches++;
-   memoryFirst=null;
-   if(memoryMatches===8)document.getElementById("memoryStatus").textContent=`🎉 All pairs matched in ${memoryMoves} moves!`;
-   else document.getElementById("memoryStatus").textContent=`Great match! Moves: ${memoryMoves}`;
-  }else{
-   memoryLock=true;
-   const previous=memoryFirst;
-   memoryFirst=null;
-   drawMemory();
-   setTimeout(()=>{
-    memoryDeck[previous]={...memoryDeck[previous],open:false};
-    memoryDeck[index]={...memoryDeck[index],open:false};
-    memoryLock=false;
-    document.getElementById("memoryStatus").textContent=`Try again! Moves: ${memoryMoves}`;
-    drawMemory();
-   },850);
-   drawMemory();
-   return;
+ if(memoryLock||gameFinished||memoryDeck[index].open||memoryDeck[index].matched)return;
+ memoryDeck[index].open=true;
+ if(memoryFirst===null){memoryFirst=index;drawMemory();return}
+ memoryMoves++;
+ const first=memoryDeck[memoryFirst],second=memoryDeck[index];
+ if(first.value===second.value){
+  first.matched=true;second.matched=true;memoryMatches++;memoryFirst=null;
+  const pairCount=memoryDeck.length/2;
+  document.getElementById("memoryStatus").textContent=`Great match! ${memoryMatches}/${pairCount} pairs. Moves: ${memoryMoves}`;
+  setGameProgress("memory",memoryMatches/pairCount*100);
+  drawMemory();
+  if(memoryMatches===pairCount){
+   const points=Math.max(100,400-memoryMoves*5+currentLevel*50);
+   completeLevel(points,"🎉 All pairs matched!");
   }
+ }else{
+  memoryLock=true;const previous=memoryFirst;memoryFirst=null;drawMemory();
+  setTimeout(()=>{
+   memoryDeck[previous].open=false;memoryDeck[index].open=false;memoryLock=false;
+   document.getElementById("memoryStatus").textContent="Not a match. Try again! Moves: "+memoryMoves;
+   drawMemory();
+  },850);
  }
- drawMemory();
 }
-
-/* Correct memory card values: store symbols as objects */
-const originalResetMemory=resetMemory;
-resetMemory=function(){
- memoryDeck=[...memorySymbols,...memorySymbols]
-  .sort(()=>Math.random()-.5)
-  .map(value=>({value,open:false,matched:false}));
- memoryFirst=null;memoryLock=false;memoryMatches=0;memoryMoves=0;
- document.getElementById("memoryStatus").textContent="Find the matching pairs! Moves: 0";
- drawMemory();
-};
 
 /* GUESTBOOK */
 const form=document.getElementById("guestForm");
 const messages=document.getElementById("messages");
 let guestNotes=[];
-try{
- guestNotes=JSON.parse(localStorage.getItem("juhotzNotes")||"[]");
- if(!Array.isArray(guestNotes))guestNotes=[];
-}catch(error){guestNotes=[]}
+try{guestNotes=JSON.parse(localStorage.getItem("juhotzNotes")||"[]");if(!Array.isArray(guestNotes))guestNotes=[]}catch(error){guestNotes=[]}
 function renderMessages(){
  messages.innerHTML="";
  guestNotes.forEach(note=>{
@@ -744,11 +863,19 @@ form.addEventListener("submit",event=>{
  const message=document.getElementById("guestMessage").value.trim();
  if(!name||!message)return;
  guestNotes.unshift({name,message});
- try{localStorage.setItem("juhotzNotes",JSON.stringify(guestNotes))}
- catch(error){alert("Unable to save your message in this browser.")}
+ try{localStorage.setItem("juhotzNotes",JSON.stringify(guestNotes))}catch(error){alert("Unable to save your message in this browser.")}
  renderMessages();form.reset();
 });
 renderMessages();
+
+/* RESTORE PLAYER PROGRESS */
+playerInput.addEventListener("change",()=>{
+ const name=playerName();
+ try{
+  completedLevels=JSON.parse(localStorage.getItem("juhotzLevels_"+name)||'{"maze":0,"ttt":0,"rps":0,"memory":0}');
+ }catch(error){completedLevels={maze:0,ttt:0,rps:0,memory:0}}
+ updatePlayerPanel();
+});
 </script>
 </body>
 </html>

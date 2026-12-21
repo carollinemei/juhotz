@@ -9,78 +9,36 @@
 
 <style>
 :root{
- --ink:#202020;--paper:#fff9ed;--red:#ff493d;
- --yellow:#ffdc45;--blue:#55c5ed;--green:#56a879;
- --pink:#ff79ae;--purple:#9270ef;
+ --ink:#202020;--paper:#fff9ed;--red:#ff493d;--yellow:#ffdc45;
+ --blue:#55c5ed;--green:#56a879;--pink:#ff79ae;--purple:#9270ef;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--paper);color:var(--ink);
- font-family:'DM Sans',sans-serif;overflow-x:hidden;
-}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
 button{font:inherit;cursor:pointer}
-.topline{
- background:var(--ink);color:white;padding:10px 5%;
- display:flex;justify-content:space-between;gap:12px;
- font-size:10px;font-weight:900;letter-spacing:2px;
-}
-header{
- padding:18px 5%;display:flex;justify-content:space-between;
- align-items:center;border-bottom:2px solid var(--ink);
- position:sticky;top:0;background:var(--paper);z-index:10;
-}
+.topline{background:var(--ink);color:white;padding:10px 5%;display:flex;justify-content:space-between;gap:12px;font-size:10px;font-weight:900;letter-spacing:2px}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--paper);z-index:10}
 .logo{font-size:28px;font-weight:900;letter-spacing:-2px}
 .logo span{color:var(--red)}
 .menu{display:flex;gap:8px;flex-wrap:wrap}
-.menu button{
- border:2px solid var(--ink);background:transparent;
- padding:9px 13px;border-radius:30px;font-size:10px;
- font-weight:900;text-transform:uppercase;
-}
+.menu button{border:2px solid var(--ink);background:transparent;padding:9px 13px;border-radius:30px;font-size:10px;font-weight:900;text-transform:uppercase}
 .menu button.active,.menu button:hover{background:var(--yellow)}
 main{max-width:1200px;margin:auto;padding:25px 5% 70px}
 .page{display:none;animation:appear .3s ease}
 .page.active{display:block}
-@keyframes appear{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
-}
-.hero{
- min-height:440px;background:var(--red);border:3px solid var(--ink);
- padding:35px;position:relative;overflow:hidden;
- display:flex;flex-direction:column;justify-content:center;
-}
-.hero-tag{
- background:var(--yellow);padding:8px 13px;font-size:11px;
- font-weight:900;letter-spacing:2px;width:max-content;
- transform:rotate(-3deg);
-}
-.hero h1{
- font-size:clamp(65px,13vw,150px);line-height:.8;
- letter-spacing:-9px;margin:35px 0 20px;font-weight:900;
-}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hero{min-height:440px;background:var(--red);border:3px solid var(--ink);padding:35px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hero-tag{background:var(--yellow);padding:8px 13px;font-size:11px;font-weight:900;letter-spacing:2px;width:max-content;transform:rotate(-3deg)}
+.hero h1{font-size:clamp(65px,13vw,150px);line-height:.8;letter-spacing:-9px;margin:35px 0 20px;font-weight:900}
 .hero h1 span{color:var(--paper)}
 .hero p{font-weight:700;max-width:400px;line-height:1.6}
 .star{position:absolute;right:8%;top:12%;font-size:100px;color:var(--yellow)}
-.big-button{
- border:2px solid var(--ink);background:var(--yellow);
- padding:14px 20px;font-weight:900;text-transform:uppercase;
- box-shadow:5px 5px var(--ink);
-}
+.big-button{border:2px solid var(--ink);background:var(--yellow);padding:14px 20px;font-weight:900;text-transform:uppercase;box-shadow:5px 5px var(--ink)}
 .big-button:active{transform:translate(3px,3px);box-shadow:1px 1px var(--ink)}
-.section-heading{
- display:flex;justify-content:space-between;align-items:end;
- gap:12px;margin:50px 0 20px;border-bottom:3px solid var(--ink);
- padding-bottom:12px;
-}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:50px 0 20px;border-bottom:3px solid var(--ink);padding-bottom:12px}
 .section-heading h2{font-size:clamp(32px,7vw,60px);letter-spacing:-3px;margin:0}
 .section-heading span{font-size:10px;font-weight:900;letter-spacing:2px}
-.stamp{
- display:inline-block;background:var(--ink);color:white;
- padding:7px 11px;font-size:10px;font-weight:900;
- letter-spacing:1px;transform:rotate(-3deg);
-}
+.stamp{display:inline-block;background:var(--ink);color:white;padding:7px 11px;font-size:10px;font-weight:900;letter-spacing:1px;transform:rotate(-3deg)}
 .intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}
 .intro-card{border:2px solid var(--ink);padding:25px;min-height:190px;background:var(--yellow)}
 .intro-card:nth-child(2){background:var(--blue)}
@@ -89,54 +47,28 @@ main{max-width:1200px;margin:auto;padding:25px 5% 70px}
 
 /* RESIDENTS */
 .resident-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:25px}
-.resident{
- background:var(--card-color);color:var(--card-text);
- border:2px solid var(--ink);padding:14px;transition:.25s;overflow:hidden;
-}
+.resident{background:var(--card-color);color:var(--card-text);border:2px solid var(--ink);padding:14px;transition:.25s;overflow:hidden}
 .resident:hover{transform:translateY(-5px) rotate(-1deg)}
 .resident .number{font-size:10px;font-weight:900;letter-spacing:1px}
-.resident-photo{
- width:100%;height:210px;object-fit:cover;display:block;
- margin-top:13px;border:2px solid var(--ink);background:#eee;
-}
+.resident-photo{width:100%;height:210px;object-fit:cover;display:block;margin-top:13px;border:2px solid var(--ink);background:#eee}
 .resident h3{font-size:27px;margin:15px 0 4px;letter-spacing:-1px}
 .resident .handle{font-size:12px;font-weight:700}
-.resident .title{
- display:inline-block;margin-top:13px;background:var(--ink);
- color:white;padding:8px 10px;font-size:9px;font-weight:900;letter-spacing:1px;
-}
+.resident .title{display:inline-block;margin-top:13px;background:var(--ink);color:white;padding:8px 10px;font-size:9px;font-weight:900;letter-spacing:1px}
 .resident .identity{font-size:11px;font-weight:700;margin-top:12px;line-height:1.5}
-.profile-open{
- width:100%;margin-top:15px;padding:11px;border:2px solid var(--ink);
- background:transparent;color:inherit;font-weight:900;font-size:10px;letter-spacing:1px;
-}
+.profile-open{width:100%;margin-top:15px;padding:11px;border:2px solid var(--ink);background:transparent;color:inherit;font-weight:900;font-size:10px;letter-spacing:1px}
 .profile-open:hover{background:var(--ink);color:white}
 
 /* PROFILE */
 .profile-shell{max-width:720px;margin:15px auto;background:white;border:2px solid var(--ink);overflow:hidden}
 .profile-cover{height:220px;background:var(--profile-color);position:relative}
-.profile-back{
- position:absolute;top:18px;left:18px;border:0;
- background:rgba(255,255,255,.9);color:var(--ink);
- padding:11px 15px;border-radius:30px;font-size:12px;font-weight:900;
-}
+.profile-back{position:absolute;top:18px;left:18px;border:0;background:rgba(255,255,255,.9);color:var(--ink);padding:11px 15px;border-radius:30px;font-size:12px;font-weight:900}
+.profile-back:hover{background:white}
 .profile-content{padding:0 25px 30px}
-.profile-avatar{
- width:145px;height:145px;border-radius:50%;border:5px solid white;
- outline:2px solid var(--ink);object-fit:cover;display:block;
- margin-top:-75px;position:relative;background:#eee;
-}
+.profile-avatar{width:145px;height:145px;border-radius:50%;border:5px solid white;outline:2px solid var(--ink);object-fit:cover;display:block;margin-top:-75px;position:relative;background:#eee}
 .profile-name{font-size:38px;font-weight:900;letter-spacing:-2px;margin:18px 0 3px}
 .profile-handle{color:#777;font-size:14px;font-weight:600}
-.profile-status{
- display:inline-block;background:#e4f6e9;color:#277a43;
- padding:7px 12px;border-radius:20px;font-size:11px;font-weight:900;margin-top:14px;
-}
-.profile-identity{
- margin-top:15px;display:inline-block;padding:9px 13px;
- background:var(--profile-color);border:1px solid var(--ink);
- font-size:11px;font-weight:900;letter-spacing:1px;
-}
+.profile-status{display:inline-block;background:#e4f6e9;color:#277a43;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:900;margin-top:14px}
+.profile-identity{margin-top:15px;display:inline-block;padding:9px 13px;background:var(--profile-color);border:1px solid var(--ink);font-size:11px;font-weight:900;letter-spacing:1px}
 .profile-details{margin-top:28px;border-top:1px solid #ddd}
 .detail-row{display:flex;gap:17px;padding:17px 0;border-bottom:1px solid #eee;align-items:flex-start}
 .detail-icon{width:35px;font-size:19px}
@@ -151,11 +83,7 @@ main{max-width:1200px;margin:auto;padding:25px 5% 70px}
 
 /* ARCHIVE */
 .archive-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.archive-card{
- min-height:220px;padding:25px;border:2px solid var(--ink);
- display:flex;flex-direction:column;justify-content:space-between;
- background:var(--purple);color:white;
-}
+.archive-card{min-height:220px;padding:25px;border:2px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;background:var(--purple);color:white}
 .archive-card:nth-child(2){background:var(--yellow);color:var(--ink)}
 .archive-card:nth-child(3){background:var(--blue);color:var(--ink)}
 .archive-card:nth-child(4){background:var(--red)}
@@ -163,109 +91,56 @@ main{max-width:1200px;margin:auto;padding:25px 5% 70px}
 .archive-card h3{font-size:27px;margin:10px 0 4px}
 .archive-card p{font-size:12px;font-weight:700}
 
-/* GAMES HUB */
-.games-intro{
- background:var(--blue);border:2px solid var(--ink);
- padding:22px;margin:20px 0;
-}
-.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.game-card{
- border:2px solid var(--ink);padding:20px;
- min-height:260px;display:flex;flex-direction:column;
- justify-content:space-between;background:var(--yellow);
-}
-.game-card:nth-child(2){background:var(--pink)}
-.game-card:nth-child(3){background:var(--green)}
-.game-icon{font-size:48px}
-.game-card h3{font-size:24px;margin:12px 0 6px}
-.game-card p{font-size:13px;line-height:1.6}
-.game-card button{
- margin-top:15px;width:100%;padding:12px;
- border:2px solid var(--ink);background:var(--paper);
- font-weight:900;
-}
-.game-card button:hover{background:var(--ink);color:white}
-.game-screen{
- display:none;margin-top:25px;padding:22px;
- border:2px solid var(--ink);background:white;
-}
+/* GAMES */
+.games-intro{font-size:14px;line-height:1.7;max-width:650px}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:25px}
+.game-card{border:2px solid var(--ink);padding:22px;background:var(--yellow);display:flex;flex-direction:column;min-height:230px}
+.game-card:nth-child(2){background:var(--blue)}
+.game-card:nth-child(3){background:var(--pink)}
+.game-card:nth-child(4){background:var(--green)}
+.game-card .game-emoji{font-size:45px}
+.game-card h3{font-size:25px;margin:12px 0 5px}
+.game-card p{font-size:13px;line-height:1.6;flex:1}
+.game-card button,.game-action{border:2px solid var(--ink);background:var(--paper);padding:12px;font-weight:900;font-size:11px;letter-spacing:1px}
+.game-screen{display:none;margin-top:25px;border:2px solid var(--ink);padding:22px;background:white}
 .game-screen.active{display:block}
-.game-top{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);
- padding-bottom:15px;margin-bottom:20px;
-}
-.game-top h3{font-size:25px;margin:0}
-.back-games{
- border:2px solid var(--ink);background:var(--yellow);
- padding:10px 14px;font-weight:900;font-size:11px;
-}
-.game-message{font-weight:700;line-height:1.6;min-height:25px;margin:15px 0}
-.game-action{
- border:2px solid var(--ink);background:var(--yellow);
- padding:11px 16px;font-weight:900;margin:5px 4px 5px 0;
-}
-.game-action:hover{background:var(--pink)}
-.game-board{
- display:grid;gap:4px;margin:20px auto;justify-content:center;
-}
-.maze-cell{
- width:34px;height:34px;background:#fff;
- border:1px solid #ddd;display:flex;align-items:center;
- justify-content:center;font-size:19px;
-}
-.maze-cell.wall{background:var(--ink);border-color:var(--ink)}
-.maze-cell.player{background:var(--blue)}
-.maze-cell.exit{background:var(--yellow)}
-.maze-controls{
- display:grid;grid-template-columns:repeat(3,48px);
- gap:6px;justify-content:center;margin:18px auto;
-}
-.maze-controls button{
- height:44px;border:2px solid var(--ink);
- background:var(--yellow);font-size:20px;font-weight:900;
-}
+.game-screen h3{font-size:27px;margin:0 0 8px}
+.game-instructions{font-size:13px;line-height:1.7}
+.game-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.game-status{font-weight:900;margin:15px 0;min-height:24px}
+.back-games{border:2px solid var(--ink);background:var(--yellow);padding:10px 14px;font-weight:900;font-size:11px}
+.start-game{background:var(--green);border:2px solid var(--ink);padding:12px 20px;font-weight:900}
+.game-board{margin:18px auto;display:grid;justify-content:center;gap:5px}
+.maze-board{grid-template-columns:repeat(9,34px);grid-template-rows:repeat(9,34px)}
+.maze-cell{width:34px;height:34px;background:#fff0d7;border:1px solid #e4d6c0}
+.maze-cell.wall{background:var(--ink)}
+.maze-cell.player{background:var(--red);border:2px solid var(--ink)}
+.maze-cell.goal{background:var(--green)}
+.maze-controls{display:grid;grid-template-columns:repeat(3,48px);gap:5px;justify-content:center;margin:15px auto}
+.maze-controls button{height:42px;border:2px solid var(--ink);background:var(--yellow);font-weight:900}
 .maze-controls button:nth-child(1){grid-column:2}
 .maze-controls button:nth-child(2){grid-column:1;grid-row:2}
 .maze-controls button:nth-child(3){grid-column:2;grid-row:2}
 .maze-controls button:nth-child(4){grid-column:3;grid-row:2}
-.memory-grid{
- display:grid;grid-template-columns:repeat(4, minmax(55px,75px));
- gap:9px;justify-content:center;margin:20px auto;
-}
-.memory-card{
- aspect-ratio:1;border:2px solid var(--ink);
- background:var(--purple);color:white;font-size:25px;
- font-weight:900;border-radius:7px;
-}
+.ttt-board{grid-template-columns:repeat(3,85px);gap:7px}
+.ttt-cell{width:85px;height:85px;background:var(--yellow);border:2px solid var(--ink);font-size:35px;font-weight:900}
+.rps-options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.rps-options button{font-size:28px;background:var(--yellow);border:2px solid var(--ink);padding:15px 20px}
+.memory-board{grid-template-columns:repeat(4,65px);gap:8px}
+.memory-card{width:65px;height:75px;border:2px solid var(--ink);background:var(--purple);color:white;font-size:25px;font-weight:900}
 .memory-card.flipped,.memory-card.matched{background:var(--yellow);color:var(--ink)}
-.ttt-board{
- display:grid;grid-template-columns:repeat(3,85px);
- gap:7px;justify-content:center;margin:20px auto;
-}
-.ttt-cell{
- width:85px;height:85px;background:var(--pink);
- border:2px solid var(--ink);font-size:38px;font-weight:900;
-}
-.ttt-cell:disabled{cursor:default;opacity:1}
-.game-score{text-align:center;font-size:13px;font-weight:900;margin:10px 0}
+.hidden{display:none!important}
 
 /* GUESTBOOK */
 .guestbook-box{background:var(--green);padding:25px;border:2px solid var(--ink)}
-.guestbook-box input,.guestbook-box textarea{
- width:100%;padding:14px;margin:7px 0 12px;
- border:2px solid var(--ink);background:var(--paper);font:inherit;
-}
+.guestbook-box input,.guestbook-box textarea{width:100%;padding:14px;margin:7px 0 12px;border:2px solid var(--ink);background:var(--paper);font:inherit}
 .guestbook-box textarea{min-height:110px;resize:vertical}
 .messages{display:grid;gap:12px;margin-top:25px}
 .message{background:var(--yellow);border:2px solid var(--ink);padding:17px;overflow-wrap:anywhere}
 .message p{font-size:14px;line-height:1.5;margin-bottom:0}
 
 /* FOOTER */
-footer{
- background:var(--ink);color:white;padding:35px 5%;
- display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
-}
+footer{background:var(--ink);color:white;padding:35px 5%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer h2{font-size:35px;margin:0;letter-spacing:-2px}
 footer p{font-size:11px;letter-spacing:1px}
 
@@ -288,12 +163,13 @@ footer p{font-size:11px;letter-spacing:1px}
  .profile-avatar{width:125px;height:125px;margin-top:-65px}
  .profile-name{font-size:31px}
  .section-heading h2{letter-spacing:-2px}
+ .maze-board{grid-template-columns:repeat(9,29px);grid-template-rows:repeat(9,29px)}
+ .maze-cell{width:29px;height:29px}
 }
 @media(max-width:390px){
  .resident-grid{grid-template-columns:1fr}
  .resident-photo{height:230px}
  .hero h1{font-size:60px}
- .maze-cell{width:29px;height:29px}
 }
 </style>
 </head>
@@ -328,22 +204,23 @@ footer p{font-size:11px;letter-spacing:1px}
   </div>
  </div>
 
- <div class="section-heading"><h2>WHAT'S INSIDE?</h2><span>TAKE A LOOK ↓</span></div>
+ <div class="section-heading">
+  <h2>WHAT'S INSIDE?</h2><span>TAKE A LOOK ↓</span>
+ </div>
  <div class="intro-grid">
   <div class="intro-card">
    <span class="stamp">01 / THE PEOPLE</span>
    <h3>Meet the crew.</h3>
-   <p>Thirteen different residents, each with their own color and character.</p>
+   <p>Thirteen different people, each with their own color and character.</p>
    <button class="big-button" onclick="showPage('residents')">MEET THEM ↗</button>
   </div>
   <div class="intro-card">
-   <span class="stamp">02 / PLAY TIME</span>
-   <h3>Ready, player?</h3>
-   <p>Take a break and play something fun in our little game corner.</p>
-   <button class="big-button" onclick="showPage('games')">PLAY GAMES ↗</button>
+   <span class="stamp">02 / THE STORIES</span>
+   <h3>Keep it alive.</h3>
+   <p>Little moments and memories from our colorful world.</p>
+   <button class="big-button" onclick="showPage('archive')">EXPLORE ↗</button>
   </div>
  </div>
-
  <div class="section-heading"><h2>THE DAILY DOSE</h2><span>JUHOTZ EDITION</span></div>
  <div class="intro-card" style="background:var(--pink)">
   <h3>Good things happen here.</h3>
@@ -429,118 +306,103 @@ footer p{font-size:11px;letter-spacing:1px}
  <div class="section-heading"><h2>THE ARCHIVE</h2><span>MEMORY LANE</span></div>
  <p>A place for the moments we don't want to lose.</p>
  <div class="archive-grid">
-  <div class="archive-card">
-   <span class="emoji">📸</span>
-   <div><h3>PHOTO DUMP</h3><p>Snapshots, silly pictures and favorite moments.</p></div>
-  </div>
-  <div class="archive-card">
-   <span class="emoji">✷</span>
-   <div><h3>THE GOOD DAYS</h3><p>Little stories that made our days better.</p></div>
-  </div>
-  <div class="archive-card">
-   <span class="emoji">💌</span>
-   <div><h3>LOVE NOTES</h3><p>Words and messages worth keeping.</p></div>
-  </div>
-  <div class="archive-card">
-   <span class="emoji">🎞️</span>
-   <div><h3>THE REWIND</h3><p>Looking back at our favorite memories.</p></div>
-  </div>
+  <div class="archive-card"><span class="emoji">📸</span><div><h3>PHOTO DUMP</h3><p>Snapshots, silly pictures and favorite moments.</p></div></div>
+  <div class="archive-card"><span class="emoji">✷</span><div><h3>THE GOOD DAYS</h3><p>Little stories that made our days better.</p></div></div>
+  <div class="archive-card"><span class="emoji">💌</span><div><h3>LOVE NOTES</h3><p>Words and messages worth keeping.</p></div></div>
+  <div class="archive-card"><span class="emoji">🎞️</span><div><h3>THE REWIND</h3><p>Looking back at our favorite memories.</p></div></div>
  </div>
 </section>
 
 <!-- GAMES -->
 <section id="games" class="page">
- <span class="stamp">PICK YOUR GAME. HAVE SOME FUN.</span>
+ <span class="stamp">PICK YOUR PLAYGROUND</span>
  <div class="section-heading"><h2>THE GAME ROOM</h2><span>JUHOTZ ARCADE</span></div>
+ <p class="games-intro">Choose a game below. Each game has its own little challenge. Pick one, read the instructions, and press start when you're ready!</p>
 
- <div class="games-intro">
-  <h3 style="font-size:24px;margin:0 0 8px">Welcome to the game room!</h3>
-  <p style="margin:0;line-height:1.7">Choose one game below. Each game has its own little challenge. Have fun, player!</p>
+ <div id="gameSelection" class="game-grid">
+  <article class="game-card">
+   <span class="game-emoji">🌀</span>
+   <h3>THE MAZE</h3>
+   <p>Find your way through the twists and turns. Reach the green exit to win!</p>
+   <button onclick="selectGame('maze')">CHOOSE THIS GAME ↗</button>
+  </article>
+  <article class="game-card">
+   <span class="game-emoji">⭕</span>
+   <h3>TIC TAC TOE</h3>
+   <p>Challenge the computer in this classic X and O game. Get three in a row!</p>
+   <button onclick="selectGame('ttt')">CHOOSE THIS GAME ↗</button>
+  </article>
+  <article class="game-card">
+   <span class="game-emoji">✊</span>
+   <h3>ROCK PAPER SCISSORS</h3>
+   <p>Choose your move and see if you can beat the computer. Best of luck!</p>
+   <button onclick="selectGame('rps')">CHOOSE THIS GAME ↗</button>
+  </article>
+  <article class="game-card">
+   <span class="game-emoji">🧠</span>
+   <h3>MEMORY MATCH</h3>
+   <p>Flip the cards and find all matching pairs. Remember where each symbol is!</p>
+   <button onclick="selectGame('memory')">CHOOSE THIS GAME ↗</button>
+  </article>
  </div>
 
- <!-- GAME SELECTION -->
- <div class="game-grid" id="gameSelection">
-  <article class="game-card">
-   <div>
-    <div class="game-icon">🧩</div>
-    <h3>Maze Escape</h3>
-    <p>Find your way through the maze and reach the exit. Watch your steps!</p>
-   </div>
-   <button onclick="startGame('maze')">PLAY MAZE ↗</button>
-  </article>
-
-  <article class="game-card">
-   <div>
-    <div class="game-icon">🃏</div>
-    <h3>Memory Match</h3>
-    <p>Flip the cards and find all matching pairs. Remember where each symbol is!</p>
-   </div>
-   <button onclick="startGame('memory')">PLAY MEMORY ↗</button>
-  </article>
-
-  <article class="game-card">
-   <div>
-    <div class="game-icon">⭕</div>
-    <h3>Tic-Tac-Toe</h3>
-    <p>Challenge the computer. Get three marks in a row to win!</p>
-   </div>
-   <button onclick="startGame('ttt')">PLAY TIC-TAC-TOE ↗</button>
-  </article>
+ <!-- GAME INTRO: shown after choosing, before starting -->
+ <div id="gameIntro" class="game-screen">
+  <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
+  <h3 id="selectedGameTitle"></h3>
+  <p class="game-instructions" id="selectedGameInstructions"></p>
+  <button class="start-game" onclick="startSelectedGame()">START GAME ↗</button>
  </div>
 
  <!-- MAZE GAME -->
- <div class="game-screen" id="mazeGame">
-  <div class="game-top">
-   <h3>🧩 Maze Escape</h3>
-   <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
-  </div>
-  <p>Use the arrow buttons or your keyboard arrow keys to reach the yellow exit.</p>
-  <div class="game-score" id="mazeStatus">Find the exit!</div>
-  <div class="game-board" id="mazeBoard"></div>
+ <div id="mazeGame" class="game-screen">
+  <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
+  <h3>THE MAZE 🌀</h3>
+  <p class="game-instructions">Move the red player to the green exit. Use your keyboard arrow keys or the buttons below.</p>
+  <div class="game-status" id="mazeStatus">Find the exit!</div>
+  <div class="game-board maze-board" id="mazeBoard"></div>
   <div class="maze-controls">
    <button onclick="moveMaze(0,-1)">↑</button>
    <button onclick="moveMaze(-1,0)">←</button>
    <button onclick="moveMaze(0,1)">↓</button>
    <button onclick="moveMaze(1,0)">→</button>
   </div>
-  <div class="game-message" id="mazeMessage">Good luck, player!</div>
-  <button class="game-action" onclick="resetMaze()">RESTART MAZE ↻</button>
- </div>
-
- <!-- MEMORY GAME -->
- <div class="game-screen" id="memoryGame">
-  <div class="game-top">
-   <h3>🃏 Memory Match</h3>
-   <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
-  </div>
-  <p>Find all six matching pairs. Try to remember each card's position!</p>
-  <div class="game-score" id="memoryStatus">Moves: 0 | Pairs: 0/6</div>
-  <div class="memory-grid" id="memoryBoard"></div>
-  <div class="game-message" id="memoryMessage">Tap a card to reveal it.</div>
-  <button class="game-action" onclick="resetMemory()">SHUFFLE & RESTART ↻</button>
+  <div style="text-align:center"><button class="game-action" onclick="resetMaze()">RESTART MAZE</button></div>
  </div>
 
  <!-- TIC TAC TOE -->
- <div class="game-screen" id="tttGame">
-  <div class="game-top">
-   <h3>⭕ Tic-Tac-Toe</h3>
-   <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
+ <div id="tttGame" class="game-screen">
+  <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
+  <h3>TIC TAC TOE ⭕</h3>
+  <p class="game-instructions">You are X. The computer is O. Get three symbols in a row to win.</p>
+  <div class="game-status" id="tttStatus">Your turn — X</div>
+  <div class="game-board ttt-board" id="tttBoard"></div>
+  <div style="text-align:center"><button class="game-action" onclick="resetTtt()">PLAY AGAIN</button></div>
+ </div>
+
+ <!-- ROCK PAPER SCISSORS -->
+ <div id="rpsGame" class="game-screen">
+  <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
+  <h3>ROCK PAPER SCISSORS ✊</h3>
+  <p class="game-instructions">Choose rock, paper or scissors. Rock beats scissors, scissors beat paper, and paper beats rock.</p>
+  <div class="game-status" id="rpsStatus">Make your move!</div>
+  <div class="rps-options">
+   <button onclick="playRps('Rock')">✊</button>
+   <button onclick="playRps('Paper')">✋</button>
+   <button onclick="playRps('Scissors')">✌️</button>
   </div>
-  <p>You are X. The computer is O. Get three in a row to win!</p>
-  <div class="game-score" id="tttStatus">Your turn!</div>
-  <div class="ttt-board" id="tttBoard">
-   <button class="ttt-cell" data-cell="0"></button>
-   <button class="ttt-cell" data-cell="1"></button>
-   <button class="ttt-cell" data-cell="2"></button>
-   <button class="ttt-cell" data-cell="3"></button>
-   <button class="ttt-cell" data-cell="4"></button>
-   <button class="ttt-cell" data-cell="5"></button>
-   <button class="ttt-cell" data-cell="6"></button>
-   <button class="ttt-cell" data-cell="7"></button>
-   <button class="ttt-cell" data-cell="8"></button>
-  </div>
-  <div class="game-message" id="tttMessage">Make your move!</div>
-  <button class="game-action" onclick="resetTicTacToe()">PLAY AGAIN ↻</button>
+  <div class="game-status" id="rpsScore">You: 0 — Computer: 0</div>
+  <div style="text-align:center"><button class="game-action" onclick="resetRps()">RESET SCORE</button></div>
+ </div>
+
+ <!-- MEMORY MATCH -->
+ <div id="memoryGame" class="game-screen">
+  <button class="back-games" onclick="backToGames()">← ALL GAMES</button>
+  <h3>MEMORY MATCH 🧠</h3>
+  <p class="game-instructions">Flip two cards at a time. Find all matching pairs to finish the game.</p>
+  <div class="game-status" id="memoryStatus">Find the matching pairs!</div>
+  <div class="game-board memory-board" id="memoryBoard"></div>
+  <div style="text-align:center"><button class="game-action" onclick="resetMemory()">SHUFFLE & RESTART</button></div>
  </div>
 </section>
 
@@ -571,123 +433,19 @@ footer p{font-size:11px;letter-spacing:1px}
 <script>
 /* MEMBER DATABASE */
 const residents = [
-{
- name:"Zidane",username:"@juhomn",title:"Mint Mess",
- identity:"THE FRESH-MINDED MISCHIEF",color:"#98D8B5",text:"#202020",
- photo:"zidane.jpg.JPG",
- colorAbout:"Mint is a refreshing shade that represents new beginnings, lighthearted moments and a touch of playful unpredictability.",
- energy:"Fresh thoughts, messy moments and endless possibilities.",
- about:"Not everything has to be perfectly arranged to be beautiful. Sometimes, the best things come from a little mess, a random idea and a moment that nobody planned.",
- quote:"A little mess never hurt the magic."
-},
-{
- name:"Jaisha",username:"@Zlhuxun",title:"Tangerine Toss",
- identity:"THE CITRUS DAYDREAMER",color:"#F28B38",text:"#202020",
- photo:"jaisha.jpg.JPG",
- colorAbout:"Tangerine carries the warmth of sunshine, the sweetness of summer and the bright spirit of a carefree afternoon.",
- energy:"Sunshine thoughts, spontaneous laughter and a little mischief.",
- about:"Life feels better when there's room for laughter, new adventures and unexpected discoveries. Tangerine Toss is a reminder to enjoy every little detour along the way.",
- quote:"Stay sweet, stay bright, stay a little unpredictable."
-},
-{
- name:"Finni",username:"@Zhusxun",title:"Lemon Lush",
- identity:"THE GOLDEN LITTLE WONDER",color:"#FFE34F",text:"#202020",
- photo:"finni.jpg.JPG",
- colorAbout:"Lemon yellow represents sunshine, curiosity, cheerful discoveries and the golden glow of little everyday wonders.",
- energy:"Golden afternoons, curious thoughts and endless sunshine.",
- about:"There is always something worth discovering, even in the smallest corners of an ordinary day. Lemon Lush celebrates curiosity and the beauty of seeing things differently.",
- quote:"Keep a little sunshine in your pocket."
-},
-{
- name:"Robin",username:"@vortemi",title:"Pearl Pop",
- identity:"THE EFFORTLESS CLASSIC",color:"#F4EBDD",text:"#202020",
- photo:"robin.jpg.JPG",
- colorAbout:"Pearl represents timeless elegance, understated beauty and a quiet charm that never needs to compete for attention.",
- energy:"Soft elegance, subtle charm and timeless little details.",
- about:"Not everything needs to be loud to leave an impression. Sometimes, the most memorable things are the little details that speak without saying too much.",
- quote:"Quietly different, effortlessly unforgettable."
-},
-{
- name:"Omey",username:"@Loogan",title:"Onyx Oath",
- identity:"THE MIDNIGHT ORIGINAL",color:"#252525",text:"#FFFFFF",
- photo:"omey.jpg.JPG",
- colorAbout:"Onyx is a deep, timeless shade associated with mystery, strength, individuality and an unmistakable presence.",
- energy:"Midnight thoughts, quiet confidence and bold individuality.",
- about:"Some stories are better told in their own time. Onyx Oath celebrates the beauty of being different, keeping personal boundaries and choosing an individual path.",
- quote:"Never designed to blend into the background."
-},
-{
- name:"Hart",username:"@Sorthm",title:"Pear Punk",
- identity:"THE UNWRITTEN RULE",color:"#B5D96C",text:"#202020",
- photo:"hart.jpg.JPG",
- colorAbout:"Pear green brings together fresh energy and an unconventional edge, representing originality and the freedom to experiment.",
- energy:"Wild ideas, fresh perspectives and fearless creativity.",
- about:"Rules can be useful, but they don't have to define every possibility. Pear Punk stands for originality, curious experiments and the courage to try something unexpected.",
- quote:"Make your own rules, then make them interesting."
-},
-{
- name:"Abriell",username:"@KimxJuhoon",title:"Melon Mush",
- identity:"THE TENDER ODDBALL",color:"#91CFA7",text:"#202020",
- photo:"abriell.jpg.JPG",
- colorAbout:"Melon green carries a gentle freshness, a soft sweetness and a relaxed atmosphere that feels like a peaceful summer day.",
- energy:"Soft moments, warm thoughts and wholesome chaos.",
- about:"The world doesn't always need another perfectly polished story. Melon Mush celebrates the imperfect, the unexpected and the little things that make every moment feel special.",
- quote:"A soft heart can hold a wonderfully strange world."
-},
-{
- name:"Coda",username:"@Gfurd",title:"Neon Node",
- identity:"THE ELECTRIC THINKER",color:"#B8E83E",text:"#202020",
- photo:"coda.jpg.JPG",
- colorAbout:"Neon green represents bold imagination, unconventional ideas and the electric excitement of something completely new.",
- energy:"Electric imagination, unexpected connections and bright ideas.",
- about:"Every thought can lead somewhere interesting. Neon Node celebrates creativity, curiosity and the endless possibilities that appear when imagination gets room to play.",
- quote:"Think beyond the ordinary. Connect the unexpected."
-},
-{
- name:"Mia",username:"@juhozn",title:"Crimson Spark",
- identity:"THE LITTLE FIRESTARTER",color:"#DC3545",text:"#FFFFFF",
- photo:"mia.jpg.JPG",
- colorAbout:"Crimson is a striking shade that represents passion, courage, determination and a spark that refuses to go unnoticed.",
- energy:"Bold statements, fiery spirit and unstoppable enthusiasm.",
- about:"Some moments deserve to be celebrated loudly. Crimson Spark is about embracing personal expression, standing out and bringing a little extra fire into everyday life.",
- quote:"Born to leave a spark, never just a shadow."
-},
-{
- name:"Lian",username:"@amatjr",title:"Sinopia Blitz",
- identity:"THE RESTLESS CREATIVE",color:"#D65B35",text:"#FFFFFF",
- photo:"lian.jpg.JPG",
- colorAbout:"Sinopia is a warm earthy orange-red shade inspired by creativity, movement and the expressive spirit of vintage artistry.",
- energy:"Fast ideas, creative impulses and unstoppable momentum.",
- about:"A little movement can change everything. Sinopia Blitz embraces experimentation, unexpected adventures and the excitement of never knowing exactly what comes next.",
- quote:"Too much life to stay in one place."
-},
-{
- name:"Liam",username:"@rTalkactive",title:"Malachite Grit",
- identity:"THE EMERALD BACKBONE",color:"#247B57",text:"#FFFFFF",
- photo:"liam.jpg.JPG",
- colorAbout:"Malachite green is a rich shade associated with growth, resilience, determination and a grounded sense of strength.",
- energy:"Steady focus, quiet strength and unwavering determination.",
- about:"Real strength is not always about being the loudest in the room. Sometimes, it is about consistency, patience and knowing what deserves your effort.",
- quote:"Stay grounded. Stand your ground."
-},
-{
- name:"Blair",username:"@etheraml",title:"Fulvous Stride",
- identity:"THE GOLDEN WANDERER",color:"#E6A23C",text:"#202020",
- photo:"blair.jpg.JPG",
- colorAbout:"Fulvous is a warm golden-brown shade that evokes vintage charm, golden afternoons and the spirit of an independent wanderer.",
- energy:"Golden-hour dreams, wandering thoughts and independent spirit.",
- about:"There is no single route that everyone has to follow. Fulvous Stride celebrates personal freedom, unexpected discoveries and the courage to create a path that feels entirely one's own.",
- quote:"Not lost, just taking the scenic route."
-},
-{
- name:"Hamzah",username:"@geonhgo",title:"Tyrian Fierce",
- identity:"THE PURPLE INSTINCT",color:"#713B8F",text:"#FFFFFF",
- photo:"hamzah.jpg.JPG",
- colorAbout:"Tyrian purple is a historic, regal shade associated with individuality, distinction, ambition and a powerful sense of presence.",
- energy:"Strong presence, sharp instincts and fearless expression.",
- about:"Being distinctive means embracing what makes a character different. Tyrian Fierce celebrates individuality, personal conviction and the confidence to take up space.",
- quote:"Make your presence speak before you do."
-}
+{name:"Zidane",username:"@juhomn",title:"Mint Mess",identity:"THE FRESH-MINDED MISCHIEF",color:"#98D8B5",text:"#202020",photo:"zidane.jpg.JPG",colorAbout:"Mint is a refreshing shade that represents new beginnings, lighthearted moments and a touch of playful unpredictability.",energy:"Fresh thoughts, messy moments and endless possibilities.",about:"Not everything has to be perfectly arranged to be beautiful. Sometimes, the best things come from a little mess, a random idea and a moment that nobody planned.",quote:"A little mess never hurt the magic."},
+{name:"Jaisha",username:"@Zlhuxun",title:"Tangerine Toss",identity:"THE CITRUS DAYDREAMER",color:"#F28B38",text:"#202020",photo:"jaisha.jpg.JPG",colorAbout:"Tangerine carries the warmth of sunshine, the sweetness of summer and the bright spirit of a carefree afternoon.",energy:"Sunshine thoughts, spontaneous laughter and a little mischief.",about:"Life feels better when there's room for laughter, new adventures and unexpected discoveries. Tangerine Toss is a reminder to enjoy every little detour along the way.",quote:"Stay sweet, stay bright, stay a little unpredictable."},
+{name:"Finni",username:"@Zhusxun",title:"Lemon Lush",identity:"THE GOLDEN LITTLE WONDER",color:"#FFE34F",text:"#202020",photo:"finni.jpg.JPG",colorAbout:"Lemon yellow represents sunshine, curiosity, cheerful discoveries and the golden glow of little everyday wonders.",energy:"Golden afternoons, curious thoughts and endless sunshine.",about:"There is always something worth discovering, even in the smallest corners of an ordinary day. Lemon Lush celebrates curiosity and the beauty of seeing things differently.",quote:"Keep a little sunshine in your pocket."},
+{name:"Robin",username:"@vortemi",title:"Pearl Pop",identity:"THE EFFORTLESS CLASSIC",color:"#F4EBDD",text:"#202020",photo:"robin.jpg.JPG",colorAbout:"Pearl represents timeless elegance, understated beauty and a quiet charm that never needs to compete for attention.",energy:"Soft elegance, subtle charm and timeless little details.",about:"Not everything needs to be loud to leave an impression. Sometimes, the most memorable things are the little details that speak without saying too much.",quote:"Quietly different, effortlessly unforgettable."},
+{name:"Omey",username:"@Loogan",title:"Onyx Oath",identity:"THE MIDNIGHT ORIGINAL",color:"#252525",text:"#FFFFFF",photo:"omey.jpg.JPG",colorAbout:"Onyx is a deep, timeless shade associated with mystery, strength, individuality and an unmistakable presence.",energy:"Midnight thoughts, quiet confidence and bold individuality.",about:"Some stories are better told in their own time. Onyx Oath celebrates the beauty of being different, keeping personal boundaries and choosing an individual path.",quote:"Never designed to blend into the background."},
+{name:"Hart",username:"@Sorthm",title:"Pear Punk",identity:"THE UNWRITTEN RULE",color:"#B5D96C",text:"#202020",photo:"hart.jpg.JPG",colorAbout:"Pear green brings together fresh energy and an unconventional edge, representing originality and the freedom to experiment.",energy:"Wild ideas, fresh perspectives and fearless creativity.",about:"Rules can be useful, but they don't have to define every possibility. Pear Punk stands for originality, curious experiments and the courage to try something unexpected.",quote:"Make your own rules, then make them interesting."},
+{name:"Abriell",username:"@KimxJuhoon",title:"Melon Mush",identity:"THE TENDER ODDBALL",color:"#91CFA7",text:"#202020",photo:"abriell.jpg.JPG",colorAbout:"Melon green carries a gentle freshness, a soft sweetness and a relaxed atmosphere that feels like a peaceful summer day.",energy:"Soft moments, warm thoughts and wholesome chaos.",about:"The world doesn't always need another perfectly polished story. Melon Mush celebrates the imperfect, the unexpected and the little things that make every moment feel special.",quote:"A soft heart can hold a wonderfully strange world."},
+{name:"Coda",username:"@Gfurd",title:"Neon Node",identity:"THE ELECTRIC THINKER",color:"#B8E83E",text:"#202020",photo:"coda.jpg.JPG",colorAbout:"Neon green represents bold imagination, unconventional ideas and the electric excitement of something completely new.",energy:"Electric imagination, unexpected connections and bright ideas.",about:"Every thought can lead somewhere interesting. Neon Node celebrates creativity, curiosity and the endless possibilities that appear when imagination gets room to play.",quote:"Think beyond the ordinary. Connect the unexpected."},
+{name:"Mia",username:"@juhozn",title:"Crimson Spark",identity:"THE LITTLE FIRESTARTER",color:"#DC3545",text:"#FFFFFF",photo:"mia.jpg.JPG",colorAbout:"Crimson is a striking shade that represents passion, courage, determination and a spark that refuses to go unnoticed.",energy:"Bold statements, fiery spirit and unstoppable enthusiasm.",about:"Some moments deserve to be celebrated loudly. Crimson Spark is about embracing personal expression, standing out and bringing a little extra fire into everyday life.",quote:"Born to leave a spark, never just a shadow."},
+{name:"Lian",username:"@amatjr",title:"Sinopia Blitz",identity:"THE RESTLESS CREATIVE",color:"#D65B35",text:"#FFFFFF",photo:"lian.jpg.JPG",colorAbout:"Sinopia is a warm earthy orange-red shade inspired by creativity, movement and the expressive spirit of vintage artistry.",energy:"Fast ideas, creative impulses and unstoppable momentum.",about:"A little movement can change everything. Sinopia Blitz embraces experimentation, unexpected adventures and the excitement of never knowing exactly what comes next.",quote:"Too much life to stay in one place."},
+{name:"Liam",username:"@rTalkactive",title:"Malachite Grit",identity:"THE EMERALD BACKBONE",color:"#247B57",text:"#FFFFFF",photo:"liam.jpg.JPG",colorAbout:"Malachite green is a rich shade associated with growth, resilience, determination and a grounded sense of strength.",energy:"Steady focus, quiet strength and unwavering determination.",about:"Real strength is not always about being the loudest in the room. Sometimes, it is about consistency, patience and knowing what deserves your effort.",quote:"Stay grounded. Stand your ground."},
+{name:"Blair",username:"@etheraml",title:"Fulvous Stride",identity:"THE GOLDEN WANDERER",color:"#E6A23C",text:"#202020",photo:"blair.jpg.JPG",colorAbout:"Fulvous is a warm golden-brown shade that evokes vintage charm, golden afternoons and the spirit of an independent wanderer.",energy:"Golden-hour dreams, wandering thoughts and independent spirit.",about:"There is no single route that everyone has to follow. Fulvous Stride celebrates personal freedom, unexpected discoveries and the courage to create a path that feels entirely one's own.",quote:"Not lost, just taking the scenic route."},
+{name:"Hamzah",username:"@geonhgo",title:"Tyrian Fierce",identity:"THE PURPLE INSTINCT",color:"#713B8F",text:"#FFFFFF",photo:"hamzah.jpg.JPG",colorAbout:"Tyrian purple is a historic, regal shade associated with individuality, distinction, ambition and a powerful sense of presence.",energy:"Strong presence, sharp instincts and fearless expression.",about:"Being distinctive means embracing what makes a character different. Tyrian Fierce celebrates individuality, personal conviction and the confidence to take up space.",quote:"Make your presence speak before you do."}
 ];
 
 /* BUILD RESIDENT CARDS */
@@ -704,16 +462,13 @@ residents.forEach((person,index)=>{
   <div class="handle">${person.username}</div>
   <span class="title">${person.title}</span>
   <div class="identity">${person.identity}</div>
-  <button class="profile-open" type="button">VIEW PROFILE ↗</button>
- `;
+  <button class="profile-open" type="button">VIEW PROFILE ↗</button>`;
  card.querySelector("button").addEventListener("click",()=>openProfile(index));
- card.addEventListener("click",event=>{
-  if(!event.target.closest("button"))openProfile(index);
- });
+ card.addEventListener("click",event=>{if(!event.target.closest("button"))openProfile(index)});
  grid.appendChild(card);
 });
 
-/* MEMBER PROFILE */
+/* OPEN PROFILE — PERSONALITY REMOVED */
 function openProfile(index){
  const person=residents[index];
  document.getElementById("profileCover").style.setProperty("--profile-color",person.color);
@@ -748,240 +503,223 @@ document.querySelectorAll(".menu button").forEach(button=>{
 });
 
 /* GAME SELECTION */
-function startGame(game){
- document.getElementById("gameSelection").style.display="none";
- document.querySelectorAll(".game-screen").forEach(screen=>screen.classList.remove("active"));
- document.getElementById(game+"Game").classList.add("active");
-
- if(game==="maze")resetMaze();
- if(game==="memory")resetMemory();
- if(game==="ttt")resetTicTacToe();
-
- window.scrollTo({top:0,behavior:"smooth"});
+let selectedGame="";
+const gameInfo={
+ maze:{title:"THE MAZE 🌀",instructions:"Guide the red square through the maze and reach the green exit. Use the arrow keys on your keyboard or the direction buttons. You can restart whenever you want."},
+ ttt:{title:"TIC TAC TOE ⭕",instructions:"You will play as X and the computer will play as O. Take turns by choosing an empty square. The first to get three symbols in a row wins."},
+ rps:{title:"ROCK PAPER SCISSORS ✊",instructions:"Choose rock, paper or scissors. The computer will make its choice too. Rock beats scissors, scissors beat paper, and paper beats rock."},
+ memory:{title:"MEMORY MATCH 🧠",instructions:"There are eight matching pairs hidden in the cards. Flip two cards at a time and remember their positions. Match every pair to win."}
+};
+function selectGame(game){
+ selectedGame=game;
+ document.getElementById("gameSelection").classList.add("hidden");
+ document.getElementById("gameIntro").classList.add("active");
+ document.getElementById("selectedGameTitle").textContent=gameInfo[game].title;
+ document.getElementById("selectedGameInstructions").textContent=gameInfo[game].instructions;
+}
+function hideAllGameScreens(){
+ ["gameIntro","mazeGame","tttGame","rpsGame","memoryGame"].forEach(id=>{
+  document.getElementById(id).classList.remove("active");
+ });
 }
 function backToGames(){
- document.querySelectorAll(".game-screen").forEach(screen=>screen.classList.remove("active"));
- document.getElementById("gameSelection").style.display="grid";
+ hideAllGameScreens();
+ document.getElementById("gameSelection").classList.remove("hidden");
+ selectedGame="";
+}
+function startSelectedGame(){
+ hideAllGameScreens();
+ if(selectedGame==="maze"){document.getElementById("mazeGame").classList.add("active");resetMaze()}
+ if(selectedGame==="ttt"){document.getElementById("tttGame").classList.add("active");resetTtt()}
+ if(selectedGame==="rps"){document.getElementById("rpsGame").classList.add("active");resetRps()}
+ if(selectedGame==="memory"){document.getElementById("memoryGame").classList.add("active");resetMemory()}
 }
 
-/* MAZE ESCAPE */
+/* MAZE */
 const mazeMap=[
- [0,1,0,0,0,0,0,1,0],
- [0,1,0,1,1,1,0,1,0],
- [0,0,0,0,0,1,0,0,0],
- [1,1,1,1,0,1,1,1,0],
+ [0,1,0,0,0,1,0,0,0],
+ [0,1,0,1,0,1,0,1,0],
  [0,0,0,1,0,0,0,1,0],
- [0,1,0,1,1,1,0,1,0],
- [0,1,0,0,0,0,0,0,0],
- [0,1,1,1,1,1,1,1,0],
- [0,0,0,0,0,0,0,0,0]
+ [1,1,0,1,1,1,0,1,0],
+ [0,0,0,0,0,1,0,0,0],
+ [0,1,1,1,0,1,1,1,0],
+ [0,0,0,1,0,0,0,1,0],
+ [1,1,0,1,1,1,0,1,0],
+ [0,0,0,0,0,0,0,1,0]
 ];
 let mazePlayer={x:0,y:0};
-let mazeFinished=false;
-
+let mazeWon=false;
 function drawMaze(){
  const board=document.getElementById("mazeBoard");
  board.innerHTML="";
- board.style.gridTemplateColumns=`repeat(${mazeMap[0].length},34px)`;
-
- mazeMap.forEach((row,y)=>{
-  row.forEach((cell,x)=>{
-   const tile=document.createElement("div");
-   tile.className="maze-cell";
-   if(cell===1)tile.classList.add("wall");
-   if(x===8&&y===8){
-    tile.classList.add("exit");
-    tile.textContent="🏁";
-   }
-   if(x===mazePlayer.x&&y===mazePlayer.y){
-    tile.className="maze-cell player";
-    tile.textContent="🙂";
-   }
-   board.appendChild(tile);
-  });
- });
+ mazeMap.forEach((row,y)=>row.forEach((cell,x)=>{
+  const div=document.createElement("div");
+  div.className="maze-cell";
+  if(cell===1)div.classList.add("wall");
+  else if(x===mazePlayer.x&&y===mazePlayer.y)div.classList.add("player");
+  else if(x===8&&y===8)div.classList.add("goal");
+  board.appendChild(div);
+ }));
 }
 function resetMaze(){
- mazePlayer={x:0,y:0};
- mazeFinished=false;
- document.getElementById("mazeStatus").textContent="Find the exit!";
- document.getElementById("mazeMessage").textContent="Use the arrow buttons to move through the maze.";
+ mazePlayer={x:0,y:0};mazeWon=false;
+ document.getElementById("mazeStatus").textContent="Find the green exit!";
  drawMaze();
 }
 function moveMaze(dx,dy){
- if(mazeFinished)return;
- const nx=mazePlayer.x+dx;
- const ny=mazePlayer.y+dy;
- if(ny<0||ny>=mazeMap.length||nx<0||nx>=mazeMap[0].length)return;
- if(mazeMap[ny][nx]===1)return;
-
+ if(mazeWon)return;
+ const nx=mazePlayer.x+dx,ny=mazePlayer.y+dy;
+ if(nx<0||ny<0||nx>8||ny>8||mazeMap[ny][nx]===1)return;
  mazePlayer={x:nx,y:ny};
- drawMaze();
-
  if(nx===8&&ny===8){
-  mazeFinished=true;
-  document.getElementById("mazeStatus").textContent="🏆 YOU ESCAPED!";
-  document.getElementById("mazeMessage").textContent="Congratulations! You found your way out of the maze!";
+  mazeWon=true;
+  document.getElementById("mazeStatus").textContent="🎉 You escaped the maze! Well done!";
  }else{
-  document.getElementById("mazeStatus").textContent="Keep going!";
+  document.getElementById("mazeStatus").textContent="Keep going! Find the green exit.";
  }
+ drawMaze();
 }
 document.addEventListener("keydown",event=>{
- const mazeOpen=document.getElementById("mazeGame").classList.contains("active");
- if(!mazeOpen)return;
- const keys={
-  ArrowUp:[0,-1],ArrowDown:[0,1],
-  ArrowLeft:[-1,0],ArrowRight:[1,0]
- };
+ if(!document.getElementById("mazeGame").classList.contains("active"))return;
+ const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
  if(keys[event.key]){
   event.preventDefault();
   moveMaze(...keys[event.key]);
  }
 });
 
-/* MEMORY MATCH */
-const memorySymbols=["🍒","🍋","🍇","🍉","🍓","🍊"];
-let memoryCards=[];
-let flippedCards=[];
-let matchedPairs=0;
-let memoryMoves=0;
-let memoryLocked=false;
-
-function resetMemory(){
- memoryCards=[...memorySymbols,...memorySymbols]
-  .sort(()=>Math.random()-.5);
- flippedCards=[];
- matchedPairs=0;
- memoryMoves=0;
- memoryLocked=false;
- document.getElementById("memoryMessage").textContent="Tap a card to reveal it.";
- renderMemory();
-}
-function renderMemory(){
- const board=document.getElementById("memoryBoard");
- board.innerHTML="";
- memoryCards.forEach((symbol,index)=>{
-  const card=document.createElement("button");
-  card.className="memory-card";
-  card.textContent="?";
-  card.setAttribute("aria-label","Hidden card");
-  if(flippedCards.includes(index)||card.dataset.matched==="true"){
-   card.textContent=symbol;
-   card.classList.add("flipped");
-  }
-  if(memoryCards[index]===null){
-   card.textContent="✓";
-   card.classList.add("matched");
-   card.disabled=true;
-  }
-  card.addEventListener("click",()=>flipMemory(index));
-  board.appendChild(card);
- });
- updateMemoryStatus();
-}
-function updateMemoryStatus(){
- document.getElementById("memoryStatus").textContent=
-  `Moves: ${memoryMoves} | Pairs: ${matchedPairs}/6`;
-}
-function flipMemory(index){
- if(memoryLocked||flippedCards.includes(index)||memoryCards[index]===null)return;
- flippedCards.push(index);
- renderMemory();
-
- if(flippedCards.length===2){
-  memoryMoves++;
-  const [first,second]=flippedCards;
-  if(memoryCards[first]===memoryCards[second]){
-   memoryCards[first]=null;
-   memoryCards[second]=null;
-   matchedPairs++;
-   flippedCards=[];
-   renderMemory();
-   if(matchedPairs===6){
-    document.getElementById("memoryMessage").textContent=
-     "🎉 You found every pair! Great memory, player!";
-   }else{
-    document.getElementById("memoryMessage").textContent="It's a match! Keep going.";
-   }
-  }else{
-   memoryLocked=true;
-   document.getElementById("memoryMessage").textContent="Not a match. Try another pair!";
-   setTimeout(()=>{
-    flippedCards=[];
-    memoryLocked=false;
-    renderMemory();
-   },750);
-  }
-  updateMemoryStatus();
- }
-}
-
-/* TIC-TAC-TOE */
-let tttCells=Array(9).fill("");
-let tttOver=false;
-const winningLines=[
- [0,1,2],[3,4,5],[6,7,8],
- [0,3,6],[1,4,7],[2,5,8],
- [0,4,8],[2,4,6]
-];
-function resetTicTacToe(){
- tttCells=Array(9).fill("");
- tttOver=false;
+/* TIC TAC TOE */
+let tttCells=[],tttOver=false;
+function resetTtt(){
+ tttCells=Array(9).fill("");tttOver=false;
  document.getElementById("tttStatus").textContent="Your turn — X";
- document.getElementById("tttMessage").textContent="Make your move!";
- renderTicTacToe();
+ drawTtt();
 }
-function renderTicTacToe(){
- document.querySelectorAll(".ttt-cell").forEach((button,index)=>{
-  button.textContent=tttCells[index];
-  button.disabled=tttOver||tttCells[index]!=="";
-  button.onclick=()=>playerTicTacToe(index);
+function drawTtt(){
+ const board=document.getElementById("tttBoard");board.innerHTML="";
+ tttCells.forEach((value,index)=>{
+  const btn=document.createElement("button");
+  btn.className="ttt-cell";btn.textContent=value;
+  btn.addEventListener("click",()=>tttMove(index));
+  board.appendChild(btn);
  });
 }
-function checkWinner(board){
- for(const line of winningLines){
+function checkTtt(){
+ const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ for(const line of wins){
   const [a,b,c]=line;
-  if(board[a]&&board[a]===board[b]&&board[a]===board[c]){
-   return board[a];
-  }
+  if(tttCells[a]&&tttCells[a]===tttCells[b]&&tttCells[a]===tttCells[c])return tttCells[a];
  }
- if(board.every(cell=>cell!==""))return "draw";
- return null;
+ return tttCells.every(Boolean)?"draw":null;
 }
-function playerTicTacToe(index){
+function tttMove(index){
  if(tttOver||tttCells[index])return;
  tttCells[index]="X";
- renderTicTacToe();
-
- let result=checkWinner(tttCells);
- if(result){finishTicTacToe(result);return;}
-
- document.getElementById("tttStatus").textContent="Computer's turn...";
- setTimeout(()=>{
-  const available=tttCells.map((v,i)=>v===""?i:null).filter(v=>v!==null);
-  if(!available.length)return;
-  const move=available[Math.floor(Math.random()*available.length)];
-  tttCells[move]="O";
-  renderTicTacToe();
-  result=checkWinner(tttCells);
-  if(result){finishTicTacToe(result);}
-  else document.getElementById("tttStatus").textContent="Your turn — X";
- },450);
-}
-function finishTicTacToe(result){
- tttOver=true;
- if(result==="X"){
-  document.getElementById("tttStatus").textContent="🏆 You win!";
-  document.getElementById("tttMessage").textContent="Amazing! You beat the computer.";
- }else if(result==="O"){
-  document.getElementById("tttStatus").textContent="Computer wins!";
-  document.getElementById("tttMessage").textContent="Good game! Give it another try.";
- }else{
-  document.getElementById("tttStatus").textContent="It's a draw!";
-  document.getElementById("tttMessage").textContent="So close! Try one more round.";
+ let result=checkTtt();
+ if(result){finishTtt(result);return}
+ const available=tttCells.map((v,i)=>v===""?i:null).filter(v=>v!==null);
+ if(available.length){
+  const choice=available[Math.floor(Math.random()*available.length)];
+  tttCells[choice]="O";
  }
- renderTicTacToe();
+ result=checkTtt();
+ if(result)finishTtt(result);
+ else document.getElementById("tttStatus").textContent="Your turn — X";
+ drawTtt();
 }
+function finishTtt(result){
+ tttOver=true;
+ document.getElementById("tttStatus").textContent=
+  result==="X"?"🎉 You win!":result==="O"?"The computer wins. Try again!":"It's a draw!";
+ drawTtt();
+}
+
+/* ROCK PAPER SCISSORS */
+let rpsYou=0,rpsComputer=0;
+function resetRps(){
+ rpsYou=0;rpsComputer=0;
+ document.getElementById("rpsStatus").textContent="Make your move!";
+ document.getElementById("rpsScore").textContent="You: 0 — Computer: 0";
+}
+function playRps(choice){
+ const options=["Rock","Paper","Scissors"];
+ const computer=options[Math.floor(Math.random()*3)];
+ let result="";
+ if(choice===computer)result="It's a tie!";
+ else if((choice==="Rock"&&computer==="Scissors")||(choice==="Paper"&&computer==="Rock")||(choice==="Scissors"&&computer==="Paper")){
+  result="You win this round!";rpsYou++;
+ }else{result="Computer wins this round!";rpsComputer++}
+ document.getElementById("rpsStatus").textContent=`You chose ${choice}. Computer chose ${computer}. ${result}`;
+ document.getElementById("rpsScore").textContent=`You: ${rpsYou} — Computer: ${rpsComputer}`;
+}
+
+/* MEMORY MATCH */
+const memorySymbols=["🍒","⭐","🎈","🍋","🌈","🍀","🎲","🧁"];
+let memoryDeck=[],memoryFirst=null,memoryLock=false,memoryMatches=0,memoryMoves=0;
+function resetMemory(){
+ memoryDeck=[...memorySymbols,...memorySymbols].sort(()=>Math.random()-.5);
+ memoryFirst=null;memoryLock=false;memoryMatches=0;memoryMoves=0;
+ document.getElementById("memoryStatus").textContent="Find the matching pairs! Moves: 0";
+ drawMemory();
+}
+function drawMemory(){
+ const board=document.getElementById("memoryBoard");board.innerHTML="";
+ memoryDeck.forEach((symbol,index)=>{
+  const btn=document.createElement("button");
+  btn.className="memory-card";
+  btn.textContent=symbol.open||symbol.matched?symbol:"?";
+  if(symbol.open)btn.classList.add("flipped");
+  if(symbol.matched)btn.classList.add("matched");
+  btn.disabled=!!symbol.open||!!symbol.matched||memoryLock;
+  btn.addEventListener("click",()=>flipMemory(index));
+  board.appendChild(btn);
+ });
+}
+function flipMemory(index){
+ if(memoryLock||memoryDeck[index].open||memoryDeck[index].matched)return;
+ memoryDeck[index]={...memoryDeck[index],open:true};
+ if(memoryFirst===null){
+  memoryFirst=index;
+ }else{
+  memoryMoves++;
+  const first=memoryDeck[memoryFirst];
+  const second=memoryDeck[index];
+  if(first===second||first.value===second.value){
+   memoryDeck[memoryFirst].matched=true;
+   memoryDeck[index].matched=true;
+   memoryMatches++;
+   memoryFirst=null;
+   if(memoryMatches===8)document.getElementById("memoryStatus").textContent=`🎉 All pairs matched in ${memoryMoves} moves!`;
+   else document.getElementById("memoryStatus").textContent=`Great match! Moves: ${memoryMoves}`;
+  }else{
+   memoryLock=true;
+   const previous=memoryFirst;
+   memoryFirst=null;
+   drawMemory();
+   setTimeout(()=>{
+    memoryDeck[previous]={...memoryDeck[previous],open:false};
+    memoryDeck[index]={...memoryDeck[index],open:false};
+    memoryLock=false;
+    document.getElementById("memoryStatus").textContent=`Try again! Moves: ${memoryMoves}`;
+    drawMemory();
+   },850);
+   drawMemory();
+   return;
+  }
+ }
+ drawMemory();
+}
+
+/* Correct memory card values: store symbols as objects */
+const originalResetMemory=resetMemory;
+resetMemory=function(){
+ memoryDeck=[...memorySymbols,...memorySymbols]
+  .sort(()=>Math.random()-.5)
+  .map(value=>({value,open:false,matched:false}));
+ memoryFirst=null;memoryLock=false;memoryMatches=0;memoryMoves=0;
+ document.getElementById("memoryStatus").textContent="Find the matching pairs! Moves: 0";
+ drawMemory();
+};
 
 /* GUESTBOOK */
 const form=document.getElementById("guestForm");
@@ -991,18 +729,13 @@ try{
  guestNotes=JSON.parse(localStorage.getItem("juhotzNotes")||"[]");
  if(!Array.isArray(guestNotes))guestNotes=[];
 }catch(error){guestNotes=[]}
-
 function renderMessages(){
  messages.innerHTML="";
  guestNotes.forEach(note=>{
-  const item=document.createElement("div");
-  item.className="message";
-  const name=document.createElement("strong");
-  name.textContent=note.name;
-  const paragraph=document.createElement("p");
-  paragraph.textContent=note.message;
-  item.append(name,paragraph);
-  messages.appendChild(item);
+  const item=document.createElement("div");item.className="message";
+  const name=document.createElement("strong");name.textContent=note.name;
+  const paragraph=document.createElement("p");paragraph.textContent=note.message;
+  item.append(name,paragraph);messages.appendChild(item);
  });
 }
 form.addEventListener("submit",event=>{
@@ -1011,13 +744,9 @@ form.addEventListener("submit",event=>{
  const message=document.getElementById("guestMessage").value.trim();
  if(!name||!message)return;
  guestNotes.unshift({name,message});
- try{
-  localStorage.setItem("juhotzNotes",JSON.stringify(guestNotes));
- }catch(error){
-  alert("Unable to save your message in this browser.");
- }
- renderMessages();
- form.reset();
+ try{localStorage.setItem("juhotzNotes",JSON.stringify(guestNotes))}
+ catch(error){alert("Unable to save your message in this browser.")}
+ renderMessages();form.reset();
 });
 renderMessages();
 </script>

@@ -4,20 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>JUHOTZ® — The Playhouse</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root{
- --red:#ff493d;
- --yellow:#ffdc45;
- --green:#56a879;
- --blue:#55c5ed;
- --purple:#9270ef;
- --pink:#ff79ae;
  --ink:#202020;
  --paper:#fff9ed;
+ --teal:#238C91;
+ --red:#ff493d;
+ --yellow:#ffdc45;
+ --blue:#55c5ed;
+ --green:#56a879;
+ --pink:#ff79ae;
+ --purple:#9270ef;
 }
 
 *{box-sizing:border-box}
@@ -41,13 +43,13 @@ button{font:inherit;cursor:pointer}
  display:flex;
  justify-content:space-between;
  gap:12px;
- font-size:11px;
+ font-size:10px;
  font-weight:900;
  letter-spacing:2px;
 }
 
 header{
- padding:20px 5%;
+ padding:18px 5%;
  display:flex;
  justify-content:space-between;
  align-items:center;
@@ -75,17 +77,16 @@ header{
 .menu button{
  border:2px solid var(--ink);
  background:transparent;
- padding:9px 14px;
+ padding:9px 13px;
  border-radius:30px;
- font-size:11px;
+ font-size:10px;
  font-weight:900;
  text-transform:uppercase;
 }
 
-.menu button:hover,
-.menu button.active{
+.menu button.active,
+.menu button:hover{
  background:var(--yellow);
- transform:rotate(-3deg);
 }
 
 main{
@@ -94,25 +95,18 @@ main{
  padding:25px 5% 70px;
 }
 
-.page{
- display:none;
- animation:appear .35s ease;
-}
-
+.page{display:none;animation:appear .3s ease}
 .page.active{display:block}
 
 @keyframes appear{
- from{opacity:0;transform:translateY(12px)}
+ from{opacity:0;transform:translateY(10px)}
  to{opacity:1;transform:translateY(0)}
 }
 
-/* HOME */
-
 .hero{
- min-height:460px;
+ min-height:440px;
  background:var(--red);
  border:3px solid var(--ink);
- border-radius:8px;
  padding:35px;
  position:relative;
  overflow:hidden;
@@ -123,19 +117,18 @@ main{
 
 .hero-tag{
  background:var(--yellow);
- display:inline-block;
  padding:8px 13px;
  font-size:11px;
  font-weight:900;
  letter-spacing:2px;
- transform:rotate(-3deg);
  width:max-content;
+ transform:rotate(-3deg);
 }
 
 .hero h1{
  font-size:clamp(65px,13vw,150px);
- line-height:.78;
- letter-spacing:-10px;
+ line-height:.8;
+ letter-spacing:-9px;
  margin:35px 0 20px;
  font-weight:900;
 }
@@ -144,7 +137,6 @@ main{
 
 .hero p{
  font-weight:700;
- font-size:15px;
  max-width:400px;
  line-height:1.6;
 }
@@ -152,19 +144,9 @@ main{
 .star{
  position:absolute;
  right:8%;
- top:13%;
+ top:12%;
  font-size:100px;
  color:var(--yellow);
- transform:rotate(15deg);
-}
-
-.hero-bottom{
- display:flex;
- justify-content:space-between;
- align-items:end;
- gap:20px;
- margin-top:25px;
- flex-wrap:wrap;
 }
 
 .big-button{
@@ -177,18 +159,16 @@ main{
 }
 
 .big-button:active{
- transform:translate(4px,4px);
+ transform:translate(3px,3px);
  box-shadow:1px 1px var(--ink);
 }
-
-/* SECTION */
 
 .section-heading{
  display:flex;
  justify-content:space-between;
  align-items:end;
- gap:15px;
- margin:55px 0 20px;
+ gap:12px;
+ margin:50px 0 20px;
  border-bottom:3px solid var(--ink);
  padding-bottom:12px;
 }
@@ -200,9 +180,20 @@ main{
 }
 
 .section-heading span{
- font-size:11px;
+ font-size:10px;
  font-weight:900;
  letter-spacing:2px;
+}
+
+.stamp{
+ display:inline-block;
+ background:var(--ink);
+ color:white;
+ padding:7px 11px;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1px;
+ transform:rotate(-3deg);
 }
 
 .intro-grid{
@@ -223,23 +214,11 @@ main{
 .intro-card h3{
  font-size:29px;
  margin:15px 0 10px;
- letter-spacing:-1px;
 }
 
 .intro-card p{
  font-size:14px;
  line-height:1.7;
-}
-
-.stamp{
- display:inline-block;
- background:var(--ink);
- color:white;
- padding:7px 11px;
- font-size:10px;
- font-weight:900;
- letter-spacing:1px;
- transform:rotate(-4deg);
 }
 
 /* RESIDENTS */
@@ -256,62 +235,196 @@ main{
  color:var(--card-text);
  border:2px solid var(--ink);
  padding:14px;
- position:relative;
- transition:transform .25s ease;
+ transition:.25s;
  overflow:hidden;
 }
 
 .resident:hover{
- transform:translateY(-6px) rotate(-1deg);
+ transform:translateY(-5px) rotate(-1deg);
 }
 
 .resident .number{
- font-size:11px;
+ font-size:10px;
  font-weight:900;
- opacity:.75;
  letter-spacing:1px;
 }
 
 .resident-photo{
  width:100%;
- height:220px;
+ height:210px;
  object-fit:cover;
- object-position:center;
  display:block;
- margin-top:15px;
+ margin-top:13px;
  border:2px solid var(--ink);
- background:rgba(255,255,255,.2);
 }
 
 .resident h3{
- font-size:29px;
- letter-spacing:-1.5px;
- margin:18px 0 4px;
+ font-size:27px;
+ margin:15px 0 4px;
+ letter-spacing:-1px;
 }
 
 .resident .handle{
- font-size:13px;
+ font-size:12px;
  font-weight:700;
 }
 
 .resident .title{
  display:inline-block;
- margin-top:14px;
+ margin-top:13px;
  background:var(--ink);
  color:white;
- padding:9px 12px;
- font-size:10px;
+ padding:8px 10px;
+ font-size:9px;
  font-weight:900;
- letter-spacing:1.2px;
- text-transform:uppercase;
+ letter-spacing:1px;
+}
+
+.profile-open{
+ width:100%;
+ margin-top:15px;
+ padding:11px;
+ border:2px solid var(--ink);
+ background:transparent;
+ color:inherit;
+ font-weight:900;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.profile-open:hover{
+ background:var(--ink);
+ color:white;
+}
+
+/* MEMBER PROFILE */
+
+.profile-shell{
+ max-width:680px;
+ margin:15px auto;
+ background:white;
+ border:2px solid var(--ink);
+ overflow:hidden;
+}
+
+.profile-cover{
+ height:210px;
+ background:var(--profile-color);
+ position:relative;
+}
+
+.profile-back{
+ position:absolute;
+ top:18px;
+ left:18px;
+ border:0;
+ background:rgba(255,255,255,.9);
+ color:var(--ink);
+ padding:11px 15px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:900;
+}
+
+.profile-back:hover{background:white}
+
+.profile-content{
+ padding:0 25px 30px;
+}
+
+.profile-avatar{
+ width:145px;
+ height:145px;
+ border-radius:50%;
+ border:5px solid white;
+ outline:2px solid var(--ink);
+ object-fit:cover;
+ display:block;
+ margin-top:-75px;
+ position:relative;
+ background:#eee;
+}
+
+.profile-name{
+ font-size:36px;
+ font-weight:900;
+ letter-spacing:-2px;
+ margin:18px 0 3px;
+}
+
+.profile-handle{
+ color:#777;
+ font-size:14px;
+ font-weight:600;
+}
+
+.profile-status{
+ display:inline-block;
+ background:#e4f6e9;
+ color:#277a43;
+ padding:7px 12px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:900;
+ margin-top:14px;
+}
+
+.profile-details{
+ margin-top:28px;
+ border-top:1px solid #ddd;
+}
+
+.detail-row{
+ display:flex;
+ gap:17px;
+ padding:17px 0;
+ border-bottom:1px solid #eee;
+ align-items:flex-start;
+}
+
+.detail-icon{
+ width:35px;
+ font-size:19px;
+}
+
+.detail-info{
+ flex:1;
+ min-width:0;
+}
+
+.detail-label{
+ font-size:10px;
+ color:#999;
+ letter-spacing:1px;
+ font-weight:900;
+ margin-bottom:5px;
+}
+
+.detail-value{
+ font-size:15px;
+ font-weight:700;
+ overflow-wrap:anywhere;
+}
+
+.profile-color{
+ width:100%;
+ height:12px;
+ border:1px solid var(--ink);
+ margin-top:10px;
+}
+
+.profile-note{
+ margin-top:22px;
+ padding:18px;
+ background:#f5f5f5;
+ border-radius:10px;
+ font-size:13px;
+ line-height:1.7;
 }
 
 /* BULLETIN */
 
-.bulletin-list{
- display:grid;
- gap:12px;
-}
+.bulletin-list{display:grid;gap:12px}
 
 .bulletin-item{
  display:flex;
@@ -332,15 +445,9 @@ main{
  padding-right:15px;
 }
 
-.bulletin-item h3{
- margin:0;
- font-size:20px;
-}
+.bulletin-item h3{margin:0;font-size:20px}
 
-.bulletin-item p{
- font-size:13px;
- margin:5px 0 0;
-}
+.bulletin-item p{font-size:13px;margin:5px 0 0}
 
 /* ARCHIVE */
 
@@ -361,29 +468,13 @@ main{
  color:white;
 }
 
-.archive-card:nth-child(2){
- background:var(--yellow);
- color:var(--ink);
-}
-
-.archive-card:nth-child(3){
- background:var(--blue);
- color:var(--ink);
-}
-
+.archive-card:nth-child(2){background:var(--yellow);color:var(--ink)}
+.archive-card:nth-child(3){background:var(--blue);color:var(--ink)}
 .archive-card:nth-child(4){background:var(--red)}
 
 .archive-card .emoji{font-size:50px}
-
-.archive-card h3{
- font-size:27px;
- margin:10px 0 4px;
-}
-
-.archive-card p{
- font-size:12px;
- font-weight:700;
-}
+.archive-card h3{font-size:27px;margin:10px 0 4px}
+.archive-card p{font-size:12px;font-weight:700}
 
 /* GUESTBOOK */
 
@@ -401,19 +492,11 @@ main{
  border:2px solid var(--ink);
  background:var(--paper);
  font:inherit;
- outline:none;
 }
 
-.guestbook-box textarea{
- min-height:110px;
- resize:vertical;
-}
+.guestbook-box textarea{min-height:110px;resize:vertical}
 
-.messages{
- display:grid;
- gap:12px;
- margin-top:25px;
-}
+.messages{display:grid;gap:12px;margin-top:25px}
 
 .message{
  background:var(--yellow);
@@ -422,13 +505,7 @@ main{
  overflow-wrap:anywhere;
 }
 
-.message strong{font-size:15px}
-
-.message p{
- font-size:14px;
- line-height:1.5;
- margin-bottom:0;
-}
+.message p{font-size:14px;line-height:1.5;margin-bottom:0}
 
 /* FOOTER */
 
@@ -442,16 +519,8 @@ footer{
  flex-wrap:wrap;
 }
 
-footer h2{
- font-size:35px;
- margin:0;
- letter-spacing:-2px;
-}
-
-footer p{
- font-size:11px;
- letter-spacing:1px;
-}
+footer h2{font-size:35px;margin:0;letter-spacing:-2px}
+footer p{font-size:11px;letter-spacing:1px}
 
 @media(max-width:700px){
 
@@ -462,24 +531,11 @@ footer p{
  }
 
  .menu{gap:7px}
+ .menu button{padding:8px 10px;font-size:9px}
 
- .menu button{
-  padding:8px 11px;
-  font-size:10px;
- }
-
- .hero{
-  min-height:400px;
-  padding:23px;
- }
-
+ .hero{min-height:390px;padding:23px}
  .hero h1{letter-spacing:-5px}
-
- .star{
-  font-size:65px;
-  right:5%;
-  top:8%;
- }
+ .star{font-size:65px;right:5%;top:8%}
 
  .intro-grid{grid-template-columns:1fr}
 
@@ -489,22 +545,18 @@ footer p{
  }
 
  .resident{padding:10px}
-
- .resident-photo{height:170px}
-
- .resident h3{font-size:23px}
-
- .resident .handle{font-size:11px}
-
- .resident .title{
-  font-size:9px;
-  padding:7px 8px;
- }
+ .resident-photo{height:160px}
+ .resident h3{font-size:22px}
+ .resident .handle{font-size:10px}
 
  .archive-grid{grid-template-columns:1fr}
 
- .section-heading h2{letter-spacing:-2px}
+ .profile-cover{height:170px}
+ .profile-content{padding:0 18px 25px}
+ .profile-avatar{width:125px;height:125px;margin-top:-65px}
+ .profile-name{font-size:31px}
 
+ .section-heading h2{letter-spacing:-2px}
 }
 </style>
 </head>
@@ -520,11 +572,11 @@ footer p{
  <div class="logo">JUH<span>O</span>TZ®</div>
 
  <nav class="menu">
-  <button class="active" onclick="showPage('home',this)">Home</button>
-  <button onclick="showPage('residents',this)">Residents</button>
-  <button onclick="showPage('bulletin',this)">Bulletin</button>
-  <button onclick="showPage('archive',this)">Archive</button>
-  <button onclick="showPage('guestbook',this)">Guestbook</button>
+  <button class="active" data-page="home" onclick="showPage('home',this)">Home</button>
+  <button data-page="residents" onclick="showPage('residents',this)">Residents</button>
+  <button data-page="bulletin" onclick="showPage('bulletin',this)">Bulletin</button>
+  <button data-page="archive" onclick="showPage('archive',this)">Archive</button>
+  <button data-page="guestbook" onclick="showPage('guestbook',this)">Guestbook</button>
  </nav>
 </header>
 
@@ -545,13 +597,10 @@ footer p{
    random stories, loud laughter and memories worth keeping.
   </p>
 
-  <div class="hero-bottom">
+  <div style="margin-top:25px">
    <button class="big-button" onclick="showPage('residents')">
     MEET THE RESIDENTS ↗
    </button>
-   <span style="font-size:11px;font-weight:900">
-    13 PEOPLE. ONE PLAYHOUSE.
-   </span>
   </div>
  </div>
 
@@ -583,7 +632,7 @@ footer p{
 
  <div class="intro-card" style="background:var(--pink)">
   <h3>Good things happen here.</h3>
-  <p>Come for the people, stay for the stories. This is our little corner of the internet.</p>
+  <p>Come for the people, stay for the stories.</p>
  </div>
 
 </section>
@@ -599,12 +648,72 @@ footer p{
   <span>13 CHARACTERS</span>
  </div>
 
- <p style="line-height:1.7;max-width:550px">
-  Different colors, different energies, one shared place.
-  Meet the people who make JUHOTZ what it is.
- </p>
+ <p>Tap a member card to explore their personal profile.</p>
 
  <div class="resident-grid" id="residentGrid"></div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile" class="page">
+
+ <div class="profile-shell">
+
+  <div class="profile-cover" id="profileCover">
+   <button class="profile-back" onclick="showPage('residents')">
+    ← BACK TO RESIDENTS
+   </button>
+  </div>
+
+  <div class="profile-content">
+
+   <img id="profileAvatar" class="profile-avatar" src="" alt="Member photo">
+
+   <h1 class="profile-name" id="profileName"></h1>
+
+   <div class="profile-handle" id="profileHandle"></div>
+
+   <span class="profile-status">● JUHOTZ RESIDENT</span>
+
+   <div class="profile-details">
+
+    <div class="detail-row">
+     <div class="detail-icon">✿</div>
+     <div class="detail-info">
+      <div class="detail-label">COLOR TITLE</div>
+      <div class="detail-value" id="profileTitle"></div>
+      <div class="profile-color" id="profileColor"></div>
+     </div>
+    </div>
+
+    <div class="detail-row">
+     <div class="detail-icon">＠</div>
+     <div class="detail-info">
+      <div class="detail-label">TELEGRAM USERNAME</div>
+      <div class="detail-value" id="profileUsername"></div>
+     </div>
+    </div>
+
+    <div class="detail-row">
+     <div class="detail-icon">⌂</div>
+     <div class="detail-info">
+      <div class="detail-label">COMMUNITY</div>
+      <div class="detail-value">JUHOTZ — The Playhouse</div>
+     </div>
+    </div>
+
+   </div>
+
+   <div class="profile-note">
+    <div class="detail-label">ABOUT THIS MEMBER</div>
+    <div id="profileAbout">
+     A colorful part of our little universe.
+    </div>
+   </div>
+
+  </div>
+ </div>
 
 </section>
 
@@ -627,7 +736,7 @@ footer p{
    <div class="bulletin-date">01</div>
    <div>
     <h3>Welcome to JUHOTZ!</h3>
-    <p>Our little playhouse is officially open. Take a look around!</p>
+    <p>Our little playhouse is officially open.</p>
    </div>
   </div>
 
@@ -635,7 +744,7 @@ footer p{
    <div class="bulletin-date">02</div>
    <div>
     <h3>Meet the residents</h3>
-    <p>Get to know all thirteen members in the Residents section.</p>
+    <p>Explore the personal profiles of our members.</p>
    </div>
   </div>
 
@@ -698,7 +807,6 @@ footer p{
   </div>
 
  </div>
-
 </section>
 
 <!-- GUESTBOOK -->
@@ -750,135 +858,279 @@ footer p{
 
 <script>
 
-/* RESIDENT DATA */
+/* MEMBER DATABASE */
 
 const residents=[
 
- ["Zidane","@juhomn","Mint Mess","#98D8B5","#202020","zidane.jpg.JPG"],
+ {
+  name:"Zidane",
+  username:"@juhomn",
+  title:"Mint Mess",
+  color:"#98D8B5",
+  text:"#202020",
+  photo:"zidane.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Jaisha","@Zlhuxun","Tangerine Toss","#F28B38","#202020","jaisha.jpg.JPG"],
+ {
+  name:"Jaisha",
+  username:"@Zlhuxun",
+  title:"Tangerine Toss",
+  color:"#F28B38",
+  text:"#202020",
+  photo:"jaisha.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Finni","@Zhusxun","Lemon Lush","#FFE34F","#202020","finni.jpg.JPG"],
+ {
+  name:"Finni",
+  username:"@Zhusxun",
+  title:"Lemon Lush",
+  color:"#FFE34F",
+  text:"#202020",
+  photo:"finni.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Robin","@vortemi","Pearl Pop","#F4EBDD","#202020","robin.jpg.JPG"],
+ {
+  name:"Robin",
+  username:"@vortemi",
+  title:"Pearl Pop",
+  color:"#F4EBDD",
+  text:"#202020",
+  photo:"robin.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Omey","@Loogan","Onyx Oath","#252525","#FFFFFF","omey.jpg.JPG"],
+ {
+  name:"Omey",
+  username:"@Loogan",
+  title:"Onyx Oath",
+  color:"#252525",
+  text:"#FFFFFF",
+  photo:"omey.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Hart","@Sorthm","Pear Punk","#B5D96C","#202020","hart.jpg.JPG"],
+ {
+  name:"Hart",
+  username:"@Sorthm",
+  title:"Pear Punk",
+  color:"#B5D96C",
+  text:"#202020",
+  photo:"hart.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Abriell","@KimxJuhoon","Melon Mush","#91CFA7","#202020","abriell.jpg.JPG"],
+ {
+  name:"Abriell",
+  username:"@KimxJuhoon",
+  title:"Melon Mush",
+  color:"#91CFA7",
+  text:"#202020",
+  photo:"abriell.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Coda","@Gfurd","Neon Node","#B8E83E","#202020","coda.jpg.JPG"],
+ {
+  name:"Coda",
+  username:"@Gfurd",
+  title:"Neon Node",
+  color:"#B8E83E",
+  text:"#202020",
+  photo:"coda.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Mia","@juhozn","Crimson Spark","#DC3545","#FFFFFF","mia.jpg.JPG"],
+ {
+  name:"Mia",
+  username:"@juhozn",
+  title:"Crimson Spark",
+  color:"#DC3545",
+  text:"#FFFFFF",
+  photo:"mia.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Lian","@amatjr","Sinopia Blitz","#D65B35","#FFFFFF","lian.jpg.JPG"],
+ {
+  name:"Lian",
+  username:"@amatjr",
+  title:"Sinopia Blitz",
+  color:"#D65B35",
+  text:"#FFFFFF",
+  photo:"lian.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Liam","@rTalkactive","Malachite Grit","#247B57","#FFFFFF","liam.jpg.JPG"],
+ {
+  name:"Liam",
+  username:"@rTalkactive",
+  title:"Malachite Grit",
+  color:"#247B57",
+  text:"#FFFFFF",
+  photo:"liam.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Blair","@etheraml","Fulvous Stride","#E6A23C","#202020","blair.jpg.JPG"],
+ {
+  name:"Blair",
+  username:"@etheraml",
+  title:"Fulvous Stride",
+  color:"#E6A23C",
+  text:"#202020",
+  photo:"blair.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ },
 
- ["Hamzah","@geonhgo","Tyrian Fierce","#713B8F","#FFFFFF","hamzah.jpg.JPG"]
+ {
+  name:"Hamzah",
+  username:"@geonhgo",
+  title:"Tyrian Fierce",
+  color:"#713B8F",
+  text:"#FFFFFF",
+  photo:"hamzah.jpg.JPG",
+  about:"A colorful part of our little JUHOTZ universe."
+ }
 
 ];
 
-/* CREATE RESIDENT CARDS */
+/* BUILD RESIDENT CARDS */
 
-const grid=document.getElementById('residentGrid');
+const grid=document.getElementById("residentGrid");
 
-residents.forEach((person,i)=>{
+residents.forEach((person,index)=>{
 
- const card=document.createElement('article');
+ const card=document.createElement("article");
 
- card.className='resident';
+ card.className="resident";
 
- card.style.setProperty('--card-color',person[3]);
-
- card.style.setProperty('--card-text',person[4]);
+ card.style.setProperty("--card-color",person.color);
+ card.style.setProperty("--card-text",person.text);
 
  card.innerHTML=`
 
   <span class="number">
-   RESIDENT / ${String(i+1).padStart(2,'0')}
+   RESIDENT / ${String(index+1).padStart(2,"0")}
   </span>
 
   <img
    class="resident-photo"
-   src="${person[5]}"
-   alt="${person[0]}"
+   src="${person.photo}"
+   alt="${person.name}"
    loading="lazy"
-   onerror="this.alt='Photo unavailable';this.style.opacity='.35'"
   >
 
-  <h3>${person[0]}</h3>
+  <h3>${person.name}</h3>
 
-  <div class="handle">${person[1]}</div>
+  <div class="handle">${person.username}</div>
 
-  <span class="title">${person[2]}</span>
+  <span class="title">${person.title}</span>
+
+  <button class="profile-open" type="button">
+   VIEW PROFILE ↗
+  </button>
 
  `;
+
+ card.querySelector(".profile-open").addEventListener("click",()=>{
+  openProfile(index);
+ });
+
+ card.addEventListener("click",event=>{
+  if(event.target.closest("button"))return;
+  openProfile(index);
+ });
 
  grid.appendChild(card);
 
 });
 
+/* OPEN MEMBER PROFILE */
+
+function openProfile(index){
+
+ const person=residents[index];
+
+ document.getElementById("profileCover").style.setProperty(
+  "--profile-color",
+  person.color
+ );
+
+ document.getElementById("profileAvatar").src=person.photo;
+ document.getElementById("profileAvatar").alt=person.name;
+
+ document.getElementById("profileName").textContent=person.name;
+
+ document.getElementById("profileHandle").textContent=person.username;
+
+ document.getElementById("profileTitle").textContent=person.title;
+
+ document.getElementById("profileUsername").textContent=person.username;
+
+ document.getElementById("profileColor").style.background=person.color;
+
+ document.getElementById("profileAbout").textContent=person.about;
+
+ showPage("profile");
+
+}
+
 /* PAGE NAVIGATION */
 
 function showPage(id,button){
 
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
  });
 
- document.getElementById(id).classList.add('active');
+ document.getElementById(id).classList.add("active");
 
- document.querySelectorAll('.menu button').forEach(b=>{
-  b.classList.remove('active');
+ document.querySelectorAll(".menu button").forEach(btn=>{
+  btn.classList.remove("active");
  });
 
  if(button){
-  button.classList.add('active');
+  button.classList.add("active");
  }else{
-  const match=[...document.querySelectorAll('.menu button')]
-   .find(b=>b.textContent.toLowerCase()===id);
+  const match=document.querySelector(
+   '.menu button[data-page="'+id+'"]'
+  );
 
-  if(match)match.classList.add('active');
+  if(match)match.classList.add("active");
  }
 
- window.scrollTo({top:0,behavior:'smooth'});
+ window.scrollTo({top:0,behavior:"smooth"});
 
 }
 
 /* GUESTBOOK */
 
-const form=document.getElementById('guestForm');
+const form=document.getElementById("guestForm");
 
-const messages=document.getElementById('messages');
+const messages=document.getElementById("messages");
 
 let guestNotes=[];
 
 try{
- guestNotes=JSON.parse(localStorage.getItem('juhotzNotes')||'[]');
+ guestNotes=JSON.parse(localStorage.getItem("juhotzNotes")||"[]");
+ if(!Array.isArray(guestNotes))guestNotes=[];
 }catch(e){
  guestNotes=[];
 }
 
 function renderMessages(){
 
- messages.innerHTML='';
+ messages.innerHTML="";
 
  guestNotes.forEach(note=>{
 
-  const item=document.createElement('div');
+  const item=document.createElement("div");
+  item.className="message";
 
-  item.className='message';
-
-  const name=document.createElement('strong');
-
+  const name=document.createElement("strong");
   name.textContent=note.name;
 
-  const paragraph=document.createElement('p');
-
+  const paragraph=document.createElement("p");
   paragraph.textContent=note.message;
 
   item.append(name,paragraph);
@@ -889,20 +1141,20 @@ function renderMessages(){
 
 }
 
-form.addEventListener('submit',e=>{
+form.addEventListener("submit",event=>{
 
- e.preventDefault();
+ event.preventDefault();
 
- const name=document.getElementById('guestName').value.trim();
+ const name=document.getElementById("guestName").value.trim();
 
- const message=document.getElementById('guestMessage').value.trim();
+ const message=document.getElementById("guestMessage").value.trim();
 
  if(!name||!message)return;
 
  guestNotes.unshift({name,message});
 
  try{
-  localStorage.setItem('juhotzNotes',JSON.stringify(guestNotes));
+  localStorage.setItem("juhotzNotes",JSON.stringify(guestNotes));
  }catch(e){}
 
  renderMessages();

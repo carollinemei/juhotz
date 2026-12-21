@@ -4,1071 +4,1195 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JUHOTZ® — The Playhouse</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
- --ink:#202020;
- --paper:#fff9ed;
- --red:#ff493d;
- --yellow:#ffdc45;
- --blue:#55c5ed;
- --green:#56a879;
- --pink:#ff79ae;
- --purple:#9270ef;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- background:var(--paper);
- color:var(--ink);
- font-family:'DM Sans',sans-serif;
- overflow-x:hidden;
-}
-button{font:inherit;cursor:pointer}
-.topline{
- background:var(--ink);
- color:white;
- padding:10px 5%;
- display:flex;
- justify-content:space-between;
- gap:12px;
- font-size:10px;
- font-weight:900;
- letter-spacing:2px;
-}
-header{
- padding:18px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:2px solid var(--ink);
- position:sticky;
- top:0;
- background:var(--paper);
- z-index:10;
-}
-.logo{
- font-size:28px;
- font-weight:900;
- letter-spacing:-2px;
-}
-.logo span{color:var(--red)}
-.menu{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
-}
-.menu button{
- border:2px solid var(--ink);
- background:transparent;
- padding:9px 13px;
- border-radius:30px;
- font-size:10px;
- font-weight:900;
- text-transform:uppercase;
-}
-.menu button.active,
-.menu button:hover{
- background:var(--yellow);
-}
-main{
- max-width:1200px;
- margin:auto;
- padding:25px 5% 70px;
-}
-.page{display:none;animation:appear .3s ease}
-.page.active{display:block}
-@keyframes appear{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
-}
-.hero{
- min-height:440px;
- background:var(--red);
- border:3px solid var(--ink);
- padding:35px;
- position:relative;
- overflow:hidden;
- display:flex;
- flex-direction:column;
- justify-content:center;
-}
-.hero-tag{
- background:var(--yellow);
- padding:8px 13px;
- font-size:11px;
- font-weight:900;
- letter-spacing:2px;
- width:max-content;
- transform:rotate(-3deg);
-}
-.hero h1{
- font-size:clamp(65px,13vw,150px);
- line-height:.8;
- letter-spacing:-9px;
- margin:35px 0 20px;
- font-weight:900;
-}
-.hero h1 span{color:var(--paper)}
-.hero p{
- font-weight:700;
- max-width:400px;
- line-height:1.6;
-}
-.star{
- position:absolute;
- right:8%;
- top:12%;
- font-size:100px;
- color:var(--yellow);
-}
-.big-button{
- border:2px solid var(--ink);
- background:var(--yellow);
- padding:14px 20px;
- font-weight:900;
- text-transform:uppercase;
- box-shadow:5px 5px var(--ink);
-}
-.big-button:active{
- transform:translate(3px,3px);
- box-shadow:1px 1px var(--ink);
-}
-.section-heading{
- display:flex;
- justify-content:space-between;
- align-items:end;
- gap:12px;
- margin:50px 0 20px;
- border-bottom:3px solid var(--ink);
- padding-bottom:12px;
-}
-.section-heading h2{
- font-size:clamp(32px,7vw,60px);
- letter-spacing:-3px;
- margin:0;
-}
-.section-heading span{
- font-size:10px;
- font-weight:900;
- letter-spacing:2px;
-}
-.stamp{
- display:inline-block;
- background:var(--ink);
- color:white;
- padding:7px 11px;
- font-size:10px;
- font-weight:900;
- letter-spacing:1px;
- transform:rotate(-3deg);
-}
-.intro-grid{
- display:grid;
- grid-template-columns:1.2fr .8fr;
- gap:15px;
-}
-.intro-card{
- border:2px solid var(--ink);
- padding:25px;
- min-height:190px;
- background:var(--yellow);
-}
-.intro-card:nth-child(2){background:var(--blue)}
-.intro-card h3{
- font-size:29px;
- margin:15px 0 10px;
-}
-.intro-card p{
- font-size:14px;
- line-height:1.7;
-}
-/* RESIDENT CARDS */
-.resident-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:15px;
- margin-top:25px;
-}
-.resident{
- background:var(--card-color);
- color:var(--card-text);
- border:2px solid var(--ink);
- padding:14px;
- transition:.25s;
- overflow:hidden;
-}
-.resident:hover{
- transform:translateY(-5px) rotate(-1deg);
-}
-.resident .number{
- font-size:10px;
- font-weight:900;
- letter-spacing:1px;
-}
-.resident-photo{
- width:100%;
- height:210px;
- object-fit:cover;
- display:block;
- margin-top:13px;
- border:2px solid var(--ink);
- background:#eee;
-}
-.resident h3{
- font-size:27px;
- margin:15px 0 4px;
- letter-spacing:-1px;
-}
-.resident .handle{
- font-size:12px;
- font-weight:700;
-}
-.resident .title{
- display:inline-block;
- margin-top:13px;
- background:var(--ink);
- color:white;
- padding:8px 10px;
- font-size:9px;
- font-weight:900;
- letter-spacing:1px;
-}
-.resident .identity{
- font-size:11px;
- font-weight:700;
- margin-top:12px;
- line-height:1.5;
-}
-.profile-open{
- width:100%;
- margin-top:15px;
- padding:11px;
- border:2px solid var(--ink);
- background:transparent;
- color:inherit;
- font-weight:900;
- font-size:10px;
- letter-spacing:1px;
-}
-.profile-open:hover{
- background:var(--ink);
- color:white;
-}
-/* PROFILE */
-.profile-shell{
- max-width:720px;
- margin:15px auto;
- background:white;
- border:2px solid var(--ink);
- overflow:hidden;
-}
-.profile-cover{
- height:220px;
- background:var(--profile-color);
- position:relative;
-}
-.profile-back{
- position:absolute;
- top:18px;
- left:18px;
- border:0;
- background:rgba(255,255,255,.9);
- color:var(--ink);
- padding:11px 15px;
- border-radius:30px;
- font-size:12px;
- font-weight:900;
-}
-.profile-back:hover{background:white}
-.profile-content{
- padding:0 25px 30px;
-}
-.profile-avatar{
- width:145px;
- height:145px;
- border-radius:50%;
- border:5px solid white;
- outline:2px solid var(--ink);
- object-fit:cover;
- display:block;
- margin-top:-75px;
- position:relative;
- background:#eee;
-}
-.profile-name{
- font-size:38px;
- font-weight:900;
- letter-spacing:-2px;
- margin:18px 0 3px;
-}
-.profile-handle{
- color:#777;
- font-size:14px;
- font-weight:600;
-}
-.profile-status{
- display:inline-block;
- background:#e4f6e9;
- color:#277a43;
- padding:7px 12px;
- border-radius:20px;
- font-size:11px;
- font-weight:900;
- margin-top:14px;
-}
-.profile-identity{
- margin-top:15px;
- display:inline-block;
- padding:9px 13px;
- background:var(--profile-color);
- border:1px solid var(--ink);
- font-size:11px;
- font-weight:900;
- letter-spacing:1px;
-}
-.profile-details{
- margin-top:28px;
- border-top:1px solid #ddd;
-}
-.detail-row{
- display:flex;
- gap:17px;
- padding:17px 0;
- border-bottom:1px solid #eee;
- align-items:flex-start;
-}
-.detail-icon{
- width:35px;
- font-size:19px;
-}
-.detail-info{
- flex:1;
- min-width:0;
-}
-.detail-label{
- font-size:10px;
- color:#999;
- letter-spacing:1px;
- font-weight:900;
- margin-bottom:7px;
-}
-.detail-value{
- font-size:14px;
- font-weight:600;
- line-height:1.7;
- overflow-wrap:anywhere;
-}
-.profile-color{
- width:100%;
- height:12px;
- border:1px solid var(--ink);
- margin-top:10px;
-}
-.profile-note{
- margin-top:22px;
- padding:20px;
- background:#f5f5f5;
- border-radius:10px;
- font-size:13px;
- line-height:1.8;
-}
-.profile-quote{
- margin-top:18px;
- padding:22px;
- background:var(--profile-color);
- border:2px solid var(--ink);
- text-align:center;
-}
-.profile-quote .quote-label{
- font-size:10px;
- font-weight:900;
- letter-spacing:2px;
-}
-.profile-quote p{
- font-family:'Space Grotesk',sans-serif;
- font-size:19px;
- font-weight:700;
- margin:12px 0 0;
-}
-/* BULLETIN */
-.bulletin-list{display:grid;gap:12px}
-.bulletin-item{
- display:flex;
- align-items:center;
- gap:20px;
- padding:20px;
- border:2px solid var(--ink);
- background:var(--yellow);
-}
-.bulletin-item:nth-child(even){background:var(--pink)}
-.bulletin-date{
- font-size:25px;
- font-weight:900;
- min-width:65px;
- border-right:2px solid var(--ink);
- padding-right:15px;
-}
-.bulletin-item h3{margin:0;font-size:20px}
-.bulletin-item p{font-size:13px;margin:5px 0 0}
-/* ARCHIVE */
-.archive-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
-}
-.archive-card{
- min-height:220px;
- padding:25px;
- border:2px solid var(--ink);
- display:flex;
- flex-direction:column;
- justify-content:space-between;
- background:var(--purple);
- color:white;
-}
-.archive-card:nth-child(2){background:var(--yellow);color:var(--ink)}
-.archive-card:nth-child(3){background:var(--blue);color:var(--ink)}
-.archive-card:nth-child(4){background:var(--red)}
-.archive-card .emoji{font-size:50px}
-.archive-card h3{font-size:27px;margin:10px 0 4px}
-.archive-card p{font-size:12px;font-weight:700}
-/* GUESTBOOK */
-.guestbook-box{
- background:var(--green);
- padding:25px;
- border:2px solid var(--ink);
-}
-.guestbook-box input,
-.guestbook-box textarea{
- width:100%;
- padding:14px;
- margin:7px 0 12px;
- border:2px solid var(--ink);
- background:var(--paper);
- font:inherit;
-}
-.guestbook-box textarea{min-height:110px;resize:vertical}
-.messages{display:grid;gap:12px;margin-top:25px}
-.message{
- background:var(--yellow);
- border:2px solid var(--ink);
- padding:17px;
- overflow-wrap:anywhere;
-}
-.message p{font-size:14px;line-height:1.5;margin-bottom:0}
-/* FOOTER */
-footer{
- background:var(--ink);
- color:white;
- padding:35px 5%;
- display:flex;
- justify-content:space-between;
- gap:20px;
- flex-wrap:wrap;
-}
-footer h2{font-size:35px;margin:0;letter-spacing:-2px}
-footer p{font-size:11px;letter-spacing:1px}
-@media(max-width:700px){
- header{
-  align-items:flex-start;
-  flex-direction:column;
-  gap:15px;
- }
- .menu{gap:7px}
- .menu button{padding:8px 10px;font-size:9px}
- .hero{min-height:390px;padding:23px}
- .hero h1{letter-spacing:-5px}
- .star{font-size:65px;right:5%;top:8%}
- .intro-grid{grid-template-columns:1fr}
- .resident-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
- }
- .resident{padding:10px}
- .resident-photo{height:160px}
- .resident h3{font-size:22px}
- .resident .handle{font-size:10px}
- .archive-grid{grid-template-columns:1fr}
- .profile-cover{height:170px}
- .profile-content{padding:0 18px 25px}
- .profile-avatar{width:125px;height:125px;margin-top:-65px}
- .profile-name{font-size:31px}
- .section-heading h2{letter-spacing:-2px}
-}
-@media(max-width:390px){
- .resident-grid{grid-template-columns:1fr}
- .resident-photo{height:230px}
- .hero h1{font-size:60px}
+:root {
+  --paper: #f8f5ed;
+  --ink: #252525;
+  --red: #e84b3c;
+  --yellow: #ffdf4d;
+  --blue: #83b9e8;
+  --green: #9bcf9d;
+  --pink: #f1b6c5;
+  --purple: #b9a4d8;
+  --line: #252525;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.topline {
+  background: var(--ink);
+  color: white;
+  padding: 9px 5%;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+header {
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar {
+  max-width: 1250px;
+  margin: auto;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+.logo span {
+  color: var(--red);
+}
+.nav-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.nav-links button {
+  border: none;
+  background: none;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.nav-links button:hover {
+  color: var(--red);
+}
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+}
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 65px 5%;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(35px, 6vw, 65px);
+  line-height: .98;
+  letter-spacing: -3px;
+  margin-bottom: 20px;
+}
+.section-desc {
+  max-width: 570px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 2px solid var(--ink);
+}
+.hero-inner {
+  max-width: 1150px;
+  width: 100%;
+  margin: auto;
+  padding: 80px 5%;
+  position: relative;
+  z-index: 2;
+}
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(65px, 12vw, 140px);
+  letter-spacing: -10px;
+  line-height: .83;
+  max-width: 850px;
+}
+.hero h1 span {
+  color: var(--red);
+}
+.hero-text {
+  margin-top: 30px;
+  max-width: 450px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.hero-sticker {
+  position: absolute;
+  right: 10%;
+  top: 22%;
+  width: 145px;
+  height: 145px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 800;
+  font-size: 13px;
+  transform: rotate(12deg);
+}
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.primary-btn {
+  background: var(--ink);
+  color: white;
+  padding: 14px 23px;
+  border: 2px solid var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: .2s;
+}
+.primary-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+.secondary-btn {
+  background: transparent;
+  color: var(--ink);
+  padding: 14px 23px;
+  border: 2px solid var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.ticker {
+  background: var(--yellow);
+  border-bottom: 2px solid var(--ink);
+  padding: 15px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+.ticker span {
+  display: inline-block;
+  padding-left: 30px;
+}
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.intro-art {
+  min-height: 330px;
+  background: var(--blue);
+  border: 2px solid var(--ink);
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.intro-art strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(45px, 7vw, 85px);
+  line-height: .85;
+  letter-spacing: -5px;
+  text-align: center;
+}
+.intro-art small {
+  position: absolute;
+  bottom: 18px;
+  right: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.resident-section {
+  background: #eee9dd;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.resident-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+.member-card {
+  border: 2px solid var(--ink);
+  background: white;
+  transition: .2s;
+}
+.member-card:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.member-photo {
+  height: 260px;
+  background: #ddd;
+  border-bottom: 2px solid var(--ink);
+  overflow: hidden;
+  position: relative;
+}
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.member-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: white;
+  border: 1px solid var(--ink);
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 800;
+}
+.member-info {
+  padding: 17px;
+}
+.member-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.member-username {
+  font-size: 11px;
+  color: #777;
+  margin: 3px 0 13px;
+}
+.member-title {
+  display: inline-block;
+  padding: 7px 10px;
+  border: 1px solid var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.member-identity {
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 40px;
+  margin-bottom: 15px;
+}
+.view-profile {
+  border: none;
+  background: var(--ink);
+  color: white;
+  width: 100%;
+  padding: 12px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.view-profile:hover {
+  background: var(--red);
+}
+.profile-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 45px;
+  margin-top: 30px;
+  align-items: start;
+}
+.profile-image {
+  border: 2px solid var(--ink);
+  background: #ddd;
+  height: 430px;
+  overflow: hidden;
+}
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 48px;
+  letter-spacing: -3px;
+  line-height: 1;
+}
+.profile-username {
+  color: #777;
+  font-size: 13px;
+  margin: 10px 0 20px;
+}
+.profile-tag {
+  display: inline-block;
+  border: 1px solid var(--ink);
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+.detail-list {
+  border-top: 2px solid var(--ink);
+}
+.detail-row {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid #bbb;
+}
+.detail-icon {
+  font-size: 18px;
+}
+.detail-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+.detail-value {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.quote-box {
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  padding: 20px;
+  margin-top: 22px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+.back-btn {
+  border: 2px solid var(--ink);
+  background: transparent;
+  padding: 11px 16px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+.bulletin-grid,
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+.notice-card {
+  border: 2px solid var(--ink);
+  padding: 25px;
+  background: white;
+}
+.notice-card:nth-child(1) {
+  background: var(--pink);
+}
+.notice-card:nth-child(2) {
+  background: var(--green);
+}
+.notice-card:nth-child(3) {
+  background: var(--yellow);
+}
+.notice-date {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+.notice-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+.notice-card p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.archive-card {
+  border: 2px solid var(--ink);
+  background: white;
+  padding: 25px;
+  min-height: 190px;
+}
+.archive-card .archive-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 35px;
+  font-weight: 700;
+  color: var(--red);
+}
+.archive-card h3 {
+  font-size: 19px;
+  margin: 10px 0;
+}
+.archive-card p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #555;
+}
+.guestbook-wrap {
+  max-width: 700px;
+  margin-top: 30px;
+}
+.guestbook-form {
+  background: var(--blue);
+  border: 2px solid var(--ink);
+  padding: 25px;
+}
+.guestbook-form label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.guestbook-form input,
+.guestbook-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--ink);
+  background: white;
+  font-family: inherit;
+  margin-bottom: 17px;
+  outline: none;
+}
+.guestbook-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.message-list {
+  margin-top: 25px;
+  display: grid;
+  gap: 13px;
+}
+.message-card {
+  border: 2px solid var(--ink);
+  background: white;
+  padding: 18px;
+}
+.message-card strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+}
+.message-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+footer {
+  background: var(--ink);
+  color: white;
+  padding: 40px 5%;
+}
+.footer-inner {
+  max-width: 1150px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+.footer-text {
+  font-size: 11px;
+  color: #bbb;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+.footer-right {
+  text-align: right;
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 1px;
+  color: #bbb;
+}
+@media (max-width: 800px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .nav-links {
+    gap: 13px;
+  }
+  .hero {
+    min-height: 500px;
+  }
+  .hero-sticker {
+    width: 100px;
+    height: 100px;
+    right: 7%;
+    top: 12%;
+    font-size: 10px;
+  }
+  .intro-grid,
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+  .resident-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .profile-image {
+    max-width: 400px;
+    height: 380px;
+  }
+}
+@media (max-width: 520px) {
+  .resident-grid,
+  .bulletin-grid,
+  .archive-grid {
+    grid-template-columns: 1fr;
+  }
+  .member-photo {
+    height: 300px;
+  }
+  .hero h1 {
+    letter-spacing: -5px;
+  }
+  .footer-right {
+    text-align: left;
+  }
 }
 </style>
 </head>
 <body>
 <div class="topline">
- <span>INDEPENDENT LITTLE UNIVERSE</span>
- <span>EST. WITH LOVE ★</span>
+  A LITTLE PLACE FOR BIG PERSONALITIES — WELCOME TO JUHOTZ
 </div>
 <header>
- <div class="logo">JUH<span>O</span>TZ®</div>
- <nav class="menu">
-  <button class="active" data-page="home">Home</button>
-  <button data-page="residents">Residents</button>
-  <button data-page="bulletin">Bulletin</button>
-  <button data-page="archive">Archive</button>
-  <button data-page="guestbook">Guestbook</button>
- </nav>
+  <nav class="navbar">
+    <a href="#" class="logo" onclick="showPage('home')">JUHOTZ<span>®</span></a>
+    <div class="nav-links">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('residents')">Residents</button>
+      <button onclick="showPage('bulletin')">Bulletin</button>
+      <button onclick="showPage('archive')">Archive</button>
+      <button onclick="showPage('guestbook')">Guestbook</button>
+    </div>
+  </nav>
 </header>
-<main>
 <!-- HOME -->
-<section id="home" class="page active">
- <div class="hero">
-  <span class="hero-tag">WELCOME TO OUR PLAYHOUSE!</span>
-  <div class="star">✳</div>
-  <h1>HELLO,<br><span>JUHOTZ!</span></h1>
-  <p>
-   A little universe filled with colorful people,
-   random stories, loud laughter and memories worth keeping.
-  </p>
-  <div style="margin-top:25px">
-   <button class="big-button" onclick="showPage('residents')">
-    MEET THE RESIDENTS ↗
-   </button>
+<main id="home" class="page active">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Welcome to our little universe</div>
+      <h1>
+        THE<br>
+        PLAY<span>HOUSE.</span>
+      </h1>
+      <p class="hero-text">
+        A colorful corner built by different minds, unexpected
+        characters, and stories that deserve their own little space.
+        This is where our kind of chaos lives.
+      </p>
+      <div class="hero-bottom">
+        <button class="primary-btn" onclick="showPage('residents')">
+          Meet the residents
+        </button>
+        <button class="secondary-btn" onclick="showPage('bulletin')">
+          What's new?
+        </button>
+      </div>
+    </div>
+    <div class="hero-sticker">
+      EST.<br>WITH<br>LOVE ✳
+    </div>
+  </section>
+  <div class="ticker">
+    <span>
+      JUHOTZ® ✳ THE PLAYHOUSE ✳ DIFFERENT COLORS, DIFFERENT STORIES ✳
+      A PLACE TO BE YOURSELF ✳ JUHOTZ® ✳ THE PLAYHOUSE ✳
+    </span>
   </div>
- </div>
- <div class="section-heading">
-  <h2>WHAT'S INSIDE?</h2>
-  <span>TAKE A LOOK ↓</span>
- </div>
- <div class="intro-grid">
-  <div class="intro-card">
-   <span class="stamp">01 / THE PEOPLE</span>
-   <h3>Meet the crew.</h3>
-   <p>Thirteen different personalities, each with their own color and character.</p>
-   <button class="big-button" onclick="showPage('residents')">MEET THEM ↗</button>
-  </div>
-  <div class="intro-card">
-   <span class="stamp">02 / THE STORIES</span>
-   <h3>Keep it alive.</h3>
-   <p>Announcements, little moments and memories from our colorful world.</p>
-   <button class="big-button" onclick="showPage('archive')">EXPLORE ↗</button>
-  </div>
- </div>
- <div class="section-heading">
-  <h2>THE DAILY DOSE</h2>
-  <span>JUHOTZ EDITION</span>
- </div>
- <div class="intro-card" style="background:var(--pink)">
-  <h3>Good things happen here.</h3>
-  <p>Come for the people, stay for the stories.</p>
- </div>
-</section>
+  <section class="container">
+    <div class="intro-grid">
+      <div>
+        <div class="eyebrow">01 — A little introduction</div>
+        <h2 class="section-title">
+          NOT JUST<br>A PLACE.
+        </h2>
+        <p class="section-desc">
+          JUHOTZ is a shared space where every resident brings
+          something different to the table. Different shades,
+          different stories, and different ways of making this
+          place feel alive.
+          <br><br>
+          No two people are meant to be the same here.
+          That's what makes the whole picture interesting.
+        </p>
+        <br>
+        <button class="primary-btn" onclick="showPage('residents')">
+          Explore our people
+        </button>
+      </div>
+      <div class="intro-art">
+        <strong>
+          MADE<br>OF<br>CHAOS.
+        </strong>
+        <small>JUHOTZ COMMUNITY / 001</small>
+      </div>
+    </div>
+  </section>
+  <section class="resident-section">
+    <div class="container">
+      <div class="eyebrow">02 — The people behind it</div>
+      <h2 class="section-title">MEET THE CREW.</h2>
+      <p class="section-desc">
+        Thirteen different names, thirteen different shades.
+        Get to know the people who make this place what it is.
+      </p>
+      <div class="resident-grid" id="homeResidents"></div>
+      <br><br>
+      <button class="primary-btn" onclick="showPage('residents')">
+        View all residents
+      </button>
+    </div>
+  </section>
+</main>
 <!-- RESIDENTS -->
-<section id="residents" class="page">
- <span class="stamp">THE PEOPLE BEHIND THE CHAOS</span>
- <div class="section-heading">
-  <h2>THE RESIDENTS</h2>
-  <span>13 CHARACTERS</span>
- </div>
- <p>Every resident has a color, a story and a little world of their own.</p>
- <div class="resident-grid" id="residentGrid"></div>
-</section>
+<main id="residents" class="page">
+  <section class="container">
+    <div class="eyebrow">The people of JUHOTZ</div>
+    <h1 class="section-title">OUR RESIDENTS.</h1>
+    <p class="section-desc">
+      Every resident has a different color, a different story,
+      and a different place in this little universe.
+    </p>
+    <div class="resident-grid" id="allResidents"></div>
+  </section>
+</main>
 <!-- PROFILE -->
-<section id="profile" class="page">
- <div class="profile-shell">
-  <div class="profile-cover" id="profileCover">
-   <button class="profile-back" onclick="showPage('residents')">
-    ← BACK TO RESIDENTS
-   </button>
-  </div>
-  <div class="profile-content">
-   <img id="profileAvatar" class="profile-avatar" src="" alt="Member photo">
-   <h1 class="profile-name" id="profileName"></h1>
-   <div class="profile-handle" id="profileHandle"></div>
-   <span class="profile-status">● JUHOTZ RESIDENT</span>
-   <div class="profile-identity" id="profileIdentity"></div>
-   <div class="profile-details">
-    <div class="detail-row">
-     <div class="detail-icon">✿</div>
-     <div class="detail-info">
-      <div class="detail-label">COLOR TITLE</div>
-      <div class="detail-value" id="profileTitle"></div>
-      <div class="profile-color" id="profileColor"></div>
-     </div>
+<main id="profile" class="page">
+  <section class="container">
+    <button class="back-btn" onclick="showPage('residents')">
+      ← BACK TO RESIDENTS
+    </button>
+    <div class="profile-layout">
+      <div class="profile-image">
+        <img id="profilePhoto" src="" alt="Resident photo">
+      </div>
+      <div>
+        <div class="eyebrow">JUHOTZ resident profile</div>
+        <h1 class="profile-heading" id="profileName"></h1>
+        <p class="profile-username" id="profileUsername"></p>
+        <div class="profile-tag" id="profileTitle"></div>
+        <div class="detail-list">
+          <div class="detail-row">
+            <div class="detail-icon">✳</div>
+            <div class="detail-info">
+              <div class="detail-label">ABOUT THE COLOR</div>
+              <div class="detail-value" id="profileColorAbout"></div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">✦</div>
+            <div class="detail-info">
+              <div class="detail-label">SIGNATURE ENERGY</div>
+              <div class="detail-value" id="profileEnergy"></div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">⌁</div>
+            <div class="detail-info">
+              <div class="detail-label">TELEGRAM USERNAME</div>
+              <div class="detail-value" id="profileTelegram"></div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">◎</div>
+            <div class="detail-info">
+              <div class="detail-label">COMMUNITY</div>
+              <div class="detail-value">JUHOTZ® — The Playhouse</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">♡</div>
+            <div class="detail-info">
+              <div class="detail-label">A LITTLE ABOUT THIS COLOR</div>
+              <div class="detail-value" id="profileAbout"></div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-box" id="profileQuote"></div>
+      </div>
     </div>
-    <div class="detail-row">
-     <div class="detail-icon">🎨</div>
-     <div class="detail-info">
-      <div class="detail-label">ABOUT THE COLOR</div>
-      <div class="detail-value" id="profileColorAbout"></div>
-     </div>
-    </div>
-    <div class="detail-row">
-     <div class="detail-icon">✦</div>
-     <div class="detail-info">
-      <div class="detail-label">PERSONALITY</div>
-      <div class="detail-value" id="profilePersonality"></div>
-     </div>
-    </div>
-    <div class="detail-row">
-     <div class="detail-icon">⚡</div>
-     <div class="detail-info">
-      <div class="detail-label">SIGNATURE ENERGY</div>
-      <div class="detail-value" id="profileEnergy"></div>
-     </div>
-    </div>
-    <div class="detail-row">
-     <div class="detail-icon">＠</div>
-     <div class="detail-info">
-      <div class="detail-label">TELEGRAM USERNAME</div>
-      <div class="detail-value" id="profileUsername"></div>
-     </div>
-    </div>
-    <div class="detail-row">
-     <div class="detail-icon">⌂</div>
-     <div class="detail-info">
-      <div class="detail-label">COMMUNITY</div>
-      <div class="detail-value">JUHOTZ — The Playhouse</div>
-     </div>
-    </div>
-   </div>
-   <div class="profile-note">
-    <div class="detail-label">A LITTLE ABOUT THIS COLOR</div>
-    <div id="profileAbout"></div>
-   </div>
-   <div class="profile-quote">
-    <div class="quote-label">SIGNATURE QUOTE</div>
-    <p id="profileQuote"></p>
-   </div>
-  </div>
- </div>
-</section>
+  </section>
+</main>
 <!-- BULLETIN -->
-<section id="bulletin" class="page">
- <span class="stamp">PIN IT. READ IT. REMEMBER IT.</span>
- <div class="section-heading">
-  <h2>THE BULLETIN</h2>
-  <span>NOTICE BOARD</span>
- </div>
- <p>Little updates from our little universe.</p>
- <div class="bulletin-list">
-  <div class="bulletin-item">
-   <div class="bulletin-date">01</div>
-   <div>
-    <h3>Welcome to JUHOTZ!</h3>
-    <p>Our little playhouse is officially open.</p>
-   </div>
-  </div>
-  <div class="bulletin-item">
-   <div class="bulletin-date">02</div>
-   <div>
-    <h3>Meet the residents</h3>
-    <p>Explore the personal profiles of our members.</p>
-   </div>
-  </div>
-  <div class="bulletin-item">
-   <div class="bulletin-date">03</div>
-   <div>
-    <h3>More stories coming soon.</h3>
-    <p>Stay tuned for new memories and updates.</p>
-   </div>
-  </div>
- </div>
-</section>
+<main id="bulletin" class="page">
+  <section class="container">
+    <div class="eyebrow">The latest from our corner</div>
+    <h1 class="section-title">THE BULLETIN.</h1>
+    <p class="section-desc">
+      Little updates, important reminders, and things worth
+      knowing around the Playhouse.
+    </p>
+    <div class="bulletin-grid">
+      <article class="notice-card">
+        <div class="notice-date">COMMUNITY NOTE — 001</div>
+        <h3>Welcome to the Playhouse!</h3>
+        <p>
+          This is our little home on the internet.
+          Take a look around, meet the residents, and make
+          yourself comfortable.
+        </p>
+      </article>
+      <article class="notice-card">
+        <div class="notice-date">COMMUNITY NOTE — 002</div>
+        <h3>Every shade matters.</h3>
+        <p>
+          Each resident has their own identity and place
+          in the community. Let's keep this space welcoming
+          and fun for everyone.
+        </p>
+      </article>
+      <article class="notice-card">
+        <div class="notice-date">COMMUNITY NOTE — 003</div>
+        <h3>Keep the memories.</h3>
+        <p>
+          The little moments are part of our story.
+          Don't forget to leave something in the guestbook
+          before you go.
+        </p>
+      </article>
+      <article class="notice-card">
+        <div class="notice-date">COMMUNITY NOTE — 004</div>
+        <h3>Stay a little longer.</h3>
+        <p>
+          Explore the pages, discover the people,
+          and enjoy the colorful mess that makes
+          JUHOTZ feel like JUHOTZ.
+        </p>
+      </article>
+    </div>
+  </section>
+</main>
 <!-- ARCHIVE -->
-<section id="archive" class="page">
- <span class="stamp">A COLLECTION OF LITTLE THINGS</span>
- <div class="section-heading">
-  <h2>THE ARCHIVE</h2>
-  <span>MEMORY LANE</span>
- </div>
- <p>A place for the moments we don't want to lose.</p>
- <div class="archive-grid">
-  <div class="archive-card">
-   <span class="emoji">📸</span>
-   <div>
-    <h3>PHOTO DUMP</h3>
-    <p>Snapshots, silly pictures and favorite moments.</p>
-   </div>
-  </div>
-  <div class="archive-card">
-   <span class="emoji">✷</span>
-   <div>
-    <h3>THE GOOD DAYS</h3>
-    <p>Little stories that made our days better.</p>
-   </div>
-  </div>
-  <div class="archive-card">
-   <span class="emoji">💌</span>
-   <div>
-    <h3>LOVE NOTES</h3>
-    <p>Words and messages worth keeping.</p>
-   </div>
-  </div>
-  <div class="archive-card">
-   <span class="emoji">🎞️</span>
-   <div>
-    <h3>THE REWIND</h3>
-    <p>Looking back at our favorite memories.</p>
-   </div>
-  </div>
- </div>
-</section>
+<main id="archive" class="page">
+  <section class="container">
+    <div class="eyebrow">Collected moments</div>
+    <h1 class="section-title">THE ARCHIVE.</h1>
+    <p class="section-desc">
+      A small collection of notes, memories, and chapters
+      from the JUHOTZ universe.
+    </p>
+    <div class="archive-grid">
+      <article class="archive-card">
+        <div class="archive-number">01</div>
+        <h3>The Beginning</h3>
+        <p>
+          Every little universe starts somewhere.
+          This is the first page of our shared story.
+        </p>
+      </article>
+      <article class="archive-card">
+        <div class="archive-number">02</div>
+        <h3>Thirteen Shades</h3>
+        <p>
+          Thirteen residents, each bringing their own
+          color to the picture.
+        </p>
+      </article>
+      <article class="archive-card">
+        <div class="archive-number">03</div>
+        <h3>Our Little Corner</h3>
+        <p>
+          A place for conversations, laughter,
+          and moments worth keeping.
+        </p>
+      </article>
+      <article class="archive-card">
+        <div class="archive-number">04</div>
+        <h3>More to Come</h3>
+        <p>
+          The story is still being written.
+          There is always room for another chapter.
+        </p>
+      </article>
+    </div>
+  </section>
+</main>
 <!-- GUESTBOOK -->
-<section id="guestbook" class="page">
- <span class="stamp">LEAVE A LITTLE SOMETHING</span>
- <div class="section-heading">
-  <h2>GUESTBOOK</h2>
-  <span>YOUR WORDS MATTER</span>
- </div>
- <div class="guestbook-box">
-  <h3 style="font-size:28px;margin-top:0">Say hello! 💬</h3>
-  <p>Leave a little note in our playhouse.</p>
-  <form id="guestForm">
-   <label for="guestName"><b>Your name</b></label>
-   <input id="guestName" maxlength="35" placeholder="Who are you?" required>
-   <label for="guestMessage"><b>Your message</b></label>
-   <textarea id="guestMessage" maxlength="300" placeholder="Write something nice..." required></textarea>
-   <button class="big-button" type="submit">POST MESSAGE ↗</button>
-  </form>
- </div>
- <div class="messages" id="messages"></div>
-</section>
+<main id="guestbook" class="page">
+  <section class="container">
+    <div class="eyebrow">Leave a little something</div>
+    <h1 class="section-title">THE GUESTBOOK.</h1>
+    <p class="section-desc">
+      You made it here! Leave a note, a hello,
+      or a little message for the Playhouse.
+    </p>
+    <div class="guestbook-wrap">
+      <form class="guestbook-form" id="guestbookForm">
+        <label for="guestName">YOUR NAME</label>
+        <input
+          type="text"
+          id="guestName"
+          placeholder="What should we call you?"
+          required
+        >
+        <label for="guestMessage">YOUR MESSAGE</label>
+        <textarea
+          id="guestMessage"
+          placeholder="Write something nice..."
+          required
+        ></textarea>
+        <button class="primary-btn" type="submit">
+          Leave a message ✳
+        </button>
+      </form>
+      <div class="message-list" id="messageList"></div>
+    </div>
+  </section>
 </main>
 <footer>
- <div>
-  <h2>JUHOTZ®</h2>
-  <p>A LITTLE UNIVERSE OF OUR OWN.</p>
- </div>
- <div style="text-align:right">
-  <p>MADE WITH COLOR & CHAOS.</p>
-  <p>© JUHOTZ PLAYHOUSE</p>
- </div>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">JUHOTZ®</div>
+      <p class="footer-text">
+        A little place for different people.<br>
+        Made with a whole lot of character.
+      </p>
+    </div>
+    <div class="footer-right">
+      THE PLAYHOUSE<br>
+      EST. WITH LOVE<br>
+      © JUHOTZ COMMUNITY
+    </div>
+  </div>
 </footer>
 <script>
-/* =====================================
-   JUHOTZ MEMBER DATABASE
-===================================== */
 const residents = [
-{
- name:"Zidane",
- username:"@juhomn",
- title:"Mint Mess",
- identity:"THE FRESH-MINDED MISCHIEF",
- color:"#98D8B5",
- text:"#202020",
- photo:"zidane.jpg.JPG",
- colorAbout:"Mint is a refreshing shade that represents new beginnings, lighthearted moments and a touch of playful unpredictability.",
- personality:"A little unpredictable, effortlessly playful and never too fond of ordinary things. Mint Mess embraces spontaneity and finds charm in life's unexpected little moments.",
- energy:"Fresh thoughts, messy moments and endless possibilities.",
- about:"Not everything has to be perfectly arranged to be beautiful. Sometimes, the best things come from a little mess, a random idea and a moment that nobody planned.",
- quote:"A little mess never hurt the magic."
-},
-{
- name:"Jaisha",
- username:"@Zlhuxun",
- title:"Tangerine Toss",
- identity:"THE CITRUS DAYDREAMER",
- color:"#F28B38",
- text:"#202020",
- photo:"jaisha.jpg.JPG",
- colorAbout:"Tangerine carries the warmth of sunshine, the sweetness of summer and the bright spirit of a carefree afternoon.",
- personality:"Expressive, lively and full of unexpected twists. Tangerine Toss represents a cheerful spirit that refuses to let ordinary days stay ordinary.",
- energy:"Sunshine thoughts, spontaneous laughter and a little mischief.",
- about:"Life feels better when there's room for laughter, new adventures and unexpected discoveries. Tangerine Toss is a reminder to enjoy every little detour along the way.",
- quote:"Stay sweet, stay bright, stay a little unpredictable."
-},
-{
- name:"Finni",
- username:"@Zhusxun",
- title:"Lemon Lush",
- identity:"THE GOLDEN LITTLE WONDER",
- color:"#FFE34F",
- text:"#202020",
- photo:"finni.jpg.JPG",
- colorAbout:"Lemon yellow represents sunshine, curiosity, cheerful discoveries and the golden glow of little everyday wonders.",
- personality:"Playful, curious and delightfully bright. Lemon Lush carries a youthful spirit with a soft spot for simple pleasures and interesting little things.",
- energy:"Golden afternoons, curious thoughts and endless sunshine.",
- about:"There is always something worth discovering, even in the smallest corners of an ordinary day. Lemon Lush celebrates curiosity and the beauty of seeing things differently.",
- quote:"Keep a little sunshine in your pocket."
-},
-{
- name:"Robin",
- username:"@vortemi",
- title:"Pearl Pop",
- identity:"THE EFFORTLESS CLASSIC",
- color:"#F4EBDD",
- text:"#202020",
- photo:"robin.jpg.JPG",
- colorAbout:"Pearl represents timeless elegance, understated beauty and a quiet charm that never needs to compete for attention.",
- personality:"Composed, effortlessly charming and quietly distinctive. Pearl Pop carries a classic touch while keeping a playful side beneath its polished exterior.",
- energy:"Soft elegance, subtle charm and timeless little details.",
- about:"Not everything needs to be loud to leave an impression. Sometimes, the most memorable things are the little details that speak without saying too much.",
- quote:"Quietly different, effortlessly unforgettable."
-},
-{
- name:"Omey",
- username:"@Loogan",
- title:"Onyx Oath",
- identity:"THE MIDNIGHT ORIGINAL",
- color:"#252525",
- text:"#FFFFFF",
- photo:"omey.jpg.JPG",
- colorAbout:"Onyx is a deep, timeless shade associated with mystery, strength, individuality and an unmistakable presence.",
- personality:"Independent, intriguing and unapologetically original. Onyx Oath represents a character that prefers authenticity over expectations and never needs to follow the crowd.",
- energy:"Midnight thoughts, quiet confidence and bold individuality.",
- about:"Some stories are better told in their own time. Onyx Oath celebrates the beauty of being different, keeping personal boundaries and choosing an individual path.",
- quote:"Never designed to blend into the background."
-},
-{
- name:"Hart",
- username:"@Sorthm",
- title:"Pear Punk",
- identity:"THE UNWRITTEN RULE",
- color:"#B5D96C",
- text:"#202020",
- photo:"hart.jpg.JPG",
- colorAbout:"Pear green brings together fresh energy and an unconventional edge, representing originality and the freedom to experiment.",
- personality:"Adventurous, unconventional and never afraid of a different perspective. Pear Punk enjoys breaking away from predictable patterns and creating a style of its own.",
- energy:"Wild ideas, fresh perspectives and fearless creativity.",
- about:"Rules can be useful, but they don't have to define every possibility. Pear Punk stands for originality, curious experiments and the courage to try something unexpected.",
- quote:"Make your own rules, then make them interesting."
-},
-{
- name:"Abriell",
- username:"@KimxJuhoon",
- title:"Melon Mush",
- identity:"THE TENDER ODDBALL",
- color:"#91CFA7",
- text:"#202020",
- photo:"abriell.jpg.JPG",
- colorAbout:"Melon green carries a gentle freshness, a soft sweetness and a relaxed atmosphere that feels like a peaceful summer day.",
- personality:"Gentle, easygoing and wonderfully unusual. Melon Mush brings together a soft-hearted nature and a quirky little imagination.",
- energy:"Soft moments, warm thoughts and wholesome chaos.",
- about:"The world doesn't always need another perfectly polished story. Melon Mush celebrates the imperfect, the unexpected and the little things that make every moment feel special.",
- quote:"A soft heart can hold a wonderfully strange world."
-},
-{
- name:"Coda",
- username:"@Gfurd",
- title:"Neon Node",
- identity:"THE ELECTRIC THINKER",
- color:"#B8E83E",
- text:"#202020",
- photo:"coda.jpg.JPG",
- colorAbout:"Neon green represents bold imagination, unconventional ideas and the electric excitement of something completely new.",
- personality:"Inventive, curious and full of unexpected connections. Neon Node embodies a creative mind that enjoys exploring unusual ideas and seeing possibilities where others might not.",
- energy:"Electric imagination, unexpected connections and bright ideas.",
- about:"Every thought can lead somewhere interesting. Neon Node celebrates creativity, curiosity and the endless possibilities that appear when imagination gets room to play.",
- quote:"Think beyond the ordinary. Connect the unexpected."
-},
-{
- name:"Mia",
- username:"@juhozn",
- title:"Crimson Spark",
- identity:"THE LITTLE FIRESTARTER",
- color:"#DC3545",
- text:"#FFFFFF",
- photo:"mia.jpg.JPG",
- colorAbout:"Crimson is a striking shade that represents passion, courage, determination and a spark that refuses to go unnoticed.",
- personality:"Bold, spirited and full of character. Crimson Spark carries an unmistakable energy and a fearless attitude toward expressing individuality.",
- energy:"Bold statements, fiery spirit and unstoppable enthusiasm.",
- about:"Some moments deserve to be celebrated loudly. Crimson Spark is about embracing personal expression, standing out and bringing a little extra fire into everyday life.",
- quote:"Born to leave a spark, never just a shadow."
-},
-{
- name:"Lian",
- username:"@amatjr",
- title:"Sinopia Blitz",
- identity:"THE RESTLESS CREATIVE",
- color:"#D65B35",
- text:"#FFFFFF",
- photo:"lian.jpg.JPG",
- colorAbout:"Sinopia is a warm earthy orange-red shade inspired by creativity, movement and the expressive spirit of vintage artistry.",
- personality:"Energetic, spontaneous and always ready for something different. Sinopia Blitz represents a restless imagination that finds inspiration in movement and new experiences.",
- energy:"Fast ideas, creative impulses and unstoppable momentum.",
- about:"A little movement can change everything. Sinopia Blitz embraces experimentation, unexpected adventures and the excitement of never knowing exactly what comes next.",
- quote:"Too much life to stay in one place."
-},
-{
- name:"Liam",
- username:"@rTalkactive",
- title:"Malachite Grit",
- identity:"THE EMERALD BACKBONE",
- color:"#247B57",
- text:"#FFFFFF",
- photo:"liam.jpg.JPG",
- colorAbout:"Malachite green is a rich shade associated with growth, resilience, determination and a grounded sense of strength.",
- personality:"Steady, determined and quietly confident. Malachite Grit represents persistence, strong principles and the ability to stay grounded through changing circumstances.",
- energy:"Steady focus, quiet strength and unwavering determination.",
- about:"Real strength is not always about being the loudest in the room. Sometimes, it is about consistency, patience and knowing what deserves your effort.",
- quote:"Stay grounded. Stand your ground."
-},
-{
- name:"Blair",
- username:"@etheraml",
- title:"Fulvous Stride",
- identity:"THE GOLDEN WANDERER",
- color:"#E6A23C",
- text:"#202020",
- photo:"blair.jpg.JPG",
- colorAbout:"Fulvous is a warm golden-brown shade that evokes vintage charm, golden afternoons and the spirit of an independent wanderer.",
- personality:"Independent, curious and comfortably unpredictable. Fulvous Stride represents someone who appreciates personal freedom, unconventional paths and the beauty of doing things differently.",
- energy:"Golden-hour dreams, wandering thoughts and independent spirit.",
- about:"There is no single route that everyone has to follow. Fulvous Stride celebrates personal freedom, unexpected discoveries and the courage to create a path that feels entirely one's own.",
- quote:"Not lost, just taking the scenic route."
-},
-{
- name:"Hamzah",
- username:"@geonhgo",
- title:"Tyrian Fierce",
- identity:"THE PURPLE INSTINCT",
- color:"#713B8F",
- text:"#FFFFFF",
- photo:"hamzah.jpg.JPG",
- colorAbout:"Tyrian purple is a historic, regal shade associated with individuality, distinction, ambition and a powerful sense of presence.",
- personality:"Assertive, bold and unmistakably distinctive. Tyrian Fierce represents a character with strong instincts, a confident outlook and a taste for standing apart.",
- energy:"Strong presence, sharp instincts and fearless expression.",
- about:"Being distinctive means embracing what makes a character different. Tyrian Fierce celebrates individuality, personal conviction and the confidence to take up space.",
- quote:"Make your presence speak before you do."
-}
-];
-/* =====================================
-   BUILD RESIDENT CARDS
-===================================== */
-const grid = document.getElementById("residentGrid");
-residents.forEach((person,index)=>{
- const card = document.createElement("article");
- card.className = "resident";
- card.style.setProperty("--card-color",person.color);
- card.style.setProperty("--card-text",person.text);
- card.innerHTML = `
-  <span class="number">
-   RESIDENT / ${String(index+1).padStart(2,"0")}
-  </span>
-  <img
-   class="resident-photo"
-   src="${person.photo}"
-   alt="${person.name}"
-   loading="lazy"
-  >
-  <h3>${person.name}</h3>
-  <div class="handle">${person.username}</div>
-  <span class="title">${person.title}</span>
-  <div class="identity">
-   ${person.identity}
-  </div>
-  <button class="profile-open" type="button">
-   VIEW PROFILE ↗
-  </button>
- `;
- card.querySelector(".profile-open").addEventListener("click",()=>{
-  openProfile(index);
- });
- card.addEventListener("click",event=>{
-  if(event.target.closest("button"))return;
-  openProfile(index);
- });
- grid.appendChild(card);
-});
-/* =====================================
-   OPEN MEMBER PROFILE
-===================================== */
-function openProfile(index){
- const person = residents[index];
- document.getElementById("profileCover")
-  .style.setProperty("--profile-color",person.color);
- document.getElementById("profileAvatar").src = person.photo;
- document.getElementById("profileAvatar").alt = person.name;
- document.getElementById("profileName").textContent = person.name;
- document.getElementById("profileHandle").textContent = person.username;
- document.getElementById("profileIdentity").textContent = person.identity;
- document.getElementById("profileTitle").textContent = person.title;
- document.getElementById("profileColor").style.background = person.color;
- document.getElementById("profileColorAbout").textContent = person.colorAbout;
- document.getElementById("profilePersonality").textContent = person.personality;
- document.getElementById("profileEnergy").textContent = person.energy;
- document.getElementById("profileUsername").textContent = person.username;
- document.getElementById("profileAbout").textContent = person.about;
- document.getElementById("profileQuote").textContent = '"' + person.quote + '"';
- showPage("profile");
-}
-/* =====================================
-   PAGE NAVIGATION
-===================================== */
-function showPage(id){
- document.querySelectorAll(".page").forEach(page=>{
-  page.classList.remove("active");
- });
- const selectedPage = document.getElementById(id);
- if(!selectedPage)return;
- selectedPage.classList.add("active");
- document.querySelectorAll(".menu button").forEach(btn=>{
-  btn.classList.remove("active");
-  if(btn.dataset.page === id){
-   btn.classList.add("active");
+  {
+    name: "Zidane",
+    username: "@juhomn",
+    title: "Mint Mess",
+    color: "#98D8B5",
+    photo: "zidane.jpg.JPG",
+    identity: "A fresh little disruption in the middle of the ordinary.",
+    colorAbout: "Mint carries the feeling of a fresh start. It is light, refreshing, and quietly memorable.",
+    energy: "Easygoing moments, unexpected jokes, and a refreshing kind of presence.",
+    about: "A shade that feels like opening the windows on a bright morning. Fresh without trying too hard, and always bringing a little air into the room.",
+    quote: "“A little mess makes the best memories.”"
+  },
+  {
+    name: "Jaisha",
+    username: "@Zlhuxun",
+    title: "Tangerine Toss",
+    color: "#F28B38",
+    photo: "jaisha.jpg.JPG",
+    identity: "A burst of sunshine with a playful twist.",
+    colorAbout: "Tangerine is warm, bright, and full of movement. It brings a cheerful spark wherever it goes.",
+    energy: "Spontaneous plans, lively conversations, and bright little surprises.",
+    about: "Like a sunny afternoon that refuses to end, this shade is all about warmth and cheerful momentum. It turns ordinary moments into something worth remembering.",
+    quote: "“Keep the good days coming.”"
+  },
+  {
+    name: "Finni",
+    username: "@Zhusxun",
+    title: "Lemon Lush",
+    color: "#FFE34F",
+    photo: "finni.jpg.JPG",
+    identity: "A sunny thought in a world full of noise.",
+    colorAbout: "Lemon yellow is bright and expressive. It represents curiosity, optimism, and a playful outlook.",
+    energy: "Random discoveries, curious conversations, and little sparks of inspiration.",
+    about: "A color that never goes unnoticed. Lemon brings a cheerful glow and reminds everyone that even the smallest things can make a day brighter.",
+    quote: "“Find a little sunshine everywhere.”"
+  },
+  {
+    name: "Robin",
+    username: "@vortemi",
+    title: "Pearl Pop",
+    color: "#F4EBDD",
+    photo: "robin.jpg.JPG",
+    identity: "A soft detail that makes the whole picture complete.",
+    colorAbout: "Pearl is gentle and timeless. Its quiet charm comes from simplicity rather than loud statements.",
+    energy: "Thoughtful details, calm conversations, and understated moments.",
+    about: "Like a small treasure tucked away in a collection, pearl has a subtle glow of its own. It proves that something does not need to be loud to be special.",
+    quote: "“Quiet things can leave a lasting impression.”"
+  },
+  {
+    name: "Omey",
+    username: "@Loogan",
+    title: "Onyx Oath",
+    color: "#252525",
+    photo: "omey.jpg.JPG",
+    identity: "A little mystery with a statement of its own.",
+    colorAbout: "Onyx is bold, classic, and full of contrast. It gives the impression of confidence and depth.",
+    energy: "Sharp observations, dry humor, and a taste for the unexpected.",
+    about: "Dark without being dull, onyx carries a timeless character. It is the kind of shade that makes every other color around it stand out.",
+    quote: "“Not everything needs explaining.”"
+  },
+  {
+    name: "Hart",
+    username: "@Sorthm",
+    title: "Pear Punk",
+    color: "#B5D96C",
+    photo: "hart.jpg.JPG",
+    identity: "A playful rebel with a fresh point of view.",
+    colorAbout: "Pear green is lively and unusual. It mixes freshness with a little bit of attitude.",
+    energy: "Unplanned adventures, unconventional ideas, and playful chaos.",
+    about: "This shade sits somewhere between sweet and daring. It is fresh enough to feel familiar, but unusual enough to stand apart from the crowd.",
+    quote: "“A little different is a good thing.”"
+  },
+  {
+    name: "Abriell",
+    username: "@KimxJuhoon",
+    title: "Melon Mush",
+    color: "#91CFA7",
+    photo: "abriell.jpg.JPG",
+    identity: "A soft splash of color in the everyday.",
+    colorAbout: "Melon green feels gentle and welcoming. It brings together a natural softness and a cheerful character.",
+    energy: "Comfortable company, sweet little moments, and a touch of whimsy.",
+    about: "Inspired by the easygoing feeling of summer, this shade feels light and pleasant. It brings a relaxed atmosphere without losing its own character.",
+    quote: "“Make room for the little joys.”"
+  },
+  {
+    name: "Coda",
+    username: "@Gfurd",
+    title: "Neon Node",
+    color: "#B8E83E",
+    photo: "coda.jpg.JPG",
+    identity: "A bright idea that refuses to stay in the background.",
+    colorAbout: "Neon green is energetic and impossible to ignore. It represents bold ideas and a futuristic edge.",
+    energy: "Fast-paced thoughts, unusual interests, and experimental ideas.",
+    about: "A shade made for standing out. Neon Node brings a digital-inspired feel to the collection, with a bright presence that feels anything but ordinary.",
+    quote: "“Stay curious. Stay switched on.”"
+  },
+  {
+    name: "Mia",
+    username: "@juhozn",
+    title: "Crimson Spark",
+    color: "#DC3545",
+    photo: "mia.jpg.JPG",
+    identity: "A vivid little spark that gives every scene a heartbeat.",
+    colorAbout: "Crimson is expressive and full of feeling. It carries warmth, courage, and a strong sense of presence.",
+    energy: "Passionate conversations, memorable moments, and fearless creativity.",
+    about: "A deep red with a lively edge, crimson is never just a background shade. It adds emotion and makes every little detail feel more alive.",
+    quote: "“Leave a little color wherever you go.”"
+  },
+  {
+    name: "Lian",
+    username: "@amatjr",
+    title: "Sinopia Blitz",
+    color: "#D65B35",
+    photo: "lian.jpg.JPG",
+    identity: "An earthy twist with a sudden rush of character.",
+    colorAbout: "Sinopia blends warm red and earthy orange. It feels artistic, grounded, and full of personality.",
+    energy: "Creative detours, spontaneous ideas, and a little artistic disorder.",
+    about: "Inspired by natural pigments and old-fashioned art materials, this shade has a warm, handmade quality. It feels like a story waiting to be painted.",
+    quote: "“Make something out of the ordinary.”"
+  },
+  {
+    name: "Liam",
+    username: "@rTalkactive",
+    title: "Malachite Grit",
+    color: "#247B57",
+    photo: "liam.jpg.JPG",
+    identity: "A steady shade with a little wildness underneath.",
+    colorAbout: "Malachite is rich and grounded. Its layered green tones give it a distinctive and lasting character.",
+    energy: "Steady determination, meaningful talks, and a strong sense of direction.",
+    about: "This shade takes inspiration from a natural mineral with beautiful green patterns. It feels grounded but never plain, carrying a quiet kind of strength.",
+    quote: "“Keep your roots, make your own path.”"
+  },
+  {
+    name: "Blair",
+    username: "@etheraml",
+    title: "Fulvous Stride",
+    color: "#E6A23C",
+    photo: "blair.jpg.JPG",
+    identity: "A golden-toned chapter with its own rhythm.",
+    colorAbout: "Fulvous is a warm golden-brown shade. It feels vintage, distinctive, and full of character.",
+    energy: "Curated little details, imaginative thoughts, and an unmistakable sense of style.",
+    about: "Somewhere between amber and earthy gold, fulvous has the charm of an old photograph. It brings a nostalgic touch while still feeling fresh and individual.",
+    quote: "“Take your own route, at your own pace.”"
+  },
+  {
+    name: "Hamzah",
+    username: "@geonhgo",
+    title: "Tyrian Fierce",
+    color: "#713B8F",
+    photo: "hamzah.jpg.JPG",
+    identity: "A royal shade with a fearless streak.",
+    colorAbout: "Tyrian purple is rich, historic, and striking. It has long been associated with rarity and a bold sense of distinction.",
+    energy: "Big ideas, confident expression, and memorable conversations.",
+    about: "Inspired by one of the most recognizable historical purple dyes, this shade carries an unmistakable presence. It adds depth and a little drama to the collection.",
+    quote: "“Make your presence mean something.”"
   }
- });
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
+];
+function createResidentCard(person, index) {
+  return `
+    <article class="member-card">
+      <div class="member-photo">
+        <img
+          src="${person.photo}"
+          alt="${person.name}"
+          onerror="this.style.display='none'; this.parentElement.style.background='${person.color}'"
+        >
+        <div class="member-number">
+          NO. ${String(index + 1).padStart(2, "0")}
+        </div>
+      </div>
+      <div class="member-info">
+        <div class="member-name">${person.name}</div>
+        <div class="member-username">${person.username}</div>
+        <div
+          class="member-title"
+          style="background:${person.color}"
+        >
+          ${person.title}
+        </div>
+        <p class="member-identity">
+          ${person.identity}
+        </p>
+        <button
+          class="view-profile"
+          onclick="openProfile(${index})"
+        >
+          View profile →
+        </button>
+      </div>
+    </article>
+  `;
 }
-/* NAVIGATION BUTTONS */
-document.querySelectorAll(".menu button").forEach(button=>{
- button.addEventListener("click",()=>{
-  showPage(button.dataset.page);
- });
-});
-/* =====================================
-   GUESTBOOK
-===================================== */
-const form = document.getElementById("guestForm");
-const messages = document.getElementById("messages");
-let guestNotes = [];
-try{
- guestNotes = JSON.parse(
-  localStorage.getItem("juhotzNotes") || "[]"
- );
- if(!Array.isArray(guestNotes)){
-  guestNotes = [];
- }
-}catch(error){
- guestNotes = [];
+function renderResidents() {
+  const homeContainer = document.getElementById("homeResidents");
+  const allContainer = document.getElementById("allResidents");
+  homeContainer.innerHTML = residents
+    .slice(0, 3)
+    .map((person, index) => createResidentCard(person, index))
+    .join("");
+  allContainer.innerHTML = residents
+    .map((person, index) => createResidentCard(person, index))
+    .join("");
 }
-function renderMessages(){
- messages.innerHTML = "";
- guestNotes.forEach(note=>{
-  const item = document.createElement("div");
-  item.className = "message";
-  const name = document.createElement("strong");
-  name.textContent = note.name;
-  const paragraph = document.createElement("p");
-  paragraph.textContent = note.message;
-  item.append(name,paragraph);
-  messages.appendChild(item);
- });
+function openProfile(index) {
+  const person = residents[index];
+  document.getElementById("profileName").textContent = person.name;
+  document.getElementById("profileUsername").textContent = person.username;
+  document.getElementById("profileTitle").textContent = person.title;
+  document.getElementById("profileTitle").style.background = person.color;
+  document.getElementById("profilePhoto").src = person.photo;
+  document.getElementById("profilePhoto").alt = person.name;
+  document.getElementById("profileColorAbout").textContent = person.colorAbout;
+  document.getElementById("profileEnergy").textContent = person.energy;
+  document.getElementById("profileTelegram").textContent = person.username;
+  document.getElementById("profileAbout").textContent = person.about;
+  document.getElementById("profileQuote").textContent = person.quote;
+  showPage("profile");
 }
-form.addEventListener("submit",event=>{
- event.preventDefault();
- const name = document.getElementById("guestName").value.trim();
- const message = document.getElementById("guestMessage").value.trim();
- if(!name || !message)return;
- guestNotes.unshift({
-  name,
-  message
- });
- try{
-  localStorage.setItem(
-   "juhotzNotes",
-   JSON.stringify(guestNotes)
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+  const target = document.getElementById(pageId);
+  if (target) {
+    target.classList.add("active");
+  }
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+const guestbookForm = document.getElementById("guestbookForm");
+guestbookForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const name = document.getElementById("guestName").value.trim();
+  const message = document.getElementById("guestMessage").value.trim();
+  if (!name || !message) {
+    return;
+  }
+  const messages = JSON.parse(
+    localStorage.getItem("juhotzGuestbook") || "[]"
   );
- }catch(error){
-  alert("Unable to save your message in this browser.");
- }
- renderMessages();
- form.reset();
+  messages.unshift({
+    name: name,
+    message: message,
+    date: new Date().toLocaleDateString()
+  });
+  localStorage.setItem(
+    "juhotzGuestbook",
+    JSON.stringify(messages)
+  );
+  guestbookForm.reset();
+  renderMessages();
 });
+function renderMessages() {
+  const container = document.getElementById("messageList");
+  const messages = JSON.parse(
+    localStorage.getItem("juhotzGuestbook") || "[]"
+  );
+  if (messages.length === 0) {
+    container.innerHTML = `
+      <p style="font-size:12px;color:#777;">
+        No messages yet. Be the first to leave a note!
+      </p>
+    `;
+    return;
+  }
+  container.innerHTML = messages.map(item => `
+    <article class="message-card">
+      <strong>${escapeHTML(item.name)}</strong>
+      <p>${escapeHTML(item.message)}</p>
+      <small style="display:block;margin-top:10px;color:#888;">
+        ${escapeHTML(item.date)}
+      </small>
+    </article>
+  `).join("");
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+    return entities[character];
+  });
+}
+renderResidents();
 renderMessages();
 </script>
 </body>

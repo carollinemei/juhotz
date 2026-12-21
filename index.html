@@ -71,12 +71,29 @@ h1 .hot{color:var(--pink);text-shadow:3px 3px 0 var(--ink)}
 .feature h3{font:900 25px "Space Grotesk";margin:10px 0 4px}
 .feature p{font-size:14px;line-height:1.5;margin:0 0 12px}
 .text-btn{border:0;background:none;padding:0;text-align:left;font-size:12px;font-weight:900;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+
+/* JUHOTZ FM */
 .fm{margin-top:28px;padding:20px;border:var(--line);background:#e5d8ff;box-shadow:var(--shadow)}
-.fm-top{display:flex;align-items:center;gap:17px;margin-bottom:17px}
-.album{width:85px;height:85px;flex-shrink:0;border:var(--line);background:linear-gradient(135deg,var(--pink),var(--yellow),var(--blue));display:grid;place-items:center;font-size:40px}
-.fm h3{margin:0 0 5px;font:900 25px "Space Grotesk"}
-.fm p{margin:0;font:11px "DM Mono"}
-.spotify-frame{display:block;width:100%;height:352px;border:0;border-radius:12px;background:white}
+.fm-top{
+display:flex;align-items:center;gap:17px;
+margin-bottom:0;text-decoration:none;color:var(--ink);
+cursor:pointer;
+}
+.fm-top:hover .album{transform:rotate(-8deg)}
+.album{
+width:195px;height:195px;flex-shrink:0;
+border:var(--line);
+background:linear-gradient(135deg,var(--pink),var(--yellow),var(--blue));
+display:grid;place-items:center;font-size:95px;
+transition:transform .2s;
+}
+.fm h3{margin:0 0 10px;font:900 clamp(25px,5vw,58px)/1.2 "Space Grotesk"}
+.fm p{margin:0;font:clamp(11px,2.5vw,28px)/1.6 "DM Mono"}
+.fm-hint{
+display:block;margin-top:15px;
+font:10px "DM Mono";letter-spacing:1px;
+text-transform:uppercase;
+}
 .marquee{margin:45px calc(-4vw);padding:13px 0;background:var(--purple);border-block:var(--line);overflow:hidden;white-space:nowrap;font:900 14px "DM Mono";letter-spacing:2px}
 .marquee span{display:inline-block;animation:scroll 24s linear infinite}
 @keyframes scroll{to{transform:translateX(-30%)}}
@@ -165,9 +182,9 @@ h1{font-size:clamp(55px,16vw,82px);letter-spacing:-5px}
 .resident-card img{height:175px}
 .resident-card h3{font-size:18px}
 .fm-top{align-items:flex-start}
-.fm h3{font-size:20px}
-.album{width:65px;height:65px}
-.spotify-frame{height:352px}
+.fm h3{font-size:clamp(20px,5vw,30px)}
+.fm p{font-size:clamp(10px,2.5vw,15px)}
+.album{width:65px;height:65px;font-size:35px}
 .guest-layout{grid-template-columns:1fr}
 .section-head h2{letter-spacing:-2px}
 .marquee{margin-inline:-4vw}
@@ -253,22 +270,21 @@ h1{font-size:clamp(55px,16vw,82px);letter-spacing:-5px}
 </article>
 </div>
 
+<!-- JUHOTZ FM: compact visual card, opens the Spotify playlist -->
 <div class="fm">
-<div class="fm-top">
+<a
+class="fm-top"
+href="https://open.spotify.com/playlist/102ze1MRBOP24jOwQv2uIa"
+target="_blank"
+rel="noopener"
+aria-label="Open JUHOTZ playlist on Spotify"
+>
 <div class="album">♫</div>
 <div>
 <h3>JUHOTZ FM — YOUR PLAYLIST</h3>
 <p>YOUR DORM SOUNDTRACK · POWERED BY SPOTIFY</p>
 </div>
-</div>
-
-<iframe
-class="spotify-frame"
-src="https://open.spotify.com/embed/playlist/102ze1MRBOP24jOwQv2uIa?utm_source=generator"
-title="JUHOTZ Spotify Playlist"
-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-loading="lazy">
-</iframe>
+</a>
 </div>
 </section>
 

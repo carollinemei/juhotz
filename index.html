@@ -58,14 +58,6 @@ h1 .hot{color:var(--pink);text-shadow:3px 3px 0 var(--ink)}
 .p2{right:5%;top:5px;transform:rotate(5deg);z-index:3}
 .flower{position:absolute;font-size:66px;color:var(--orange);z-index:4;right:2%;bottom:3%;transform:rotate(17deg)}
 .spark{position:absolute;font-size:45px;color:var(--purple);left:2%;bottom:2%}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 50px}
-.stat{border:var(--line);padding:14px 17px;display:flex;align-items:center;gap:13px;box-shadow:3px 3px 0 var(--ink)}
-.stat:nth-child(1){background:#ffc5df}
-.stat:nth-child(2){background:#ffd0b8}
-.stat:nth-child(3){background:#e1f3a2}
-.stat .icon{font-size:28px}
-.stat b{display:block;font:900 27px "Space Grotesk"}
-.stat small{font:10px "DM Mono";text-transform:uppercase}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:42px 0 18px;padding-bottom:11px;border-bottom:3px solid var(--ink)}
 .section-head h2{font:900 clamp(32px,6vw,58px)/.9 "Space Grotesk";letter-spacing:-3px;margin:0;text-transform:uppercase}
 .section-head span{font:10px "DM Mono";text-transform:uppercase}
@@ -162,11 +154,6 @@ h1{font-size:clamp(55px,16vw,82px);letter-spacing:-5px}
 .portrait{width:48%;padding:6px 6px 10px}
 .portrait img{height:165px}
 .p2{right:5%;top:5px}
-.stats{gap:7px}
-.stat{padding:10px 7px;gap:6px}
-.stat .icon{font-size:20px}
-.stat b{font-size:19px}
-.stat small{font-size:8px}
 .feature-grid,.map-grid{grid-template-columns:1fr 1fr}
 .resident-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .resident-card{padding:7px}
@@ -183,7 +170,6 @@ h1{font-size:clamp(55px,16vw,82px);letter-spacing:-5px}
 .resident-grid{grid-template-columns:1fr 1fr}
 .resident-card img{height:145px}
 .feature-grid,.map-grid{grid-template-columns:1fr}
-.stats{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
@@ -235,12 +221,6 @@ h1{font-size:clamp(55px,16vw,82px);letter-spacing:-5px}
 <div class="flower">✿</div>
 <div class="spark">✳</div>
 </div>
-</div>
-
-<div class="stats">
-<div class="stat"><span class="icon">✿</span><div><b>13</b><small>resident portraits</small></div></div>
-<div class="stat"><span class="icon">🎮</span><div><b>06</b><small>arcade ideas</small></div></div>
-<div class="stat"><span class="icon">💌</span><div><b id="memoryCount">0</b><small>notes on this device</small></div></div>
 </div>
 
 <div class="section-head"><h2>FRESH BURST<br>OF COLORS</h2><span>WHAT'S POPPIN' ↘</span></div>
@@ -528,7 +508,6 @@ body.textContent=m.message;
 card.append(head,body);
 list.append(card);
 });
-$("memoryCount").textContent=items.length;
 }
 
 $("guestForm").addEventListener("submit",e=>{
